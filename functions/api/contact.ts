@@ -34,6 +34,10 @@ const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverif
 const MAX_NAME = 200;
 const MAX_EMAIL = 320;
 const MAX_MESSAGE = 5000;
+// worker-mailer Q-encodes a non-ASCII subject as one unfolded encoded-word (up to 9
+// chars per CJK character), so a 200-char name could push the Subject line past RFC
+// 5322's 998-char limit. The subject gets a shortened name; the body has it in full.
+const MAX_SUBJECT_NAME = 60;
 // The largest valid body (capped fields + a Turnstile token) is well under 32 KB.
 const MAX_BODY_BYTES = 32 * 1024;
 // Same shape the form enforces client-side.
@@ -44,6 +48,11 @@ function json(status: number, body: Record<string, unknown>): Response {
     status,
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   });
+}
+
+function subjectName(name: string): string {
+  const chars = Array.from(name); // code points, so a surrogate pair is never split
+  return chars.length > MAX_SUBJECT_NAME ? `${chars.slice(0, MAX_SUBJECT_NAME).join('')}…` : name;
 }
 
 /** Header-bound values: no CR/LF, so nothing can inject extra headers. */
@@ -199,7 +208,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         from: { name: FROM_NAME, email: env.SMTP_USER! },
         to: env.CONTACT_TO!,
         reply: fields.email,
-        subject: `appropos.ai contact: ${fields.name}`,
+        subject: `appropos.ai contact: ${subjectName(fields.name)}`,
         text,
       },
     );
