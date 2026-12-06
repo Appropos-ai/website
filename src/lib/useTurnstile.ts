@@ -6,11 +6,15 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 export const TURNSTILE_SCRIPT =
   'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
+// Bounds the invisible (non-interactive) check only. Once Turnstile shows an interactive
+// challenge this timer is cleared and the visitor gets as long as Turnstile allows.
 const TOKEN_TIMEOUT_MS = 30_000;
 
 interface PendingToken {
   resolve: (token: string) => void;
   reject: (error: Error) => void;
+  /** Stop the invisible-check timeout (an interactive challenge is showing). */
+  pauseTimeout: () => void;
 }
 
 /**
@@ -46,6 +50,7 @@ export function useTurnstile(siteKey: string) {
       },
       'expired-callback': () => settle((p) => p.reject(new Error('Turnstile token expired'))),
       'timeout-callback': () => settle((p) => p.reject(new Error('Turnstile timed out'))),
+      'before-interactive-callback': () => pending.current?.pauseTimeout(),
     });
     widgetId.current = id;
     return () => {
@@ -69,6 +74,7 @@ export function useTurnstile(siteKey: string) {
           reject(new Error('Turnstile timed out'));
         }, TOKEN_TIMEOUT_MS);
         pending.current = {
+          pauseTimeout: () => clearTimeout(timer),
           resolve: (token) => {
             clearTimeout(timer);
             resolve(token);

@@ -10,6 +10,8 @@ interface TurnstileRenderOptions {
   'error-callback'?: (errorCode?: string) => void | boolean;
   'expired-callback'?: () => void;
   'timeout-callback'?: () => void;
+  'before-interactive-callback'?: () => void;
+  'after-interactive-callback'?: () => void;
 }
 
 interface Window {
