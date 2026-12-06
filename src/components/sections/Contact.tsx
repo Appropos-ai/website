@@ -7,7 +7,7 @@ import { Send, Mail, CheckCircle, AlertCircle, Calendar } from 'lucide-react';
 import Link from 'next/link';
 import Script from 'next/script';
 import { Section, Button } from '@/components/ui';
-import { TURNSTILE_SCRIPT, useTurnstile } from '@/lib/useTurnstile';
+import { TURNSTILE_SCRIPT, TurnstileUnavailableError, useTurnstile } from '@/lib/useTurnstile';
 
 interface FormData {
   name: string;
@@ -43,6 +43,10 @@ const notBlank = (label: string) => (value: string) =>
 
 const GENERIC_ERROR =
   'Failed to send message. Please try again or email us directly at contact@appropos.ai.';
+const VERIFICATION_UNAVAILABLE_ERROR =
+  "Our spam check couldn't load (a browser extension or network filter may be blocking " +
+  'challenges.cloudflare.com). Please try again in a moment, or email us directly at ' +
+  'contact@appropos.ai.';
 
 /** An error whose message is safe to show the visitor as-is. */
 class VisibleError extends Error {}
@@ -59,6 +63,7 @@ export default function Contact() {
   const {
     containerRef: turnstileRef,
     onScriptReady: onTurnstileReady,
+    onScriptError: onTurnstileError,
     getToken: getTurnstileToken,
     reset: resetTurnstile,
   } = useTurnstile(TURNSTILE_SITE_KEY);
@@ -114,7 +119,13 @@ export default function Contact() {
       // Track failed form submission
       window.umami?.track('contact-submit', { success: false });
       
-      setSubmitError(error instanceof VisibleError ? error.message : GENERIC_ERROR);
+      setSubmitError(
+        error instanceof VisibleError
+          ? error.message
+          : error instanceof TurnstileUnavailableError
+            ? VERIFICATION_UNAVAILABLE_ERROR
+            : GENERIC_ERROR,
+      );
     } finally {
       resetTurnstile();
       setIsSubmitting(false);
@@ -127,6 +138,7 @@ export default function Contact() {
         src={TURNSTILE_SCRIPT}
         strategy="afterInteractive"
         onReady={onTurnstileReady}
+        onError={onTurnstileError}
       />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
         {/* Left Content */}

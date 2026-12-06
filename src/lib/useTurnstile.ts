@@ -10,6 +10,14 @@ export const TURNSTILE_SCRIPT =
 // challenge this timer is cleared and the visitor gets as long as Turnstile allows.
 const TOKEN_TIMEOUT_MS = 30_000;
 
+/** Turnstile's script didn't load (blocked or still loading), so no token can be made. */
+export class TurnstileUnavailableError extends Error {
+  constructor() {
+    super('Turnstile is not loaded');
+    this.name = 'TurnstileUnavailableError';
+  }
+}
+
 interface PendingToken {
   resolve: (token: string) => void;
   reject: (error: Error) => void;
@@ -21,8 +29,10 @@ interface PendingToken {
  * An invisible Cloudflare Turnstile widget that runs its challenge only when asked
  * (`execution: 'execute'`), so the token is always fresh at submit time.
  *
- * Attach `containerRef` to an element that stays mounted, pass `onScriptReady` to the
- * Script's `onReady`, call `getToken()` on submit and `reset()` after every attempt.
+ * Attach `containerRef` to an element that stays mounted, pass `onScriptReady` /
+ * `onScriptError` to the Script's `onReady` / `onError`, call `getToken()` on submit and
+ * `reset()` after every attempt. `getToken()` rejects with `TurnstileUnavailableError`
+ * when the script isn't available, so the caller can say so.
  */
 export function useTurnstile(siteKey: string) {
   const [loaded, setLoaded] = useState(() => typeof window !== 'undefined' && !!window.turnstile);
@@ -60,13 +70,16 @@ export function useTurnstile(siteKey: string) {
   }, [loaded, siteKey]);
 
   const onScriptReady = useCallback(() => setLoaded(true), []);
+  const onScriptError = useCallback(() => {
+    console.error('Turnstile script failed to load');
+  }, []);
 
   const getToken = useCallback(
     () =>
       new Promise<string>((resolve, reject) => {
         const id = widgetId.current;
         if (!window.turnstile || !id) {
-          reject(new Error('Turnstile is not loaded'));
+          reject(new TurnstileUnavailableError());
           return;
         }
         const timer = setTimeout(() => {
@@ -95,5 +108,5 @@ export function useTurnstile(siteKey: string) {
     if (widgetId.current) window.turnstile?.reset(widgetId.current);
   }, []);
 
-  return { containerRef, onScriptReady, getToken, reset };
+  return { containerRef, onScriptReady, onScriptError, getToken, reset };
 }
