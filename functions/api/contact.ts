@@ -103,7 +103,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json(500, { ok: false, error: 'Server misconfigured' });
   }
   const port = Number(env.SMTP_PORT);
-  if (!Number.isInteger(port) || port <= 0) {
+  if (!Number.isInteger(port) || port <= 0 || port > 65535) {
     console.error('contact: SMTP_PORT is not a valid port number');
     return json(500, { ok: false, error: 'Server misconfigured' });
   }
