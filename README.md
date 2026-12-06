@@ -40,7 +40,8 @@ Cloudflare Pages is connected to this GitHub repo:
 - A push to any other branch gets a preview deploy.
 
 The build command is set in the Cloudflare Pages dashboard, not in this repo. `wrangler.jsonc`
-names the Pages project (`website`) and its output directory (`out/`). Merging to `master` ships to production, so only merge changes that pass lint
+names the Pages project (`website`) and its output directory (`out/`), and holds the contact
+Function's `compatibility_date` and plain variables. Merging to `master` ships to production, so only merge changes that pass lint
 and build.
 
 `CLAUDE.md` is the source of truth for the deploy and pre-commit rules. If they change, update
@@ -67,21 +68,27 @@ the message to `CONTACT_TO` through `mail.wefav.com:587` (STARTTLS). The email c
 `Appropos website <forms@wefav.com>`, with Reply-To set to the visitor. If sending fails, the
 visitor sees an error that points them to contact@appropos.ai.
 
-The Function reads its configuration from the Pages project `website` (Settings → Variables
-and Secrets, Production and Preview):
+The Function's configuration comes from two places, both applying to Production and Preview:
 
-| Name | Kind | Value |
-| --- | --- | --- |
-| `SMTP_HOST` | variable | `mail.wefav.com` |
-| `SMTP_PORT` | variable | `587` |
-| `SMTP_USER` | variable | `forms@wefav.com` (also the From address) |
-| `CONTACT_TO` | variable | `contact@appropos.ai` |
-| `SMTP_PASS` | secret | the `forms@wefav.com` mailbox password |
-| `TURNSTILE_SECRET_KEY` | secret | the Turnstile widget's secret key |
+| Name | Kind | Where | Value |
+| --- | --- | --- | --- |
+| `SMTP_HOST` | variable | `wrangler.jsonc` (`vars`) | `mail.wefav.com` |
+| `SMTP_PORT` | variable | `wrangler.jsonc` (`vars`) | `587` |
+| `SMTP_USER` | variable | `wrangler.jsonc` (`vars`) | `forms@wefav.com` (also the From address) |
+| `CONTACT_TO` | variable | `wrangler.jsonc` (`vars`) | `contact@appropos.ai` |
+| `SMTP_PASS` | secret | dashboard | the `forms@wefav.com` mailbox password |
+| `TURNSTILE_SECRET_KEY` | secret | dashboard | the Turnstile widget's secret key |
+
+Because the repo has a `wrangler.jsonc`, Pages takes plain variables only from that file and
+ignores plain-text variables set in the dashboard. Change them in `wrangler.jsonc`. Only the
+two secrets are set in the dashboard (Pages project `website` → Settings → Variables and
+Secrets, Production and Preview).
 
 If any of them is missing, every submission returns 500 and the log names what's missing.
 
-To test it locally, create a git-ignored `.dev.vars` with those names. Use Cloudflare's
+To test it locally, create a git-ignored `.dev.vars` with the two secrets. `wrangler pages dev`
+reads the plain variables from `wrangler.jsonc`; any you put in `.dev.vars` (for example an
+`SMTP_HOST` you can reach) override them. Use Cloudflare's
 Turnstile test secret `1x0000000000000000000000000000000AA` (always passes) or
 `2x0000000000000000000000000000000AA` (always fails), and an SMTP server you can reach.
 Then run:
