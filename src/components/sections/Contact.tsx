@@ -35,6 +35,18 @@ const contactInfo = [
 // Same-origin Cloudflare Pages Function (functions/api/contact.ts).
 const CONTACT_ENDPOINT = '/api/contact';
 
+// Same caps the Function enforces (functions/api/contact.ts).
+const MAX_NAME = 200;
+const MAX_MESSAGE = 5000;
+const notBlank = (label: string) => (value: string) =>
+  value.trim().length > 0 || `${label} is required`;
+
+const GENERIC_ERROR =
+  'Failed to send message. Please try again or email us directly at contact@appropos.ai.';
+
+/** An error whose message is safe to show the visitor as-is. */
+class VisibleError extends Error {}
+
 // Public Turnstile site key (widget "appropos contact form", invisible mode).
 // NEXT_PUBLIC_TURNSTILE_SITE_KEY exists only so local runs can use Cloudflare's test key.
 const TURNSTILE_SITE_KEY =
@@ -78,6 +90,13 @@ export default function Contact() {
       });
       
       if (!response.ok) {
+        // A 400 carries a specific validation message; show it, since retrying won't help.
+        if (response.status === 400) {
+          const body = (await response.json().catch(() => null)) as { error?: unknown } | null;
+          if (typeof body?.error === 'string' && body.error !== 'Verification failed') {
+            throw new VisibleError(`${body.error}.`);
+          }
+        }
         throw new Error('Failed to send message');
       }
       
@@ -95,9 +114,7 @@ export default function Contact() {
       // Track failed form submission
       window.umami?.track('contact-submit', { success: false });
       
-      setSubmitError(
-        'Failed to send message. Please try again or email us directly at contact@appropos.ai.',
-      );
+      setSubmitError(error instanceof VisibleError ? error.message : GENERIC_ERROR);
     } finally {
       resetTurnstile();
       setIsSubmitting(false);
@@ -232,7 +249,14 @@ export default function Contact() {
                 <input
                   type="text"
                   id="name"
-                  {...register('name', { required: 'Name is required' })}
+                  {...register('name', {
+                    required: 'Name is required',
+                    validate: notBlank('Name'),
+                    maxLength: {
+                      value: MAX_NAME,
+                      message: `Name must be at most ${MAX_NAME} characters`,
+                    },
+                  })}
                   className={`w-full px-4 py-3 rounded-lg bg-input-bg border-2 text-foreground ${
                     errors.name ? 'border-red-500' : 'border-input-border'
                   } focus:border-input-focus focus:ring-2 focus:ring-input-focus/30 outline-none transition-all placeholder:text-foreground-secondary/60`}
@@ -276,7 +300,14 @@ export default function Contact() {
                 <textarea
                   id="message"
                   rows={5}
-                  {...register('message', { required: 'Message is required' })}
+                  {...register('message', {
+                    required: 'Message is required',
+                    validate: notBlank('Message'),
+                    maxLength: {
+                      value: MAX_MESSAGE,
+                      message: `Message must be at most ${MAX_MESSAGE} characters`,
+                    },
+                  })}
                   className={`w-full px-4 py-3 rounded-lg bg-input-bg border-2 text-foreground ${
                     errors.message ? 'border-red-500' : 'border-input-border'
                   } focus:border-input-focus focus:ring-2 focus:ring-input-focus/30 outline-none transition-all resize-none placeholder:text-foreground-secondary/60`}
