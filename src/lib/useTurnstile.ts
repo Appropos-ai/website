@@ -6,9 +6,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 export const TURNSTILE_SCRIPT =
   'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
-// Bounds the invisible (non-interactive) check only. Once Turnstile shows an interactive
-// challenge this timer is cleared and the visitor gets as long as Turnstile allows.
+// Bounds the invisible (non-interactive) check. Once Turnstile shows an interactive
+// challenge it is swapped for the much longer INTERACTIVE_TIMEOUT_MS, so the visitor has
+// time to solve it but a stuck challenge can't leave the form on "Sending..." forever.
 const TOKEN_TIMEOUT_MS = 30_000;
+const INTERACTIVE_TIMEOUT_MS = 5 * 60_000;
 
 /** Turnstile's script didn't load (blocked or still loading), so no token can be made. */
 export class TurnstileUnavailableError extends Error {
@@ -21,8 +23,8 @@ export class TurnstileUnavailableError extends Error {
 interface PendingToken {
   resolve: (token: string) => void;
   reject: (error: Error) => void;
-  /** Stop the invisible-check timeout (an interactive challenge is showing). */
-  pauseTimeout: () => void;
+  /** An interactive challenge is showing: switch to the longer interactive timeout. */
+  extendTimeout: () => void;
 }
 
 /**
@@ -60,7 +62,7 @@ export function useTurnstile(siteKey: string) {
       },
       'expired-callback': () => settle((p) => p.reject(new Error('Turnstile token expired'))),
       'timeout-callback': () => settle((p) => p.reject(new Error('Turnstile timed out'))),
-      'before-interactive-callback': () => pending.current?.pauseTimeout(),
+      'before-interactive-callback': () => pending.current?.extendTimeout(),
     });
     widgetId.current = id;
     return () => {
@@ -82,12 +84,16 @@ export function useTurnstile(siteKey: string) {
           reject(new TurnstileUnavailableError());
           return;
         }
-        const timer = setTimeout(() => {
+        const expire = () => {
           pending.current = null;
           reject(new Error('Turnstile timed out'));
-        }, TOKEN_TIMEOUT_MS);
+        };
+        let timer = setTimeout(expire, TOKEN_TIMEOUT_MS);
         pending.current = {
-          pauseTimeout: () => clearTimeout(timer),
+          extendTimeout: () => {
+            clearTimeout(timer);
+            timer = setTimeout(expire, INTERACTIVE_TIMEOUT_MS);
+          },
           resolve: (token) => {
             clearTimeout(timer);
             resolve(token);
