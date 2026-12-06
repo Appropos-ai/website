@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { SITE_URL } from "@/lib/site";
+import { BUSINESS, JSON_LD, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,12 +15,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Appropos - Software Solutions Agency",
-  description: "Transform your business with cutting-edge technology. From web applications to enterprise solutions, we deliver innovative software solutions that drive growth and efficiency.",
-  keywords: ["AI orchestration", "AI automation", "AI content generation", "AI agents", "software development", "web development", "mobile apps", "cloud solutions", "API development", "software agency", "digital transformation"],
-  authors: [{ name: "Appropos" }],
-  creator: "Appropos",
-  publisher: "Appropos",
+  title: {
+    default: SITE_TITLE,
+    // Pages that set their own `title` get the brand suffix.
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  authors: [{ name: BUSINESS.founder.name, url: BUSINESS.founder.linkedin }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   robots: {
     index: true,
     follow: true,
@@ -38,24 +41,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "./",
-    siteName: "Appropos",
-    title: "Appropos - Software Solutions Agency",
-    description: "Transform your business with cutting-edge technology. From web applications to enterprise solutions, we deliver innovative software solutions.",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Appropos - Software Solutions Agency",
+        alt: "Appropos: AI agents and custom software, built in Coeur d'Alene",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Appropos - Software Solutions Agency",
-    description: "Transform your business with cutting-edge technology. From web applications to enterprise solutions, we deliver innovative software solutions.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ["/og-image.png"],
-    creator: "@appropos",
+    site: "@appropos_ai",
+    creator: "@appropos_ai",
   },
   icons: {
     icon: [
@@ -86,6 +90,11 @@ export default function RootLayout({
           data-website-id="14e56690-b708-4e28-8eb6-80e6d5aef7c4"
           data-domains="appropos.ai,www.appropos.ai"
           strategy="afterInteractive"
+        />
+        <script
+          type="application/ld+json"
+          // Static data from src/lib/site.ts; escape "<" so it can't close the tag.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
         />
         {children}
       </body>
