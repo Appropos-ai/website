@@ -5,8 +5,8 @@
  * email through authenticated SMTP submission (STARTTLS on 587). Configuration
  * comes only from the Pages project's variables and secrets; see README.md.
  *
- * Responses: 200 {ok:true} · 400 {ok:false,error} · 405 · 500 (missing config)
- * · 502 {ok:false} (SMTP failure).
+ * Responses: 200 {ok:true} · 400 {ok:false,error} · 405 · 413 (body > 32 KB)
+ * · 500 (missing config) · 502 {ok:false} (SMTP failure).
  */
 import { LogLevel, WorkerMailer } from 'worker-mailer';
 
@@ -34,6 +34,8 @@ const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverif
 const MAX_NAME = 200;
 const MAX_EMAIL = 320;
 const MAX_MESSAGE = 5000;
+// The largest valid body (capped fields + a Turnstile token) is well under 32 KB.
+const MAX_BODY_BYTES = 32 * 1024;
 // Same shape the form enforces client-side.
 const EMAIL_RE = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
 
@@ -111,9 +113,19 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json(400, { ok: false, error: 'Expected application/json' });
   }
 
+  // Refuse oversized bodies before buffering or parsing them.
+  const declaredLength = Number(request.headers.get('Content-Length') ?? 0);
+  if (declaredLength > MAX_BODY_BYTES) {
+    return json(413, { ok: false, error: 'Request too large' });
+  }
+  const rawBody = await request.text();
+  if (rawBody.length > MAX_BODY_BYTES) {
+    return json(413, { ok: false, error: 'Request too large' });
+  }
+
   let body: unknown;
   try {
-    body = await request.json();
+    body = JSON.parse(rawBody);
   } catch {
     return json(400, { ok: false, error: 'Invalid JSON' });
   }
