@@ -5,7 +5,9 @@ import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { Send, Mail, CheckCircle, AlertCircle, Calendar } from 'lucide-react';
 import Link from 'next/link';
+import Script from 'next/script';
 import { Section, Button } from '@/components/ui';
+import { TURNSTILE_SCRIPT, useTurnstile } from '@/lib/useTurnstile';
 
 interface FormData {
   name: string;
@@ -30,13 +32,25 @@ const contactInfo = [
   },
 ];
 
-const WEBHOOK_URL = 'https://n8n.jeffshouse.com/webhook/cd869eeb-ae9a-4f03-938a-2d4274de317e'; // TEST  = 'https://n8n.jeffshouse.com/webhook-test/cd869eeb-ae9a-4f03-938a-2d4274de317e';
+// Same-origin Cloudflare Pages Function (functions/api/contact.ts).
+const CONTACT_ENDPOINT = '/api/contact';
+
+// Public Turnstile site key (widget "appropos contact form", invisible mode).
+// NEXT_PUBLIC_TURNSTILE_SITE_KEY exists only so local runs can use Cloudflare's test key.
+const TURNSTILE_SITE_KEY =
+  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGjRPLIzGepT11ZD';
 
 export default function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  
+  const {
+    containerRef: turnstileRef,
+    onScriptReady: onTurnstileReady,
+    getToken: getTurnstileToken,
+    reset: resetTurnstile,
+  } = useTurnstile(TURNSTILE_SITE_KEY);
+
   const {
     register,
     handleSubmit,
@@ -49,7 +63,8 @@ export default function Contact() {
     setSubmitError(null);
     
     try {
-      const response = await fetch(WEBHOOK_URL, {
+      const turnstileToken = await getTurnstileToken();
+      const response = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -58,8 +73,7 @@ export default function Contact() {
           name: data.name,
           email: data.email,
           message: data.message,
-          timestamp: new Date().toISOString(),
-          source: 'appropos-website',
+          turnstileToken,
         }),
       });
       
@@ -81,14 +95,22 @@ export default function Contact() {
       // Track failed form submission
       window.umami?.track('contact-submit', { success: false });
       
-      setSubmitError('Failed to send message. Please try again or email us directly.');
+      setSubmitError(
+        'Failed to send message. Please try again or email us directly at contact@appropos.ai.',
+      );
     } finally {
+      resetTurnstile();
       setIsSubmitting(false);
     }
   };
 
   return (
     <Section id="contact">
+      <Script
+        src={TURNSTILE_SCRIPT}
+        strategy="afterInteractive"
+        onReady={onTurnstileReady}
+      />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
         {/* Left Content */}
         <div>
@@ -306,6 +328,8 @@ export default function Contact() {
               </Button>
             </form>
           )}
+          {/* Turnstile widget: invisible unless Cloudflare needs an interactive check. */}
+          <div ref={turnstileRef} className="mt-4 flex justify-center empty:hidden" />
         </motion.div>
       </div>
     </Section>

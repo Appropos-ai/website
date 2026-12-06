@@ -7,8 +7,16 @@ Instructions for Claude Code sessions (and cowboy's pipeline stages) working on
 
 - **Next.js 16** (App Router) + TypeScript + Tailwind CSS 4 + Framer Motion, lucide-react
   icons, react-hook-form for the contact form.
-- **Static export** (`output: 'export'` in `next.config.ts`) into `out/` — no server
-  runtime, no API routes, no `next/image` optimisation (`images.unoptimized`).
+- **Static export** (`output: 'export'` in `next.config.ts`) into `out/` — no Next server
+  runtime, no Next route handlers, no `next/image` optimisation (`images.unoptimized`).
+- **Exactly one Cloudflare Pages Function:** `functions/api/contact.ts` (`POST /api/contact`).
+  It is not part of Next: Pages builds `functions/` next to `out/`. It verifies a Turnstile
+  token and emails the contact form to `CONTACT_TO` over SMTP (`worker-mailer`, STARTTLS on
+  587). Config is env-only, set on the Pages project `website` (Production + Preview):
+  secrets `SMTP_PASS`, `TURNSTILE_SECRET_KEY`; vars `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`,
+  `CONTACT_TO`. Missing config → 500; never add a hard-coded fallback. It has its own
+  `functions/tsconfig.json` (Workers types) and is excluded from the root tsconfig.
+  The Turnstile site key is a public constant in `Contact.tsx`.
 - Pages: `src/app/page.tsx` (landing, built from `src/components/sections/*`) and
   `src/app/book/` (booking embed). Root layout and metadata in `src/app/layout.tsx`.
 - Analytics: Umami (`https://s.wefav.com/js/site.js`, website id in `layout.tsx`);
@@ -20,7 +28,8 @@ Instructions for Claude Code sessions (and cowboy's pipeline stages) working on
   "Cloudflare Pages" on every commit). A push to `master` builds and deploys
   **https://appropos.ai** (CNAME → `website-7zb.pages.dev`). Branch pushes get preview
   deploys.
-- `wrangler.jsonc` names the Pages project (`website`, output `out/`).
+- `wrangler.jsonc` names the Pages project (`website`, output `out/`) and the Function's
+  `compatibility_date`.
 - So: never push anything to `master` that doesn't pass the gate below.
 
 ## Gate (must pass before every commit)
@@ -29,7 +38,14 @@ Instructions for Claude Code sessions (and cowboy's pipeline stages) working on
 npm ci            # if node_modules is missing
 npm run lint      # eslint — must be clean
 npm run build     # next build + static export to out/ — must succeed
+npm run typecheck:functions   # tsc over functions/ — must be clean
 ```
+
+To exercise the Function locally: put test values in a git-ignored `.dev.vars` (Turnstile
+always-pass secret `1x0000000000000000000000000000000AA`, always-fail
+`2x0000000000000000000000000000000AA`; any SMTP you can reach), build with
+`NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000BB` (invisible test key), then
+`npx wrangler pages dev out` (don't add wrangler as a dependency) and use port 8788.
 
 There is no test suite. For a visual change, build, serve `out/` (`npx serve out -l 4310`),
 and screenshot the affected page in a headless browser.

@@ -1,4 +1,6 @@
 {
     "name": "website",
-    "pages_build_output_dir": "out"
+    "pages_build_output_dir": "out",
+    // Runtime for functions/ (the contact-form Pages Function).
+    "compatibility_date": "2026-12-01"
 }
