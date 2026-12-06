@@ -51,6 +51,34 @@ function stripCrlf(value: string): string {
   return value.replace(/[\r\n]+/g, ' ');
 }
 
+/**
+ * The body as text, or null once it passes `limit` bytes. Counts bytes as they stream
+ * in, so a chunked upload with no Content-Length is cut off instead of fully buffered.
+ */
+async function readBodyCapped(request: Request, limit: number): Promise<string | null> {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > limit) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
 interface ContactFields {
   name: string;
   email: string;
@@ -118,8 +146,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (declaredLength > MAX_BODY_BYTES) {
     return json(413, { ok: false, error: 'Request too large' });
   }
-  const rawBody = await request.text();
-  if (rawBody.length > MAX_BODY_BYTES) {
+  const rawBody = await readBodyCapped(request, MAX_BODY_BYTES);
+  if (rawBody === null) {
     return json(413, { ok: false, error: 'Request too large' });
   }
 
