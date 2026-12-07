@@ -21,14 +21,15 @@ gap. This is the source list for new posts and FAQ additions. The method is in
 Collect by hand (scraping Google breaks its terms). Re-collect each head term about once a quarter.
 
 **Collected so far:** none yet. Every row below is `source: seed`: drafted from the blog's
-topics on 2026-12-06, and for the hubs added with "What we cover" (`docs/content-guide.md`) on
-2026-12-07, not yet seen in a PAA box. When a seed question turns up in PAA, change its
+topics on 2026-12-06, and for the hubs added with "What we cover" (`docs/content-guide.md`) and
+the AI-tool rows in `ai-models` on 2026-12-07, not yet seen in a PAA box. When a seed question turns up in PAA, change its
 source to `PAA <head term> (YYYY-MM-DD)` and adopt Google's exact wording.
 
 **Head terms to collect next:** "AI agent", "AI agent for small business", "custom software
 development", "app development cost", "AI consultant Coeur d'Alene", "software developer Coeur
 d'Alene", "superintelligence", "Claude vs GPT", "AI workflow automation", "AI video
-generator", "answer engine optimization", "AI for restaurants", "AI receptionist".
+generator", "answer engine optimization", "AI for restaurants", "AI receptionist", "what is
+Claude", "ChatGPT vs Claude", "is ChatGPT free", "Copilot for small business".
 
 ## How to use it when writing
 
@@ -65,7 +66,101 @@ date) · **GSC** (a Search Console query).
 | How do you build an MCP server? | gap | seed | |
 | How do you give an AI agent access to company data safely? | gap | seed | |
 
-### Topic: AI models compared (`ai-models`)
+### Topic: AI models & tools (`ai-models`)
+
+Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"): vendor pages only, a visible "Checked on" date, fair comparisons. Groups run head terms first: the tool-name searches (what is it, is it free, what does it cost), then head-to-heads, small-business how-tos, open and local models, and agent and harness tools; the model, choosing and future rows come last. Within a group, rows are in rough order of likely search volume (a judgment until PAA and Search Console data exist).
+
+**What is it, is it free, what does it cost:**
+
+| Question | Status | Source | Answered by / item |
+|---|---|---|---|
+| What is ChatGPT? | gap | seed |  |
+| Is ChatGPT free? | gap | seed |  |
+| How much does ChatGPT cost? | gap | seed |  |
+| What is Claude AI? | gap | seed |  |
+| Is Claude free? | gap | seed |  |
+| How much does Claude cost? | gap | seed |  |
+| What is Google Gemini? | gap | seed |  |
+| Is Gemini free? | gap | seed |  |
+| How much does Gemini cost? | gap | seed |  |
+| What is Microsoft Copilot? | gap | seed |  |
+| Is Microsoft Copilot free? | gap | seed |  |
+| How much does Copilot for Microsoft 365 cost? | gap | seed |  |
+| What is Perplexity AI? | gap | seed |  |
+| Is Perplexity free? | gap | seed |  |
+| What can ChatGPT do? | gap | seed |  |
+| Which AI chatbot is best? | gap | seed | May end up answered by the AI-tool picker (#19) |
+| What is Grok? | gap | seed |  |
+| Is Grok free? | gap | seed |  |
+| What is Meta AI? | gap | seed |  |
+| What is Llama, Meta's AI model? | gap | seed |  |
+| What is Mistral AI? | gap | seed |  |
+| Is Mistral's Le Chat free? | gap | seed |  |
+| What is DeepSeek? | gap | seed |  |
+| Is DeepSeek free? | gap | seed |  |
+| What is Midjourney? | gap | seed |  |
+| How much does Midjourney cost? | gap | seed |  |
+| What is Hermes from Nous Research? | gap | seed | Name the vendor with the model (Nous Research Hermes) |
+| What is Microsoft Muse? | gap | seed | Name the vendor (Microsoft Muse); several products share the name, so confirm which one from Microsoft's own pages |
+
+**Head-to-heads:**
+
+| Question | Status | Source | Answered by / item |
+|---|---|---|---|
+| ChatGPT vs Claude: which is better? | gap | seed | The existing coding-only row is narrower; this is the general head term |
+| ChatGPT vs Gemini: which is better? | gap | seed |  |
+| Claude vs Gemini: which is better? | gap | seed |  |
+| Copilot vs ChatGPT: what's the difference? | gap | seed |  |
+| ChatGPT Plus vs Claude Pro: which subscription is worth it? | gap | seed |  |
+| Is ChatGPT Plus worth it? | gap | seed |  |
+| Is Claude Pro worth it? | gap | seed |  |
+| Perplexity vs Google: is Perplexity better for search? | gap | seed |  |
+| Perplexity vs ChatGPT: which should you use? | gap | seed |  |
+| Gemini vs Copilot: which is better for Google Workspace or Microsoft 365 users? | gap | seed |  |
+| DeepSeek vs ChatGPT: what's the difference? | gap | seed |  |
+| Grok vs ChatGPT: what's the difference? | gap | seed |  |
+| Midjourney vs ChatGPT for images: which is better? | gap | seed | Image use rights belong to `ai-content` ("Can you use AI-generated images commercially?") |
+
+**Small-business how-tos:**
+
+| Question | Status | Source | Answered by / item |
+|---|---|---|---|
+| What is the best AI tool for a small business? | gap | seed | May end up answered by the AI-tool picker (#19) |
+| Which AI subscription should a small business pay for? | gap | seed | Pricing may be answered by the AI-cost estimator (#18) |
+| Is Microsoft Copilot worth it for a small business? | gap | seed |  |
+| Does a small business need a ChatGPT team plan or individual Plus accounts? | gap | seed | Use the plan names on OpenAI's pricing page as of the check date |
+| How do you use ChatGPT to reply to Google reviews? | gap | seed | Tool how-to; the should-you question is `ai-small-business` ("Should you reply to Google reviews with AI?") |
+| Can Claude write my emails? | gap | seed |  |
+| Does Gemini work with Gmail and Google Docs? | gap | seed |  |
+| Can ChatGPT read a PDF or spreadsheet? | gap | seed |  |
+| Can ChatGPT make images? | gap | seed |  |
+| How do you write a good prompt for ChatGPT or Claude? | gap | seed |  |
+| Why does ChatGPT make things up? | gap | seed |  |
+
+**Open and local models:**
+
+| Question | Status | Source | Answered by / item |
+|---|---|---|---|
+| Can I run AI on my own computer? | gap | seed |  |
+| What is an open-weight AI model? | gap | seed | May end up in the AI glossary (#17) |
+| What computer do you need to run an AI model locally? | gap | seed |  |
+| Is DeepSeek safe to use for business? | gap | seed | Sibling: "Is it safe to put company data into ChatGPT or Claude?" below |
+| Llama vs ChatGPT: can a business use an open model instead? | gap | seed |  |
+
+**Agent and harness tools:**
+
+| Question | Status | Source | Answered by / item |
+|---|---|---|---|
+| What is Claude Code? | gap | seed | The harness concept is `ai-agents` ("What is an AI harness…"); this is the tool-name form |
+| Claude Code vs Cursor vs GitHub Copilot: which AI coding tool should you use? | gap | seed |  |
+| What is ChatGPT agent? | gap | seed |  |
+| What is a custom GPT, and how do you make one? | gap | seed |  |
+| What are Claude Projects? | gap | seed |  |
+| What are Gemini Gems? | gap | seed |  |
+| How do you connect an MCP server to Claude? | gap | seed | What MCP is lives in `ai-agents` ("What is MCP…") |
+| Can ChatGPT connect to my other apps? | gap | seed |  |
+
+**Models, choosing and the future:**
 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
