@@ -25,6 +25,9 @@ const HOST = new URL(SITE).host;
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const CHECK_NAME = "Cloudflare Pages";
 const WAIT_CAP_MS = 15 * 60_000;
+// Pages reports its check run within seconds of a push; none after this long means it
+// won't come (build skipped, app disconnected, check renamed).
+const NOT_REPORTED_CAP_MS = 5 * 60_000;
 const POLL_MS = 20_000;
 
 const args = new Set(process.argv.slice(2));
@@ -108,13 +111,16 @@ async function deployCheck() {
   return runs[0];
 }
 
-// Resolves to "success", another check conclusion, or "timeout".
+// Resolves to "success", another check conclusion, "not reported" or "timeout".
 async function waitForDeploy() {
-  const deadline = Date.now() + WAIT_CAP_MS;
-  while (Date.now() < deadline) {
+  const start = Date.now();
+  let seen = false;
+  while (Date.now() < start + WAIT_CAP_MS) {
     try {
       const run = await deployCheck();
+      seen ||= Boolean(run);
       if (run?.status === "completed") return run.conclusion ?? "unknown";
+      if (!seen && Date.now() >= start + NOT_REPORTED_CAP_MS) return "not reported";
       log(`"${CHECK_NAME}" is ${run ? run.status : "not reported yet"}; waiting`);
     } catch (err) {
       log(`could not read the deploy check run (${err.message}); waiting`);
@@ -176,7 +182,12 @@ async function main() {
   // 2. Wait for the deploy.
   if (canWait) {
     const conclusion = await waitForDeploy();
-    if (conclusion === "timeout") {
+    if (conclusion === "not reported") {
+      warn(
+        `no "${CHECK_NAME}" check run was reported for ${GITHUB_SHA} within 5 minutes ` +
+          "(build skipped, Cloudflare app disconnected or check renamed?); diffing the sitemap anyway",
+      );
+    } else if (conclusion === "timeout") {
       warn(`"${CHECK_NAME}" did not finish within 15 minutes; diffing the sitemap anyway`);
     } else if (conclusion !== "success") {
       log(`"${CHECK_NAME}" concluded "${conclusion}": nothing was deployed, nothing to submit`);
