@@ -117,7 +117,8 @@ export type Pick = {
 
 export type PickResult = {
   picks: Pick[];
-  // A free budget with sensitive data: the free options were passed over on purpose.
+  // A free budget with sensitive data, and some pick passed over a free tier the visitor could
+  // get because its data terms don't cover that data.
   freeWithSensitiveData: boolean;
 };
 
@@ -203,8 +204,7 @@ export function pickTools(data: ToolPicks, a: Answers): PickResult {
     picks.push(pick);
     if (picks.length === MAX_PICKS) break;
   }
-  const freeWithSensitiveData =
-    a.budget === "free" && a.sensitivity !== "general" && data.tools.some((t) => t.freeTier && !t.freeTier.businessData);
+  const freeWithSensitiveData = picks.some((p) => p.freeSkipped?.why === "data");
   return { picks, freeWithSensitiveData };
 }
 
