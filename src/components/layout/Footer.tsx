@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Github, Twitter, Linkedin, Mail } from 'lucide-react';
 import { Container } from '@/components/ui';
-import { BUSINESS, SAME_AS } from '@/lib/site';
+import { BUSINESS, LOCAL_PATH, SAME_AS } from '@/lib/site';
 
 const socialLinks = [
   { name: 'Appropos on GitHub', icon: Github, href: SAME_AS.github },
@@ -19,6 +19,7 @@ const footerLinks = [
   { name: 'About', href: '/#about' },
   { name: 'Contact', href: '/#contact' },
   { name: 'Blog', href: '/blog/' },
+  { name: "Coeur d'Alene", href: LOCAL_PATH },
 ];
 
 export default function Footer() {
@@ -49,7 +50,7 @@ export default function Footer() {
           </div>
 
           {/* Footer Links */}
-          <div className="flex justify-center gap-6">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {footerLinks.map((link) => (
               <motion.a
                 key={link.name}
@@ -62,7 +63,7 @@ export default function Footer() {
                     element.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}
-                className="text-foreground-secondary hover:text-foreground text-sm transition-colors duration-200"
+                className="whitespace-nowrap text-foreground-secondary hover:text-foreground text-sm transition-colors duration-200"
                 whileHover={{ y: -2 }}
               >
                 {link.name}

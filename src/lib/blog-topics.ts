@@ -15,6 +15,8 @@ export type BlogTopic = {
   // blog index. A standalone ~150-character answer.
   description: string;
   intro: string;
+  // Optional sentence under the intro linking a related hand-written page.
+  seeAlso?: { text: string; linkText: string; path: string };
 };
 
 export const BLOG_TOPICS: readonly BlogTopic[] = [
@@ -62,6 +64,11 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
       "Technology, AI and software for businesses in Coeur d'Alene and North Idaho: local context, resources and practical questions, with sources.",
     intro:
       "This hub covers technology and business in Coeur d'Alene and the rest of North Idaho, where Appropos is based. Its posts deal with questions local owners actually face, such as hiring tech help, adopting AI and finding local resources, and cite public sources for every local fact. There are no city-swapped pages here; each post has to have something specific to say about the area.",
+    seeAlso: {
+      text: "For what Appropos builds for local businesses and how to work with it, see",
+      linkText: "AI and software development in Coeur d'Alene",
+      path: "/coeur-dalene/",
+    },
   },
 ];
 

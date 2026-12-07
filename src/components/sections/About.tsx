@@ -1,9 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { CheckCircle2, MapPin, User } from 'lucide-react';
 import { Section } from '@/components/ui';
-import { BUSINESS } from '@/lib/site';
+import { BUSINESS, LOCAL_PATH } from '@/lib/site';
 
 const highlights = [
   'Transparent communication',
@@ -67,7 +68,11 @@ export default function About() {
             transition={{ delay: 0.3 }}
             className="text-foreground-secondary mb-8"
           >
-            We&apos;re based in Coeur d&apos;Alene, Idaho, and work with clients across the
+            We&apos;re based in{' '}
+            <Link href={LOCAL_PATH} className="text-primary hover:underline">
+              Coeur d&apos;Alene, Idaho
+            </Link>
+            , and work with clients across the
             Inland Northwest and remotely.
           </motion.p>
 

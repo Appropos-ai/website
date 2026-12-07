@@ -53,8 +53,30 @@ organizations, places and public sources (North Idaho College, the North Idaho S
 county data). Never write a post that would read the same with another city's name swapped in,
 and never make per-city pages (scaled content abuse under the standard). If public sources
 are too thin to answer a local question honestly, mark the bank row `skip` with the reason and
-pick another. The Coeur d'Alene services page is separate work (#8); don't duplicate it in a
-post.
+pick another. The Coeur d'Alene page (below) covers what Appropos does locally; don't
+duplicate it in a post.
+
+### The Coeur d'Alene page
+
+`/coeur-dalene/` (`src/app/coeur-dalene/page.tsx`) is the **one** page that owns local
+searches such as "software developer Coeur d'Alene" or "AI consultant North Idaho". It holds:
+
+- an **In short** answer: who Appropos is, what it builds, that it's based in Coeur d'Alene and
+  meets locally;
+- the services as they apply to local businesses (AI agents and automation, web and mobile
+  apps, integrations), worded from `Services.tsx`;
+- how a project works (intro call → scope → build → support), with **no timelines or prices**;
+- the service area as **one sentence**, built from `SERVICE_AREA` in `src/lib/site.ts`. The
+  same list is the Organization's `areaServed` in the JSON-LD, so edit it there only;
+- a link to the `coeur-dalene-tech` hub and its posts, a 3–6 item FAQ, and the one CTA.
+
+Rules: nearby towns (Post Falls, Hayden, Sandpoint, Spokane) are named on this page and **never
+get pages of their own**. It is a service-area business: no street address, ratings, prices,
+client names, "trusted by local businesses" or stats. Its facts are only the ones under
+**Facts** above plus what Jeff has confirmed: based in Coeur d'Alene with no public office,
+meets in person around the Inland Northwest, founder-led, post-launch support. New FAQ
+questions come from the bank's `coeur-dalene-tech` table and mustn't repeat an H2 or the FAQ of
+a local post.
 
 ## Entities with their own page
 
@@ -63,6 +85,7 @@ Link the first mention of these, once per post:
 | Entity | Link |
 |---|---|
 | Appropos services | `/#services` |
+| Appropos in Coeur d'Alene (working with Appropos locally) | `/coeur-dalene/` |
 | Booking a call | `/book/` (the CTA only) |
 | Jeff Pelton | `/about/jeff-pelton/` (the byline does this already) |
 | A blog topic | `/blog/topics/<topic>/` |

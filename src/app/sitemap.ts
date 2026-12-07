@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import type { MetadataRoute } from "next";
 import { getPublishedPosts, newestDate, postLastModified, postPath } from "@/lib/blog";
 import { BLOG_TOPICS, topicPath } from "@/lib/blog-topics";
-import { AUTHOR_PATH, SITE_URL } from "@/lib/site";
+import { AUTHOR_PATH, LOCAL_PATH, SITE_URL } from "@/lib/site";
 
 // Required so `output: 'export'` emits out/sitemap.xml at build time.
 export const dynamic = "force-static";
@@ -10,7 +10,7 @@ export const dynamic = "force-static";
 // Every hand-written page on the site. Trailing slashes match `trailingSlash: true` in
 // next.config.ts. Add new pages here. Blog posts and topic hubs are added from the
 // content itself (see sitemap() below), dated from their frontmatter rather than git.
-const PATHS = ["/", "/book/", AUTHOR_PATH];
+const PATHS = ["/", "/book/", AUTHOR_PATH, LOCAL_PATH];
 
 // Shared sources every page renders: the root layout, global styles, site facts and
 // metadata (src/lib/site.ts), and the UI primitives.
@@ -22,6 +22,13 @@ const PAGE_SOURCES: Record<string, string[]> = {
   "/": ["src/app/page.tsx", "src/components/sections", "src/components/layout", "src/components/blog", ...SHARED_SOURCES],
   "/book/": ["src/app/book", ...SHARED_SOURCES],
   [AUTHOR_PATH]: ["src/app/about/jeff-pelton", "src/components/blog", "src/components/layout", ...SHARED_SOURCES],
+  [LOCAL_PATH]: [
+    "src/app/coeur-dalene",
+    "src/components/blog",
+    "src/components/layout",
+    "src/lib/blog-topics.ts",
+    ...SHARED_SOURCES,
+  ],
 };
 
 function git(args: string[]): string | null {
@@ -50,6 +57,10 @@ function lastModified(path: string): string | undefined {
 // author page) also change when a post is published or updated.
 const LISTS_POSTS = new Set(["/", AUTHOR_PATH]);
 
+// Hand-written pages that list one topic's posts (the Coeur d'Alene page lists the
+// coeur-dalene-tech hub's posts) change when a post in that topic does.
+const LISTS_TOPIC: Record<string, string> = { [LOCAL_PATH]: "coeur-dalene-tech" };
+
 // The later of two lastmod values. Comparing as strings works: both start YYYY-MM-DD,
 // and a git timestamp sorts after a bare date on the same day.
 function later(a: string | undefined, b: string | undefined): string | undefined {
@@ -65,7 +76,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getPublishedPosts();
   const newestPost = newestDate(posts);
   return [
-    ...PATHS.map((path) => entry(path, LISTS_POSTS.has(path) ? later(lastModified(path), newestPost) : lastModified(path))),
+    ...PATHS.map((path) => {
+      const topic = LISTS_TOPIC[path];
+      const listed = LISTS_POSTS.has(path) ? posts : topic ? posts.filter((p) => p.topics.includes(topic)) : [];
+      return entry(path, later(lastModified(path), newestDate(listed)));
+    }),
     // The blog index changes when a post is published or updated.
     entry("/blog/", newestPost),
     // A hub with no published posts yet is noindex (see its page), so it stays out.

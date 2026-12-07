@@ -99,6 +99,13 @@ date) · **GSC** (a Search Console query).
 | Where can Coeur d'Alene businesses get help with AI? | covered | seed | `/blog/coeur-dalene-business-ai-help/` |
 | How do Coeur d'Alene businesses use AI today? | skip | seed | No public data on AI use by Coeur d'Alene or Kootenai County businesses (the Census survey is national); answered at the national level in `/blog/coeur-dalene-business-ai-help/` instead. Revisit if local data appears. |
 | Is there free small business help in Coeur d'Alene? | phrasing | seed | `/blog/coeur-dalene-business-ai-help/` (FAQ) |
-| How do you hire a software developer in Coeur d'Alene? | gap | seed | Overlaps the Coeur d'Alene services page (#8): check Rule 2 first |
+| How do you hire a software developer in Coeur d'Alene? | phrasing | seed | `/coeur-dalene/` (answers it as "What does Appropos build…" and "How does a project work?"; add the exact wording if it turns up in PAA) |
+| What does Appropos build for Coeur d'Alene businesses? | covered | seed | `/coeur-dalene/` (H2) |
+| How does a project with Appropos work? | covered | seed | `/coeur-dalene/` (H2) |
+| Do you work with businesses outside Coeur d'Alene? | covered | seed | `/coeur-dalene/` (H2) |
+| Can we meet in person? | covered | seed | `/coeur-dalene/` (FAQ) |
+| Who will I work with? | covered | seed | `/coeur-dalene/` (FAQ) |
+| Do you support software after it launches? | covered | seed | `/coeur-dalene/` (FAQ) |
+| Does Appropos have an office I can visit? | covered | seed | `/coeur-dalene/` (FAQ) |
 | Is there a tech industry in Coeur d'Alene? | gap | seed | |
 | Where can you learn to code in North Idaho? | gap | seed | |
