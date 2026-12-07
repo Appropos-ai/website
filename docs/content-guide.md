@@ -9,6 +9,38 @@ adds what is specific to Appropos and doesn't repeat the standard.
 To write a post, run **`/blog-post`** (`.claude/commands/blog-post.md`). It walks through
 this guide, the question bank and the Part A checklist.
 
+## What we cover
+
+The areas Appropos specializes in: the single source of truth for what the blog and the
+marketing copy cover (Jeff Pelton, 2026-12-07). Areas are added or removed only with Jeff's
+say-so; record any change here, in the topic registry (`src/lib/blog-topics.ts`) and, for a
+service, in `src/lib/services.ts`. One hub per area: sub-topics are posts, not pages.
+
+| Area (hub name) | Sub-topics | Hub slug | Homepage service group |
+|---|---|---|---|
+| AI agents & orchestration | agent personas, multi-agent orchestration, AI harnesses (e.g. Claude Code, agent SDKs), MCP and tool use | `ai-agents` | AI agents & automation |
+| AI models compared | new model releases, head-to-head comparisons with competitors, choosing a model, where AI is heading (incl. superintelligence) | `ai-models` | AI agents & automation |
+| AI workflows & automation | designing and building AI-automated workflows, human-in-the-loop, reliability and cost | `ai-automation` | AI agents & automation |
+| Building software with AI | creating software with AI, maintaining it, deploying it, cloud architecture for AI-powered software | `software-development` | Software & cloud |
+| Web & mobile apps | web apps vs app-store apps, native vs cross-platform, shipping and running an app | `app-development` | Software & cloud |
+| AI content & media | creating assets with AI, video generation, video editing, social media posting | `ai-content` | AI marketing & growth |
+| AI growth marketing | running ads, SEO and AEO (search and answer-engine optimization), content writing, lead generation | `ai-growth` | AI marketing & growth |
+| AI for small businesses | practical AI for one kind of local business per post, plus cross-industry small-business questions (see **Small-business industry posts**) | `ai-small-business` | none (draws on all three) |
+| Coeur d'Alene / North Idaho tech | local technology and business questions with real local substance (see **Local topics**) | `coeur-dalene-tech` | none (see `/coeur-dalene/`) |
+
+The homepage groups and their cards (`src/lib/services.ts`):
+
+- **AI agents & automation:** AI orchestration, AI assistants & agents, intelligent automation.
+- **Software & cloud:** web development, mobile apps, API development, cloud architecture &
+  deployment, software maintenance & support, data engineering.
+- **AI marketing & growth:** AI content & video production, social media management, paid
+  ads, SEO & AEO, content writing, lead generation. **Appropos delivers these for clients**
+  (Jeff, 2026-12-07), so they are services, not just topics.
+
+The registry is the source for hub slugs and names: hub pages, the blog nav, the JSON-LD
+`knowsAbout` and the homepage hub links all read it, so nothing else hard-codes a hub list.
+`ai-future` was folded into `ai-models` (it never had a post, so it has no redirect).
+
 ## Audience (reader 1)
 
 - **Owners and operators of small and mid-size businesses**, in North Idaho and remotely,
@@ -17,6 +49,10 @@ this guide, the question bank and the Part A checklist.
   and what's the catch?
 - **Technical leads** evaluating a development partner. They want precise terms used
   correctly and honest trade-offs.
+- **Businesses buying marketing and growth help**: owners and marketing leads deciding
+  whether to use AI for content, video, social media, ads, SEO/AEO or lead generation, or to
+  hire someone to run it. They want to know what the work involves, what AI does well and
+  badly in it, and how to judge the results.
 
 Write for the first group and stay correct for the second. Use the vocabulary correctly: an
 **AI agent** chooses its own steps and calls tools; a **workflow** or **automation** runs
@@ -27,8 +63,9 @@ an agent. Explain "LLM", "API" and "MCP" on first use.
 
 - **About Appropos:** only what's on the live site and in `src/lib/site.ts`. Appropos is Jeff
   Pelton's AI agent and software studio in Coeur d'Alene, Idaho, building AI agents,
-  automations and custom web and mobile apps, locally and remotely. The services are the ones
-  listed in `src/components/sections/Services.tsx`. Nothing else: no team size, years in
+  automations, custom web and mobile apps, and AI-assisted marketing, locally and remotely.
+  The services are the ones listed in `src/lib/services.ts` (rendered by
+  `src/components/sections/Services.tsx`). Nothing else: no team size, years in
   business, client counts, tech partnerships or certifications.
 - **No invented clients, quotes, testimonials or figures. No case studies until there are
   real ones** that the client has agreed to. A worked example says it is one ("Here is a
@@ -41,10 +78,47 @@ an agent. Explain "LLM", "API" and "MCP" on first use.
   changes (a survey period, a catalog term).
 - **Claims about AI vendors and models** need a source from that vendor. The field moves
   monthly: date what you say ("as of December 2026") and don't predict.
-- **Superintelligence and AI-future posts** separate what is known (published research, what
+- **Model-comparison posts (`ai-models`)** carry a visible "Checked on <date>" line near the
+  top. Every model or competitor fact (pricing, context window, benchmark, availability)
+  cites the vendor's own published page, not a news story or leaderboard summary. Bump
+  `updatedDate` only when those facts are re-checked, and update the "Checked on" line with
+  it. Be fair: say where each option is the better fit, including where a competitor beats the
+  model you'd pick (the standard's "Page types that get cited").
+- **Marketing-services posts (`ai-content`, `ai-growth`)** may say Appropos delivers that work
+  and link `/#ai-marketing-growth`, but never invent results, clients, campaign or ad
+  performance figures, rankings or follower counts.
+- **Superintelligence and AI-future posts** (now in `ai-models`) separate what is known (published research, what
   labs have stated) from opinion, and label opinion as such. No hype, no doom.
 - **The author bio** (`src/app/about/jeff-pelton/`) holds only what Jeff has confirmed. Don't
   add credentials, history or claims to it, or to a byline, without his say-so.
+
+## Small-business industry posts
+
+The `ai-small-business` hub answers owners of local small businesses wondering how AI fits
+their kind of business: one industry per post, worded as the owner would ask ("How can a
+restaurant use AI?"), plus cross-industry questions (AI receptionists, review replies,
+booking and reminders, what AI costs, where to start). A run of "AI for <industry>" pages is
+exactly what the standard calls **scaled content abuse** when the pages are interchangeable,
+so every industry post must:
+
+- **Be specific to its industry.** Name that industry's real tasks (a salon's no-shows,
+  rebooking and rebook reminders; a restaurant's phone orders, menu costing, reviews and
+  staffing).
+- **Name the software that industry already runs.** Name the booking, POS or field-service
+  systems it typically uses, and say whether they offer AI features, sourced from the vendor's
+  own pages.
+- **Give one concrete workflow** a business could set up, and say what *not* to hand to AI.
+- **Cite a source for any statistic.** No figures without one.
+- **Use no invented local businesses or examples.** Present a hypothetical clearly as one
+  ("Take a four-chair salon…").
+- **Pass the uniqueness test.** If swapping the industry name leaves the post mostly true, it
+  fails: rewrite it or drop it (mark the bank row `skip` with the reason).
+- **Keep the local angle real.** Mention Coeur d'Alene / North Idaho only when there is
+  something local to say (seasonality, tourism, a local resource). Never city-swap.
+- **Link the hub, not industry landing pages.** There are no per-industry landing pages; the
+  hub page lists the posts.
+- **Follow the scheduled rotation.** About one post in three comes from this hub until each
+  starting industry in the bank has a post (`/blog-post` applies it when picking a question).
 
 ## Local topics
 
@@ -64,7 +138,7 @@ searches such as "software developer Coeur d'Alene" or "AI consultant North Idah
 - an **In short** answer: who Appropos is, what it builds, that it's based in Coeur d'Alene and
   meets locally;
 - the services as they apply to local businesses (AI agents and automation, web and mobile
-  apps, integrations), worded from `Services.tsx`;
+  apps, integrations), worded from `src/lib/services.ts`;
 - how a project works (intro call → scope → build → support), with **no timelines or prices**;
 - the service area as **one sentence**, built from `SERVICE_AREA` in `src/lib/site.ts`. The
   same list is the Organization's `areaServed` in the JSON-LD, so edit it there only (a town
@@ -86,7 +160,7 @@ Link the first mention of these, once per post:
 
 | Entity | Link |
 |---|---|
-| Appropos services | `/#services` |
+| Appropos services | `/#services` (a group: `/#ai-agents-automation`, `/#software-cloud`, `/#ai-marketing-growth`) |
 | Appropos in Coeur d'Alene (working with Appropos locally) | `/coeur-dalene/` |
 | Booking a call | `/book/` (the CTA only) |
 | Jeff Pelton | `/about/jeff-pelton/` (the byline does this already) |
@@ -107,7 +181,8 @@ Internal links use the trailing-slash form. Don't link to a post that isn't publ
 
 ## Cadence
 
-**At most 3 posts a week**; the schedule files 2 (Monday and Thursday). A post publishes when
+**3 posts a week** (Monday, Wednesday and Friday at 09:00), the standard's ceiling for a
+young domain. A post publishes when
 its merge request merges: there is no scheduled-publish job. Use today's date as
 `publishDate`.
 

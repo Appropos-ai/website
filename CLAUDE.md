@@ -74,6 +74,9 @@ and screenshot the affected page in a headless browser.
 
 ## Blog
 
+- **What Appropos covers:** read "What we cover" in `docs/content-guide.md` before writing
+  posts or marketing copy. It lists the specialization areas, their hubs and homepage service
+  groups (`src/lib/services.ts`); areas change only with Jeff's say-so.
 - **Writing a post:** run `/blog-post` (`.claude/commands/blog-post.md`). The rules are in
   `docs/content-guide.md` (the project companion to the shared SEO/AEO standard,
   `~/aws-jeffshouse/guides/seo-aeo-content.md`) and the candidate questions in

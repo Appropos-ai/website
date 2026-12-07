@@ -1,4 +1,4 @@
-import { LOCAL_PATH } from "@/lib/site";
+import { LOCAL_PATH } from "@/lib/paths";
 
 // The blog's topic registry: the only taxonomy. Each topic gets a hub page at
 // /blog/topics/<slug>/, and this order is the order hubs appear in on the blog index,
@@ -21,33 +21,42 @@ export type BlogTopic = {
   seeAlso?: { text: string; linkText: string; path: string };
 };
 
-export const BLOG_TOPICS: readonly BlogTopic[] = [
+const TOPICS = [
   {
     slug: "ai-agents",
     name: "AI agents & orchestration",
     title: "AI agents and orchestration",
     description:
-      "What AI agents are, how they call tools and data to finish real tasks, and how a business decides where one is worth building and running.",
+      "What AI agents are, how they call tools through MCP, and how personas, harnesses and multi-agent orchestration turn a model into reliable work.",
     intro:
-      "An AI agent is software that uses a large language model to decide its own next step: it reads a goal, calls tools such as a search, a database or an email inbox, checks the result and keeps going until the task is done or it needs a person. Orchestration is the plumbing around that loop: which model handles which step, what the agent is allowed to touch, and how its work is logged and reviewed. The posts here explain how agents work and where they help a business.",
+      "An AI agent is software that uses a large language model to decide its own next step: it reads a goal, calls tools such as a search, a database or an email inbox, checks the result and keeps going until the task is done or it needs a person. Orchestration is the plumbing around that loop: the harness that runs the agent (Claude Code or an agent SDK, for example), the tools it can reach through MCP, the persona and instructions it works under, and how several agents split up and hand off work. The posts here explain how agents work and where they help a business.",
   },
   {
-    slug: "ai-future",
-    name: "AI strategy & the road to superintelligence",
-    title: "AI strategy and the road to superintelligence",
+    slug: "ai-models",
+    name: "AI models compared",
+    title: "AI models compared",
     description:
-      "Where AI is heading, what superintelligence would mean, and how a small or mid-size business plans for fast-changing AI without betting the company.",
+      "New AI model releases, head-to-head comparisons from vendors' own published facts, how to choose a model for a job, and where AI is heading.",
     intro:
-      "AI strategy is the set of decisions a business makes about which work to hand to AI, which tools to trust, and how to keep up as models improve every few months. Superintelligence means AI that is better than the best people at nearly every intellectual task, and the companies building frontier models say they are working toward it. The posts here look at where the technology is going, what is known and what is guesswork, and what it means for a business planning the next few years.",
+      "Choosing an AI model means matching a job to a model's strengths, price and limits, and those change every few months as vendors ship new releases. The posts here compare models from OpenAI, Anthropic, Google and others using each vendor's own published pricing, context windows and benchmarks, say where each is the better fit, and date every check. They also look at where the technology is heading, including superintelligence, and keep what is known separate from guesswork.",
+  },
+  {
+    slug: "ai-automation",
+    name: "AI workflows & automation",
+    title: "AI workflows and automation",
+    description:
+      "How to design and build AI-automated workflows: which steps to hand to a model, where a person stays in the loop, and keeping them reliable and affordable.",
+    intro:
+      "An AI-automated workflow is a fixed series of steps, such as reading an email, sorting it and drafting a reply, in which a language model handles the steps that need judgment over text. Unlike an agent, the workflow does not choose its own path, which makes it easier to test and predict. The posts here cover how to design one, where a person should approve the output, and how to keep it reliable and its running costs in check.",
   },
   {
     slug: "software-development",
-    name: "Software development",
-    title: "Custom software development",
+    name: "Building software with AI",
+    title: "Building software with AI",
     description:
-      "How custom software gets planned, built and maintained, what it costs to own, and how to choose and work with a development partner.",
+      "How software gets built, maintained and deployed with AI coding tools, what it costs to own, and the cloud architecture behind AI-powered apps.",
     intro:
-      "Custom software development is designing, building and maintaining software for one organization's own needs, rather than buying a product off the shelf. Most of the cost and risk sits outside the code itself: deciding what to build, keeping the scope honest, and owning the result after launch. The posts here cover how projects are planned and run, how to evaluate a developer, and when custom software is the right call.",
+      "Building software with AI means using AI coding tools to plan, write, test and maintain software, and building products that call AI models themselves. The tools change how fast code gets written, but most of the cost and risk still sits outside the code: deciding what to build, reviewing what the AI produced, deploying it and owning it after launch. The posts here cover creating, maintaining and deploying software with AI, and the cloud architecture that AI-powered software runs on.",
   },
   {
     slug: "app-development",
@@ -59,8 +68,35 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
       "App development covers web apps that run in a browser and mobile apps installed from the Apple App Store or Google Play. The first decisions shape everything after them: web or app store, native or cross-platform, and what has to work offline. The posts here explain those trade-offs, what an app needs besides its screens (accounts, data, hosting, updates), and how to get from an idea to something people use.",
   },
   {
+    slug: "ai-content",
+    name: "AI content & media",
+    title: "AI content and media",
+    description:
+      "Creating images, video and other marketing assets with AI: video generation and editing, keeping it on-brand, and posting it to social media.",
+    intro:
+      "AI content production is using generative AI tools to create and edit marketing assets: images, graphics, short videos, voice-overs and the posts that carry them. The tools can draft an asset in minutes, but a person still has to check it is accurate, on-brand and cleared to use. The posts here cover creating assets with AI, generating and editing video, and planning and posting the results on social media.",
+  },
+  {
+    slug: "ai-growth",
+    name: "AI growth marketing",
+    title: "AI growth marketing",
+    description:
+      "Using AI to run ads, write content, generate leads and get found in search and AI answers: SEO and AEO (answer engine optimization) explained.",
+    intro:
+      "AI growth marketing is using AI tools to run the work that brings in customers: paid ads, content writing, lead generation, and search engine optimization (SEO) along with answer engine optimization (AEO), which is getting a business named in AI answers from ChatGPT, Google and others. AI speeds up drafting and testing, but the strategy and the facts still need a person. The posts here explain how each channel works and where AI helps.",
+  },
+  {
+    slug: "ai-small-business",
+    name: "AI for small businesses",
+    title: "AI for small businesses",
+    description:
+      "Practical AI for local small businesses, one industry at a time: real tasks, the software each trade already uses, and what not to hand to AI.",
+    intro:
+      "AI for a small business is mostly about the tasks an owner already does every week, such as answering the phone, booking appointments, replying to reviews and posting to social media, and often starts with AI features in software the business already pays for. Each post here takes one kind of local business, names its real tasks and the systems it typically runs, and walks through one workflow worth setting up and what to keep in human hands. Posts that apply to every small business, such as what AI costs and where to start, are here too.",
+  },
+  {
     slug: "coeur-dalene-tech",
-    name: "Technology & business in Coeur d'Alene",
+    name: "Coeur d'Alene / North Idaho tech",
     title: "Technology and business in Coeur d'Alene",
     description:
       "Technology, AI and software for businesses in Coeur d'Alene and North Idaho: local context, resources and practical questions, with sources.",
@@ -72,7 +108,13 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
       path: LOCAL_PATH,
     },
   },
-];
+] as const satisfies readonly BlogTopic[];
+
+// A hub slug. Other data that names hubs (the homepage service groups in
+// src/lib/services.ts) is typed by it, so a misspelt or removed hub fails the build.
+export type TopicSlug = (typeof TOPICS)[number]["slug"];
+
+export const BLOG_TOPICS: readonly BlogTopic[] = TOPICS;
 
 export function getTopic(slug: string): BlogTopic | undefined {
   return BLOG_TOPICS.find((t) => t.slug === slug);

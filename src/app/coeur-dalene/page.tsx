@@ -38,7 +38,7 @@ const stateGroups = [...new Set(SERVICE_AREA.map((c) => c.region))].map(
 const serviceArea =
   stateGroups.length > 1 ? `${stateGroups.slice(0, -1).join(", ")}, and ${stateGroups.at(-1)}` : stateGroups[0];
 
-// The home page's services (src/components/sections/Services.tsx), grouped by what a
+// The home page's services (src/lib/services.ts), grouped by what a
 // local business usually asks for.
 const services = [
   {

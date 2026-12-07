@@ -6,7 +6,7 @@ argument-hint: [a "Blog post:" work item number, a question to answer, or a slug
 Write a blog post for appropos.ai. `$ARGUMENTS` is one of:
 
 - **a work item number** (`7`, `#7`): a `Blog post: <question>` item filed by the
-  `blog-post-mon` / `blog-post-thu` schedule. Read it in full first, with its comments
+  scheduled blog-post runs (Mon/Wed/Fri). Read it in full first, with its comments
   (`cowboy items view <N> --comments`, or the forge command your prompt gives). Its body
   names the question and the question-bank row. That question is the post's question.
 - **a question**: write the post that answers it.
@@ -14,12 +14,22 @@ Write a blog post for appropos.ai. `$ARGUMENTS` is one of:
 - **empty**: propose three `gap` questions from `docs/seo-question-bank.md` that no post
   covers, one per topic where possible. In an unattended run, take the first and say so.
 
+**Picking a question (rotation).** When you choose the question (an empty run, or a schedule
+filing an item), about one post in three comes from the `ai-small-business` hub until each
+starting industry in the bank has a post: count the last three published posts
+(`ls -t src/content/blog/`, or their `publishDate`) and, if none of them is in
+`ai-small-business`, pick from that hub. Otherwise spread picks across the hubs in
+"What we cover" (`docs/content-guide.md`), favouring hubs with no published post yet.
+
 Never ask for input mid-run. If a step can't be done honestly (no sources, the question
 duplicates a post), stop and say why rather than writing a weaker post.
 
 1. **Read the rules.** `docs/content-guide.md` in full, then Part A of
    `~/aws-jeffshouse/guides/seo-aeo-content.md` (or load the `seo-aeo-content` skill). Read
-   `src/content/blog/what-is-an-ai-agent.mdx` as the reference post.
+   `src/content/blog/what-is-an-ai-agent.mdx` as the reference post. Check the post's hub
+   against "What we cover", and follow its hub rules: the industry guardrails for an
+   `ai-small-business` post, the comparison rule for an `ai-models` post, the
+   marketing-services rule for an `ai-content` or `ai-growth` post.
 2. **Pin the one question and dedupe it (Rule 2).** Find its row in
    `docs/seo-question-bank.md`. Then check that no published post already answers it:
    `ls src/content/blog/`, and `grep -ril "<2–3 key words>" src/content/blog/` for each
@@ -33,7 +43,7 @@ duplicates a post), stop and say why rather than writing a weaker post.
 3. **Research before writing.** Every outside fact comes from a public page you actually
    opened, cited inline with a link to the primary source (Rule 5). Note each claim with its
    URL as you go; you'll report them. Facts about Appropos come only from the live site
-   (`src/lib/site.ts`, `src/components/sections/`). No invented clients, quotes, case studies,
+   (`src/lib/site.ts`, `src/lib/services.ts`, `src/components/sections/`). No invented clients, quotes, case studies,
    figures or prices. A worked example says it is one. For a `coeur-dalene-tech` post, if
    public sources can't support ~600 honest words with real local substance, stop: mark the
    row `skip` with the reason, and report that.

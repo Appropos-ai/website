@@ -21,12 +21,14 @@ gap. This is the source list for new posts and FAQ additions. The method is in
 Collect by hand (scraping Google breaks its terms). Re-collect each head term about once a quarter.
 
 **Collected so far:** none yet. Every row below is `source: seed`: drafted from the blog's
-topics on 2026-12-06, not yet seen in a PAA box. When a seed question turns up in PAA, change its
+topics on 2026-12-06, and for the hubs added with "What we cover" (`docs/content-guide.md`) on
+2026-12-07, not yet seen in a PAA box. When a seed question turns up in PAA, change its
 source to `PAA <head term> (YYYY-MM-DD)` and adopt Google's exact wording.
 
 **Head terms to collect next:** "AI agent", "AI agent for small business", "custom software
 development", "app development cost", "AI consultant Coeur d'Alene", "software developer Coeur
-d'Alene", "superintelligence".
+d'Alene", "superintelligence", "Claude vs GPT", "AI workflow automation", "AI video
+generator", "answer engine optimization", "AI for restaurants", "AI receptionist".
 
 ## How to use it when writing
 
@@ -56,20 +58,45 @@ date) · **GSC** (a Search Console query).
 | How do you keep an AI agent from making mistakes? | phrasing | seed | `/blog/what-is-an-ai-agent/` (FAQ); a full post is still a gap |
 | What is multi-agent orchestration? | gap | seed | |
 | Should a business build its own AI agent or buy one? | gap | seed | |
+| How do you orchestrate multiple AI agents? | gap | seed | |
+| What is an AI agent persona, and how do you write one? | gap | seed | |
+| What is an AI harness, and how is Claude Code different from an agent SDK? | gap | seed | |
+| How do AI agents use tools? | gap | seed | |
+| How do you build an MCP server? | gap | seed | |
+| How do you give an AI agent access to company data safely? | gap | seed | |
 
-### Topic: AI strategy & the road to superintelligence (`ai-future`)
+### Topic: AI models compared (`ai-models`)
 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
 | What is superintelligence? | gap | seed | |
 | What is the difference between AGI and superintelligence? | gap | seed | |
-| How should a small business prepare for AI? | gap | seed | |
 | Will AI replace small business jobs? | gap | seed | |
 | How do you write an AI policy for a small business? | gap | seed | |
 | Which AI model should a business use? | gap | seed | |
 | Is it safe to put company data into ChatGPT or Claude? | gap | seed | |
+| Claude vs GPT vs Gemini for coding: which is better? | gap | seed | |
+| Which AI model is best for writing? | gap | seed | |
+| What is a context window in an AI model? | gap | seed | |
+| How do AI model prices compare? | gap | seed | |
+| Open-source vs closed AI models: which should a business use? | gap | seed | |
+| How do you test which AI model works best for a task? | gap | seed | |
+| What changed in the latest Claude, GPT and Gemini releases? | gap | seed | |
+| When will AI reach superintelligence? | gap | seed | |
 
-### Topic: Software development (`software-development`)
+### Topic: AI workflows & automation (`ai-automation`)
+
+| Question | Status | Source | Answered by / item |
+|---|---|---|---|
+| How do I automate a workflow with AI? | gap | seed | |
+| What is the difference between AI automation and an AI agent? | gap | seed | |
+| What is human-in-the-loop AI? | gap | seed | |
+| Which business processes should you automate with AI first? | gap | seed | |
+| How do you make an AI workflow reliable? | gap | seed | |
+| How much does it cost to run an AI workflow? | gap | seed | |
+| Zapier vs n8n vs Make for AI automation: which should you use? | gap | seed | |
+
+### Topic: Building software with AI (`software-development`)
 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
@@ -80,6 +107,12 @@ date) · **GSC** (a Search Console query).
 | What is an MVP in software development? | gap | seed | |
 | Who owns the code when you hire a developer? | gap | seed | |
 | What does it cost to maintain software after launch? | gap | seed | |
+| Can AI write production-ready code? | gap | seed | |
+| How do you build software with AI coding tools? | gap | seed | |
+| How do you deploy an AI app to the cloud? | gap | seed | |
+| What cloud architecture does an AI-powered app need? | gap | seed | |
+| How do you maintain code written by AI? | gap | seed | |
+| Is AI-generated code secure? | gap | seed | |
 
 ### Topic: Web & mobile apps (`app-development`)
 
@@ -92,7 +125,84 @@ date) · **GSC** (a Search Console query).
 | How long does it take to get an app into the App Store? | gap | seed | |
 | React Native vs Flutter: what's the difference? | gap | seed | |
 
-### Topic: Technology & business in Coeur d'Alene (`coeur-dalene-tech`)
+### Topic: AI content & media (`ai-content`)
+
+| Question | Status | Source | Answered by / item |
+|---|---|---|---|
+| Can AI make marketing videos? | gap | seed | |
+| What is the best AI video generator for business? | gap | seed | |
+| How do you edit video with AI? | gap | seed | |
+| Can you use AI-generated images commercially? | gap | seed | |
+| How do you keep AI-generated content on-brand? | gap | seed | |
+| Can AI manage your social media posting? | gap | seed | |
+
+### Topic: AI growth marketing (`ai-growth`)
+
+| Question | Status | Source | Answered by / item |
+|---|---|---|---|
+| What is answer engine optimization? | gap | seed | |
+| What is the difference between SEO and AEO? | gap | seed | |
+| How do you get your business mentioned in ChatGPT answers? | gap | seed | |
+| Can AI run Google Ads? | gap | seed | |
+| Does AI-written content rank on Google? | gap | seed | |
+| How do you use AI for lead generation? | gap | seed | |
+| Is AI good at writing ad copy? | gap | seed | |
+| How do you measure traffic from AI search? | gap | seed | |
+
+### Topic: AI for small businesses (`ai-small-business`)
+
+Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business industry posts"): one post per industry, specific to its tasks and software, never city-swapped. About one scheduled post in three comes from this hub until every industry row has a post.
+
+**Industries** (in order: food & hospitality, recreation & tourism, personal services, home & trade, professional & health, retail & other):
+
+| Question | Status | Source | Answered by / item |
+|---|---|---|---|
+| How can a restaurant or café use AI? | gap | seed | |
+| How can a brewery, winery or distillery use AI? | gap | seed | |
+| How can caterers and food trucks use AI? | gap | seed | |
+| How can a hotel, inn or B&B use AI? | gap | seed | |
+| How can vacation rental hosts use AI? | gap | seed | |
+| How can an event or wedding venue use AI? | gap | seed | |
+| How can outdoor outfitters and guides use AI? | gap | seed | |
+| How can a boat, marina or watercraft rental business use AI? | gap | seed | |
+| How can a golf course use AI? | gap | seed | |
+| How can a ski or bike shop use AI? | gap | seed | |
+| How can a tour operator use AI? | gap | seed | |
+| What AI tools do hair salons and barbers use? | gap | seed | |
+| How can a nail salon, spa or esthetician use AI? | gap | seed | |
+| How can a gym or fitness studio use AI? | gap | seed | |
+| How can pet groomers and boarding kennels use AI? | gap | seed | |
+| How can HVAC, plumbing and electrical contractors use AI? | gap | seed | |
+| How can roofers and general contractors use AI? | gap | seed | |
+| How can a landscaping or snow removal business use AI? | gap | seed | |
+| How can a cleaning business use AI? | gap | seed | |
+| How can an auto repair shop use AI? | gap | seed | |
+| How can real estate agents use AI? | gap | seed | |
+| How can property managers use AI? | gap | seed | |
+| How can an insurance agency use AI? | gap | seed | |
+| How can accountants and bookkeepers use AI? | gap | seed | |
+| How can a small law office use AI? | gap | seed | |
+| How can a dental office use AI? | gap | seed | |
+| How can a chiropractic or physical therapy clinic use AI? | gap | seed | |
+| How can a veterinary clinic use AI? | gap | seed | |
+| How can a boutique or gift shop use AI? | gap | seed | |
+| How can a nonprofit use AI? | gap | seed | |
+
+**Cross-industry:**
+
+| Question | Status | Source | Answered by / item |
+|---|---|---|---|
+| How should a small business prepare for AI? | gap | seed | |
+| Is an AI receptionist worth it for a small business? | gap | seed | |
+| Can AI answer my business phone? | gap | seed | |
+| Should you reply to Google reviews with AI? | gap | seed | |
+| Can AI handle appointment booking and reminders? | gap | seed | |
+| How can a small business use AI for social media posts and ads on a small budget? | gap | seed | |
+| Can AI do bookkeeping for a small business? | gap | seed | |
+| How much does AI cost a small business? | gap | seed | |
+| Where should a small business start with AI? | gap | seed | |
+
+### Topic: Coeur d'Alene / North Idaho tech (`coeur-dalene-tech`)
 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
