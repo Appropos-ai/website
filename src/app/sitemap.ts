@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import type { MetadataRoute } from "next";
 import { getPublishedPosts, newestDate, postLastModified, postPath } from "@/lib/blog";
 import { BLOG_TOPICS, topicPath } from "@/lib/blog-topics";
+import { linkedPostSlugs } from "@/lib/ai-tool-picks";
 import { getGlossary } from "@/lib/glossary";
 import { AI_COST_ESTIMATOR_PATH, AI_TOOL_PICKER_PATH, AUTHOR_PATH, EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH, SITE_URL, TOOLS_PATH } from "@/lib/site";
 
@@ -90,7 +91,7 @@ const PAGE_SOURCES: Record<string, string[]> = {
     ...SHARED_SOURCES,
   ],
   // The picker changes when a rule or a price it quotes is re-checked, or a linked glossary
-  // term changes.
+  // term changes. A linked post is dated in sitemap() below.
   [AI_TOOL_PICKER_PATH]: [
     "src/app/tools/ai-tool-picker",
     "src/content/ai-tool-picks.json",
@@ -147,6 +148,10 @@ const LISTS_TOPIC: Record<string, string> = { [LOCAL_PATH]: "coeur-dalene-tech" 
 // updating a linked post changes the page.
 const glossaryPosts = new Set(getGlossary().flatMap((t) => (t.relatedPost ? [t.relatedPost] : [])));
 
+// The AI tool picker shows the title of each post a rule or job note links, so publishing or
+// updating one of those posts changes the page too.
+const pickerPosts = linkedPostSlugs();
+
 // The later of two lastmod values. Comparing as strings works: both start YYYY-MM-DD,
 // and a git timestamp sorts after a bare date on the same day.
 function later(a: string | undefined, b: string | undefined): string | undefined {
@@ -170,7 +175,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ? posts.filter((p) => p.topics.includes(topic))
           : path === GLOSSARY_PATH
             ? posts.filter((p) => glossaryPosts.has(p.slug))
-            : [];
+            : path === AI_TOOL_PICKER_PATH
+              ? posts.filter((p) => pickerPosts.has(p.slug))
+              : [];
       return entry(path, later(lastModified(path), newestDate(listed)));
     }),
     // The blog index changes when a post is published or updated.

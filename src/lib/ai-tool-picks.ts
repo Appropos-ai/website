@@ -269,6 +269,14 @@ export function validatePicks(raw: unknown, plans: Map<string, ToolPrice>, links
   return data;
 }
 
+// The slugs every rule and job note names in `post`, read straight from the file (the sitemap
+// dates the picker from them; getAiToolPicks() validates them).
+export function linkedPostSlugs(): Set<string> {
+  const raw = JSON.parse(fs.readFileSync(path.join(process.cwd(), PICKS_FILE), "utf8")) as { rules?: Obj[]; jobNotes?: Obj[] };
+  const slugs = [...(raw.rules ?? []), ...(raw.jobNotes ?? [])].map((o) => o.post);
+  return new Set(slugs.filter((s): s is string => typeof s === "string").map((s) => s.trim()));
+}
+
 // The tools, rules and job notes, in file order, with prices and related links resolved.
 export async function getAiToolPicks(): Promise<ToolPicks> {
   const file = path.join(process.cwd(), PICKS_FILE);
