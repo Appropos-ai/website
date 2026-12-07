@@ -8,3 +8,7 @@ export const LOCAL_PATH = "/coeur-dalene/";
 
 // The local AI and tech events calendar (src/app/events/, data in src/content/events.json).
 export const EVENTS_PATH = "/events/";
+
+// The plain-English AI glossary (src/app/glossary/, data in src/content/glossary.json).
+// Each term is an anchor on it: `${GLOSSARY_PATH}#<slug>`.
+export const GLOSSARY_PATH = "/glossary/";

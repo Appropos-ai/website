@@ -57,7 +57,8 @@ The registry is the source for hub slugs and names: hub pages, the blog nav, the
 Write for the first group and stay correct for the second. Use the vocabulary correctly: an
 **AI agent** chooses its own steps and calls tools; a **workflow** or **automation** runs
 fixed steps (possibly with an LLM inside); a **chatbot** answers. Don't call every automation
-an agent. Explain "LLM", "API" and "MCP" on first use.
+an agent. Explain "LLM", "API" and "MCP" on first use. The glossary (`/glossary/`) uses this
+vocabulary too: keep its definitions and the posts in step.
 
 ## Facts: where they come from
 
@@ -170,8 +171,36 @@ Link the first mention of these, once per post:
 | Jeff Pelton | `/about/jeff-pelton/` (the byline does this already) |
 | A blog topic | `/blog/topics/<topic>/` |
 | Another post | `/blog/<slug>/` |
+| An AI term in the glossary | `/glossary/#<slug>` (see **Glossary**) |
 
 Internal links use the trailing-slash form. Don't link to a post that isn't published yet.
+
+## Glossary
+
+`/glossary/` (`src/app/glossary/page.tsx`) defines AI terms in plain English, one entry per
+term on one page. Per-term pages would be thin, scaled content: don't add them.
+
+- **Data:** `src/content/glossary.json`, validated at build by `src/lib/glossary.ts` (a bad
+  entry fails the build). Each entry has:
+
+  | Field | Rule |
+  |---|---|
+  | `term` | Required, as displayed, unique ignoring case. Spell out an acronym: `Retrieval-augmented generation (RAG)`. |
+  | `slug` | Required, kebab-case, unique: the anchor (`/glossary/#rag`). Use the short form people search (`rag`, `mcp`, `llm`). **Never change a published slug**: posts and other pages link it. |
+  | `category` | Required: `models`, `agents`, `building`, `marketing` or `business`. Shown as a label. |
+  | `definition` | Required, one sentence that starts with the full `term`, acronym included ("Retrieval-augmented generation (RAG) is …", or "A/An/The <term> is …"; "RAG is …" fails the build) and ends with a period. It must stand alone when quoted (Rule 3). Also the `DefinedTerm` description in the JSON-LD. |
+  | `context` | Required, one or two sentences on what the term means in practice for a small business. |
+  | `relatedPost` | Optional, the slug of the post that explains the term in depth; it must exist in `src/content/blog/`. The link shows only once the post is published. |
+  | `sourceUrl` | Optional, https. Only for a named standard or product feature (MCP, AI Overviews, llms.txt): the owner's own page. |
+
+- **Facts:** concepts only. No prices, limits, dates, version numbers or claims about one
+  vendor's product: those go stale and belong in a sourced post.
+- **Adding terms:** a post that introduces a term the glossary lacks adds it in the same change
+  (`/blog-post` step 4). A post that becomes a term's deeper explanation sets that term's
+  `relatedPost`. Keep each entry short; the post carries the depth, so the two never compete
+  for the same query (Rule 2).
+- **Linking:** a post may link a term's first mention to `/glossary/#<slug>`, once per term,
+  and only for a term that exists. Link the post instead when one covers the term.
 
 ## CTA and words to avoid
 

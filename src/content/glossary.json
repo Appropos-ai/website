@@ -1,0 +1,429 @@
+{
+  "terms": [
+    {
+      "term": "Artificial intelligence (AI)",
+      "slug": "artificial-intelligence",
+      "category": "models",
+      "definition": "Artificial intelligence (AI) is the broad field of building software that does tasks that normally need human judgment, such as understanding language, recognizing images or making predictions.",
+      "context": "When a vendor says a product \"uses AI\", ask which task it does and how you'll check its work. The term covers everything from a spam filter to a large language model."
+    },
+    {
+      "term": "Generative AI",
+      "slug": "generative-ai",
+      "category": "models",
+      "definition": "Generative AI is AI that creates new content, such as text, images, audio, video or code, from a description or an example.",
+      "context": "This is the kind behind ChatGPT-style assistants and image tools. It is good at first drafts and variations; a person should still check facts, tone and anything published under your name."
+    },
+    {
+      "term": "Machine learning",
+      "slug": "machine-learning",
+      "category": "models",
+      "definition": "Machine learning is the part of AI where software learns patterns from examples instead of following rules a person wrote by hand.",
+      "context": "Most AI you meet is machine learning underneath, from fraud checks to product recommendations. It needs representative data: a model only knows the kinds of cases it learned from."
+    },
+    {
+      "term": "Large language model (LLM)",
+      "slug": "llm",
+      "category": "models",
+      "definition": "A large language model (LLM) is an AI model trained on very large amounts of text to predict and generate language, which lets it answer questions, write, summarize and follow instructions.",
+      "context": "ChatGPT, Claude and Gemini are products built on LLMs. An LLM is the engine; an assistant, a chatbot or an agent is what you build around it."
+    },
+    {
+      "term": "Model",
+      "slug": "model",
+      "category": "models",
+      "definition": "A model, in AI, is the trained program that turns an input, such as a question or an image, into an output, such as an answer or a label.",
+      "context": "Vendors usually offer several models at different speeds and prices. Picking the smallest one that does your task well keeps costs down."
+    },
+    {
+      "term": "Token",
+      "slug": "token",
+      "category": "models",
+      "definition": "A token is the small chunk of text, often a word or part of a word, that a language model reads and writes, and the unit most AI services count and bill by.",
+      "context": "Both your input and the model's reply are counted in tokens, so long documents and long answers cost more. Token counts also decide how much fits in the context window."
+    },
+    {
+      "term": "Context window",
+      "slug": "context-window",
+      "category": "models",
+      "definition": "A context window is the maximum amount of text, measured in tokens, that a language model can consider at once, including your instructions, any documents and its own reply.",
+      "context": "Anything outside the window is invisible to the model. For large document sets, retrieval (RAG) picks the relevant parts instead of pasting everything in."
+    },
+    {
+      "term": "Multimodal",
+      "slug": "multimodal",
+      "category": "models",
+      "definition": "Multimodal describes an AI model that works with more than one kind of input or output, such as text, images, audio or video.",
+      "context": "A multimodal model can read a photo of a receipt, a scanned form or a chart. That opens up paperwork-heavy tasks that text-only tools can't handle."
+    },
+    {
+      "term": "Open-weight model",
+      "slug": "open-weight-model",
+      "category": "models",
+      "definition": "An open-weight model is an AI model whose trained weights are published so anyone can download and run it on their own hardware, subject to its license.",
+      "context": "Open weights let you keep data on your own machines and avoid per-use fees, in exchange for running and updating the model yourself. Read the license: some limit commercial use."
+    },
+    {
+      "term": "Local model",
+      "slug": "local-model",
+      "category": "models",
+      "definition": "A local model is an AI model that runs on your own computer or server instead of a provider's cloud service.",
+      "context": "Running locally keeps sensitive data in-house and works offline. The trade-off is hardware cost and models that are usually smaller than the biggest cloud ones."
+    },
+    {
+      "term": "Training",
+      "slug": "training",
+      "category": "models",
+      "definition": "Training is the process of building an AI model by adjusting its parameters on large amounts of example data until it produces useful outputs.",
+      "context": "Training a large model from scratch is a job for AI labs, not a small business. Businesses customize existing models with prompts, retrieval (RAG) or fine-tuning instead."
+    },
+    {
+      "term": "Inference",
+      "slug": "inference",
+      "category": "models",
+      "definition": "Inference is the act of running a trained AI model to get an output, such as asking a question and receiving an answer.",
+      "context": "Inference is what you pay for each time you use an AI service. Its cost and speed matter more to a business than training does."
+    },
+    {
+      "term": "Parameters",
+      "slug": "parameters",
+      "category": "models",
+      "definition": "Parameters are the internal numbers a model learns during training, which together hold what it knows and decide how it responds.",
+      "context": "Model size is often quoted as a parameter count. More parameters usually means more capable but slower and more expensive to run, so size alone shouldn't drive the choice."
+    },
+    {
+      "term": "Reasoning model",
+      "slug": "reasoning-model",
+      "category": "models",
+      "definition": "A reasoning model is a language model built to work through a problem step by step before it answers, trading speed and cost for accuracy on harder tasks.",
+      "context": "Use one for multi-step analysis, planning or tricky calculations. For quick replies and simple lookups, a faster standard model is usually enough."
+    },
+    {
+      "term": "Chatbot",
+      "slug": "chatbot",
+      "category": "models",
+      "definition": "A chatbot is software that holds a text or voice conversation with a person, answering questions in a chat window, an app or on the phone.",
+      "context": "A chatbot answers; it doesn't act on its own. If it also needs to look things up and take actions, such as booking or updating records, you're describing an AI agent."
+    },
+    {
+      "term": "AI agent",
+      "slug": "ai-agent",
+      "category": "agents",
+      "definition": "An AI agent is software that uses a large language model to decide its own next step toward a goal, calling tools, checking the results and repeating until the job is done or it needs a person.",
+      "context": "Agents fit tasks with too many paths to script in advance but a clear way to tell when they're finished. If the steps are always the same, a plain workflow is cheaper and more reliable.",
+      "relatedPost": "what-is-an-ai-agent"
+    },
+    {
+      "term": "Agentic",
+      "slug": "agentic",
+      "category": "agents",
+      "definition": "Agentic describes AI software that plans and takes actions toward a goal on its own, instead of only answering one prompt at a time.",
+      "context": "The word is used loosely in marketing. Ask what the product actually does without a person approving each step, and what it's allowed to touch."
+    },
+    {
+      "term": "AI assistant",
+      "slug": "ai-assistant",
+      "category": "agents",
+      "definition": "An AI assistant is an AI tool that helps a person with tasks on request, such as drafting, summarizing, searching or answering questions, while the person stays in charge.",
+      "context": "Assistants are the easiest place to start: your team keeps doing the work and uses AI to do it faster. Set clear rules on what data staff may paste in."
+    },
+    {
+      "term": "Tool use",
+      "slug": "tool-use",
+      "category": "agents",
+      "definition": "Tool use is a model's ability to call outside functions, such as a search, a calculator, a database or another app's API, and use the results in its answer.",
+      "context": "Tool use is what lets AI work with your real systems instead of only its training data. Each tool you connect is also something to permission and log."
+    },
+    {
+      "term": "Model Context Protocol (MCP)",
+      "slug": "mcp",
+      "category": "agents",
+      "definition": "Model Context Protocol (MCP) is an open standard for connecting AI applications to outside tools and data sources through a common interface.",
+      "context": "Instead of a custom integration for every pairing, an app exposes an MCP server once and any compatible AI assistant can use it. It's a common way to give an agent access to business systems.",
+      "sourceUrl": "https://modelcontextprotocol.io/"
+    },
+    {
+      "term": "Orchestration",
+      "slug": "orchestration",
+      "category": "agents",
+      "definition": "Orchestration is the coordination of several AI models, agents or tools so they work through a larger job in the right order and pass results between them.",
+      "context": "Orchestration is where most of the engineering in an AI system lives: who does what, what happens on an error and when a person steps in."
+    },
+    {
+      "term": "Multi-agent system",
+      "slug": "multi-agent-system",
+      "category": "agents",
+      "definition": "A multi-agent system is a setup where several AI agents, each with its own role or tools, work together on a task, often with one agent directing the others.",
+      "context": "Splitting work between specialized agents can make large jobs more reliable, but it adds cost and more places to fail. Start with one agent and split only when it struggles."
+    },
+    {
+      "term": "Harness",
+      "slug": "harness",
+      "category": "agents",
+      "definition": "A harness is the software around an AI model that turns it into a working agent: it supplies the instructions, connects the tools, runs the loop of steps and enforces the limits.",
+      "context": "Two products built on the same model can behave very differently because of their harness. When you evaluate an agent, you're mostly evaluating its harness."
+    },
+    {
+      "term": "Subagent",
+      "slug": "subagent",
+      "category": "agents",
+      "definition": "A subagent is an AI agent that another agent starts to handle one part of a task, then reports its result back.",
+      "context": "Subagents keep a big job organized: each gets a narrow brief and only the tools it needs. They're a building block of multi-agent systems."
+    },
+    {
+      "term": "Computer use",
+      "slug": "computer-use",
+      "category": "agents",
+      "definition": "Computer use is an AI capability where a model operates a computer the way a person does, looking at the screen and moving the mouse and typing.",
+      "context": "It can automate old software that has no API, but it is slower and less predictable than a direct integration. Use it where no better connection exists, with a person checking results."
+    },
+    {
+      "term": "Human-in-the-loop",
+      "slug": "human-in-the-loop",
+      "category": "agents",
+      "definition": "Human-in-the-loop is a design where a person reviews or approves an AI system's work at set points before it takes effect.",
+      "context": "Put a person in the loop for anything costly, customer-facing or hard to undo, such as payments, refunds or sent email. Loosen it as the system proves itself."
+    },
+    {
+      "term": "Prompt",
+      "slug": "prompt",
+      "category": "building",
+      "definition": "A prompt is the text you give an AI model to tell it what to do, such as a question, an instruction or an example.",
+      "context": "Clear prompts get better results: say who the audience is, what format you want and what to avoid. Save prompts that work so your team can reuse them."
+    },
+    {
+      "term": "System prompt",
+      "slug": "system-prompt",
+      "category": "building",
+      "definition": "A system prompt is a set of standing instructions given to a model before the conversation starts, setting its role, rules and tone for every reply.",
+      "context": "In a customer-facing bot, the system prompt is where your policies live: what it may promise, when to hand off to a person and what it must never say."
+    },
+    {
+      "term": "Prompt engineering",
+      "slug": "prompt-engineering",
+      "category": "building",
+      "definition": "Prompt engineering is the practice of writing and testing prompts so a model reliably produces the output you need.",
+      "context": "Most of it is careful writing plus testing on real examples. Small wording changes can shift results, so test a prompt on a batch of cases, not one."
+    },
+    {
+      "term": "Retrieval-augmented generation (RAG)",
+      "slug": "rag",
+      "category": "building",
+      "definition": "Retrieval-augmented generation (RAG) is a technique where an AI system first looks up relevant passages in your own documents and then has the model answer using them.",
+      "context": "RAG is the usual way to make AI answer from your manuals, policies or product data without retraining a model. Answers are only as good as the documents it searches."
+    },
+    {
+      "term": "Embeddings",
+      "slug": "embeddings",
+      "category": "building",
+      "definition": "Embeddings are lists of numbers that represent the meaning of a piece of text, image or other data, so that similar things end up with similar numbers.",
+      "context": "Embeddings power search by meaning: a question about \"returns\" can find a policy that says \"refunds\". They are the lookup step inside most RAG systems."
+    },
+    {
+      "term": "Vector database",
+      "slug": "vector-database",
+      "category": "building",
+      "definition": "A vector database is a database built to store embeddings and quickly find the ones closest in meaning to a query.",
+      "context": "You need one when you search a large document collection by meaning. For a small set of documents, a regular database or a simple file is often enough."
+    },
+    {
+      "term": "Fine-tuning",
+      "slug": "fine-tuning",
+      "category": "building",
+      "definition": "Fine-tuning is further training of an existing model on your own examples so it adopts a particular style, format or specialized task.",
+      "context": "Fine-tuning teaches a model how to respond, not new facts that change often. For answering from current business information, retrieval (RAG) is usually cheaper and easier to keep up to date."
+    },
+    {
+      "term": "Evals",
+      "slug": "evals",
+      "category": "building",
+      "definition": "Evals are repeatable tests that measure how well an AI system performs on a set of example tasks with known good answers.",
+      "context": "Evals tell you whether a prompt change, a new model or an update made things better or worse. Build a small set from real cases before you go live."
+    },
+    {
+      "term": "Guardrails",
+      "slug": "guardrails",
+      "category": "building",
+      "definition": "Guardrails are the checks and limits placed around an AI system to keep it within safe and allowed behavior, such as blocking off-topic requests or requiring approval for risky actions.",
+      "context": "Good guardrails are mostly ordinary software: permission limits, input checks and approval steps, not just instructions in a prompt."
+    },
+    {
+      "term": "Hallucination",
+      "slug": "hallucination",
+      "category": "building",
+      "definition": "A hallucination is an AI output that sounds confident but is false or made up, such as a wrong figure, a fake quote or a source that doesn't exist.",
+      "context": "Every language model can hallucinate. Reduce it by grounding answers in your own documents, asking for sources and checking anything that matters before it goes out."
+    },
+    {
+      "term": "Grounding",
+      "slug": "grounding",
+      "category": "building",
+      "definition": "Grounding is tying an AI model's answers to specific, trusted sources, such as your documents or a live search, instead of relying on what it absorbed in training.",
+      "context": "A grounded answer can show where it came from, which makes it easier to check. It's the main defense against hallucinations in business use."
+    },
+    {
+      "term": "Temperature",
+      "slug": "temperature",
+      "category": "building",
+      "definition": "Temperature is a setting that controls how random a model's output is: low values give more predictable answers, high values more varied ones.",
+      "context": "Use a low temperature for data extraction and factual answers, and a higher one for brainstorming. Many tools set it for you."
+    },
+    {
+      "term": "Structured output",
+      "slug": "structured-output",
+      "category": "building",
+      "definition": "Structured output is a model response in a fixed, machine-readable format, such as JSON with named fields, instead of free text.",
+      "context": "Structured output is what lets AI feed other software reliably, for example turning an emailed order into fields your system can import."
+    },
+    {
+      "term": "Prompt injection",
+      "slug": "prompt-injection",
+      "category": "building",
+      "definition": "Prompt injection is an attack where text inside an email, web page or document tricks an AI system into following hidden instructions instead of yours.",
+      "context": "It matters most for agents that read outside content and can take actions. Limit what an agent can do, and require approval for anything sensitive."
+    },
+    {
+      "term": "Knowledge cutoff",
+      "slug": "knowledge-cutoff",
+      "category": "building",
+      "definition": "A knowledge cutoff is the date after which a model's training data stops, so it knows nothing about later events unless it's given a search or other live source.",
+      "context": "Ask a model about recent prices, laws or news and it may answer from stale information. Give it a search tool or your current documents when timeliness matters."
+    },
+    {
+      "term": "Benchmark",
+      "slug": "benchmark",
+      "category": "building",
+      "definition": "A benchmark is a standard public test used to compare AI models on the same set of tasks.",
+      "context": "Benchmarks are a rough guide, not a verdict on your use case. Your own evals on your own tasks tell you more."
+    },
+    {
+      "term": "Search engine optimization (SEO)",
+      "slug": "seo",
+      "category": "marketing",
+      "definition": "Search engine optimization (SEO) is the work of making a website easy for search engines to find, understand and rank for the searches your customers make.",
+      "context": "For a local business, the basics still matter most: clear pages for each service, accurate business details and content that answers real customer questions."
+    },
+    {
+      "term": "Answer engine optimization (AEO)",
+      "slug": "aeo",
+      "category": "marketing",
+      "definition": "Answer engine optimization (AEO) is the work of making your content easy for AI assistants and AI search features to quote, cite and recommend in their answers.",
+      "context": "AEO builds on SEO: answer the question in the first sentence, keep facts checkable and make the page easy for crawlers to read."
+    },
+    {
+      "term": "Generative engine optimization (GEO)",
+      "slug": "geo",
+      "category": "marketing",
+      "definition": "Generative engine optimization (GEO) is another name for optimizing content to be cited by generative AI search tools, and overlaps almost entirely with AEO.",
+      "context": "If an agency pitches GEO and AEO as separate services, ask what actually differs. The practical work is the same."
+    },
+    {
+      "term": "AI Overviews",
+      "slug": "ai-overviews",
+      "category": "marketing",
+      "definition": "AI Overviews are the AI-generated summaries Google Search shows for some queries, with links to the pages they draw on.",
+      "context": "Being one of the linked sources can bring visits even when people click less on regular results. The same clear, answer-first pages that rank well tend to be the ones cited.",
+      "sourceUrl": "https://developers.google.com/search/docs/appearance/ai-features"
+    },
+    {
+      "term": "Answer engine",
+      "slug": "answer-engine",
+      "category": "marketing",
+      "definition": "An answer engine is a search tool that replies with a written answer, often with sources, instead of a list of links.",
+      "context": "ChatGPT search, Perplexity and AI features in regular search engines all work this way. Customers increasingly ask them for recommendations, which is why AEO matters."
+    },
+    {
+      "term": "Structured data",
+      "slug": "structured-data",
+      "category": "marketing",
+      "definition": "Structured data is machine-readable code added to a web page, usually in the schema.org vocabulary, that tells search engines exactly what the page describes, such as a business, an event or an article.",
+      "context": "It helps search engines show your hours, address or events correctly. It must match what the visible page says.",
+      "sourceUrl": "https://schema.org/"
+    },
+    {
+      "term": "AI crawler",
+      "slug": "ai-crawler",
+      "category": "marketing",
+      "definition": "An AI crawler is an automated program that reads web pages for an AI company, either to train models or to fetch pages to answer a user's question.",
+      "context": "Your robots.txt file decides which crawlers may read your site. Blocking AI search crawlers can also keep your business out of AI answers."
+    },
+    {
+      "term": "llms.txt",
+      "slug": "llms-txt",
+      "category": "marketing",
+      "definition": "llms.txt is a proposed standard for a plain-text file at a website's root that gives AI tools a short, readable guide to the site's most important pages.",
+      "context": "It's cheap to add and harmless, but it's a proposal, not something every AI tool reads. Clear pages and good structured data matter more.",
+      "sourceUrl": "https://llmstxt.org/"
+    },
+    {
+      "term": "Automation",
+      "slug": "automation",
+      "category": "business",
+      "definition": "Automation is using software to carry out a repeatable task without a person doing each step, such as sending reminders or copying data between systems.",
+      "context": "Start with tasks that happen often, follow the same steps and are tedious. An automation can include an AI step inside, such as reading an email, without being an agent."
+    },
+    {
+      "term": "Workflow",
+      "slug": "workflow",
+      "category": "business",
+      "definition": "A workflow is a fixed sequence of steps that moves a piece of work from start to finish, such as from a new lead to a booked call.",
+      "context": "An AI workflow runs the same steps every time, possibly with a model doing one of them. That makes it more predictable and cheaper than an agent that chooses its own steps."
+    },
+    {
+      "term": "API",
+      "slug": "api",
+      "category": "business",
+      "definition": "An API (application programming interface) is a defined way for one piece of software to request data or actions from another.",
+      "context": "If your tools have APIs, they can be connected and automated. When choosing software, ask whether it has an API and what it lets you do."
+    },
+    {
+      "term": "Integration",
+      "slug": "integration",
+      "category": "business",
+      "definition": "An integration is a connection that lets two software systems share data or trigger actions in each other, usually through their APIs.",
+      "context": "Most of the value in AI projects comes from integrations: the model is only useful when it can read from and write to the systems you already use."
+    },
+    {
+      "term": "Webhook",
+      "slug": "webhook",
+      "category": "business",
+      "definition": "A webhook is an automatic message one app sends to another the moment something happens, such as a new order or a submitted form.",
+      "context": "Webhooks let an automation react right away instead of checking for changes on a schedule. Many workflow tools start from one."
+    },
+    {
+      "term": "AI receptionist",
+      "slug": "ai-receptionist",
+      "category": "business",
+      "definition": "An AI receptionist is an AI system that answers a business's phone calls or messages, handles common questions and books appointments or passes callers to a person.",
+      "context": "It can cover after-hours calls and busy periods. Check how it hands off to a person, what it says when it doesn't know and how call data is stored."
+    },
+    {
+      "term": "No-code",
+      "slug": "no-code",
+      "category": "business",
+      "definition": "No-code describes tools that let people build apps or automations through visual editors and settings, without writing programming code.",
+      "context": "No-code is a fast way to test an idea or automate simple tasks. It can get costly or limiting as the process grows, so check pricing at volume and how to move off it."
+    },
+    {
+      "term": "Low-code",
+      "slug": "low-code",
+      "category": "business",
+      "definition": "Low-code describes tools that do most of the work visually but let developers add code where the visual tools fall short.",
+      "context": "Low-code sits between no-code tools and custom software. It suits internal tools where speed matters more than full control."
+    },
+    {
+      "term": "Cloud",
+      "slug": "cloud",
+      "category": "business",
+      "definition": "The cloud is computing power, storage and software that you rent over the internet from a provider instead of running on your own machines.",
+      "context": "Most AI services run in the cloud. Know where your data is stored, who can access it and what happens to it if you leave the provider."
+    },
+    {
+      "term": "AI policy",
+      "slug": "ai-policy",
+      "category": "business",
+      "definition": "An AI policy is a written set of rules for how a business and its staff may use AI tools, covering which tools are allowed, what data may go into them and who checks the output.",
+      "context": "Even a one-page policy prevents the most common problem: staff pasting customer or financial data into tools that weren't approved for it."
+    }
+  ]
+}

@@ -2,7 +2,8 @@ import { execFileSync } from "node:child_process";
 import type { MetadataRoute } from "next";
 import { getPublishedPosts, newestDate, postLastModified, postPath } from "@/lib/blog";
 import { BLOG_TOPICS, topicPath } from "@/lib/blog-topics";
-import { AUTHOR_PATH, EVENTS_PATH, LOCAL_PATH, SITE_URL } from "@/lib/site";
+import { getGlossary } from "@/lib/glossary";
+import { AUTHOR_PATH, EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH, SITE_URL } from "@/lib/site";
 
 // Required so `output: 'export'` emits out/sitemap.xml at build time.
 export const dynamic = "force-static";
@@ -10,7 +11,7 @@ export const dynamic = "force-static";
 // Every hand-written page on the site. Trailing slashes match `trailingSlash: true` in
 // next.config.ts. Add new pages here. Blog posts and topic hubs are added from the
 // content itself (see sitemap() below), dated from their frontmatter rather than git.
-const PATHS = ["/", "/book/", AUTHOR_PATH, LOCAL_PATH, EVENTS_PATH];
+const PATHS = ["/", "/book/", AUTHOR_PATH, LOCAL_PATH, EVENTS_PATH, GLOSSARY_PATH];
 
 // Shared sources every page renders: the root layout, global styles, site facts and
 // metadata (src/lib/site.ts), the topic registry (its hub names are the root JSON-LD's
@@ -56,6 +57,16 @@ const PAGE_SOURCES: Record<string, string[]> = {
     "src/lib/share-card.tsx",
     ...SHARED_SOURCES,
   ],
+  // The glossary changes when its data file does.
+  [GLOSSARY_PATH]: [
+    "src/app/glossary",
+    "src/content/glossary.json",
+    "src/lib/glossary.ts",
+    "src/components/blog",
+    "src/components/layout",
+    "src/lib/share-card.tsx",
+    ...SHARED_SOURCES,
+  ],
 };
 
 function git(args: string[]): string | null {
@@ -94,6 +105,10 @@ const LISTS_POSTS = new Set(["/", AUTHOR_PATH]);
 // coeur-dalene-tech hub's posts) change when a post in that topic does.
 const LISTS_TOPIC: Record<string, string> = { [LOCAL_PATH]: "coeur-dalene-tech" };
 
+// The glossary links a term's deeper post once that post is published, so publishing or
+// updating a linked post changes the page.
+const glossaryPosts = new Set(getGlossary().flatMap((t) => (t.relatedPost ? [t.relatedPost] : [])));
+
 // The later of two lastmod values. Comparing as strings works: both start YYYY-MM-DD,
 // and a git timestamp sorts after a bare date on the same day.
 function later(a: string | undefined, b: string | undefined): string | undefined {
@@ -111,7 +126,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...PATHS.map((path) => {
       const topic = LISTS_TOPIC[path];
-      const listed = LISTS_POSTS.has(path) ? posts : topic ? posts.filter((p) => p.topics.includes(topic)) : [];
+      const listed = LISTS_POSTS.has(path)
+        ? posts
+        : topic
+          ? posts.filter((p) => p.topics.includes(topic))
+          : path === GLOSSARY_PATH
+            ? posts.filter((p) => glossaryPosts.has(p.slug))
+            : [];
       return entry(path, later(lastModified(path), newestDate(listed)));
     }),
     // The blog index changes when a post is published or updated.
