@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Github, Twitter, Linkedin, Mail } from 'lucide-react';
@@ -13,7 +14,8 @@ const socialLinks = [
   { name: 'Email Appropos', icon: Mail, href: `mailto:${BUSINESS.email}` },
 ];
 
-// Absolute hrefs so the links work from every page (smooth-scrolled on the home page).
+// Absolute hrefs so the links work from every page (smooth-scrolled on the home page,
+// client-side navigations elsewhere).
 const footerLinks = [
   { name: 'Services', href: '/#services' },
   { name: 'About', href: '/#about' },
@@ -25,6 +27,9 @@ const footerLinks = [
   { name: "Coeur d'Alene", href: LOCAL_PATH },
 ];
 
+// next/link with framer-motion props, so internal links navigate client-side.
+const MotionLink = motion.create(Link);
+
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const isHome = usePathname() === '/';
@@ -35,7 +40,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
           {/* Logo and Copyright */}
           <div className="text-center md:text-left">
-            <motion.a
+            <MotionLink
               href="/"
               onClick={(e) => {
                 if (!isHome) return;
@@ -46,7 +51,7 @@ export default function Footer() {
               whileHover={{ scale: 1.05 }}
             >
               Appropos
-            </motion.a>
+            </MotionLink>
             <p className="text-foreground-secondary text-sm mt-2">
               © {currentYear} Appropos. All rights reserved.
             </p>
@@ -55,7 +60,7 @@ export default function Footer() {
           {/* Footer Links */}
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {footerLinks.map((link) => (
-              <motion.a
+              <MotionLink
                 key={link.name}
                 href={link.href}
                 onClick={(e) => {
@@ -70,7 +75,7 @@ export default function Footer() {
                 whileHover={{ y: -2 }}
               >
                 {link.name}
-              </motion.a>
+              </MotionLink>
             ))}
           </div>
 

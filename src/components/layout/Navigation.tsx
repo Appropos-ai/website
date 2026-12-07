@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sparkles } from 'lucide-react';
@@ -16,6 +17,10 @@ const navLinks = [
   { name: 'Blog', href: '/blog/' },
   { name: 'Events', href: EVENTS_PATH },
 ];
+
+// next/link with framer-motion props: off the home page, clicks are client-side
+// navigations (like Get Started's router.push) instead of full reloads.
+const MotionLink = motion.create(Link);
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -35,7 +40,7 @@ export default function Navigation() {
   const isHome = pathname === '/';
 
   // On the home page, "/#section" scrolls to the section; anywhere else the link (or the
-  // router, for the Get Started button) navigates normally.
+  // router, for the Get Started button) navigates client-side.
   const onNavClick = (e: React.MouseEvent, href: string) => {
     setIsMobileMenuOpen(false);
     if (!isHome || !href.startsWith('/#')) return;
@@ -64,7 +69,7 @@ export default function Navigation() {
         <Container>
           <nav className="flex items-center justify-between">
             {/* Logo */}
-            <motion.a
+            <MotionLink
               href="/"
               onClick={(e) => {
                 if (!isHome) return;
@@ -85,12 +90,12 @@ export default function Navigation() {
                 whileHover={{ width: '100%' }}
                 transition={{ duration: 0.3 }}
               />
-            </motion.a>
+            </MotionLink>
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-1">
               {navLinks.map((link) => (
-                <motion.a
+                <MotionLink
                   key={link.name}
                   href={link.href}
                   onClick={(e) => onNavClick(e, link.href)}
@@ -129,7 +134,7 @@ export default function Navigation() {
                       transition={{ duration: 0.2 }}
                     />
                   )}
-                </motion.a>
+                </MotionLink>
               ))}
               
               <div className="ml-4">
@@ -201,7 +206,7 @@ export default function Navigation() {
               className="relative z-50 flex flex-col items-center justify-center min-h-screen gap-6"
             >
               {navLinks.map((link, index) => (
-                <motion.a
+                <MotionLink
                   key={link.name}
                   href={link.href}
                   onClick={(e) => onNavClick(e, link.href)}
@@ -212,7 +217,7 @@ export default function Navigation() {
                   className="text-3xl font-light tracking-widest uppercase text-foreground-secondary hover:text-white transition-colors duration-300"
                 >
                   {link.name}
-                </motion.a>
+                </MotionLink>
               ))}
               <motion.div
                 initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
