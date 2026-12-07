@@ -3,18 +3,18 @@
 import { motion } from 'framer-motion';
 import { Github, Twitter, Linkedin, Mail } from 'lucide-react';
 import { Container } from '@/components/ui';
+import { BUSINESS, SAME_AS } from '@/lib/site';
 
 const socialLinks = [
-  { name: 'GitHub', icon: Github, href: 'https://github.com/Appropos-ai' },
-  { name: 'Twitter', icon: Twitter, href: 'https://x.com/appropos_ai' },
-  { name: 'LinkedIn', icon: Linkedin, href: 'https://www.linkedin.com/in/jeffreypelton/' },
-  { name: 'Email', icon: Mail, href: 'mailto:contact@appropos.ai' },
+  { name: 'Appropos on GitHub', icon: Github, href: SAME_AS.github },
+  { name: 'Appropos on X', icon: Twitter, href: SAME_AS.x },
+  { name: 'Jeff Pelton on LinkedIn', icon: Linkedin, href: BUSINESS.founder.linkedin },
+  { name: 'Email Appropos', icon: Mail, href: `mailto:${BUSINESS.email}` },
 ];
 
 const footerLinks = [
   { name: 'Services', href: '#services' },
   { name: 'About', href: '#about' },
-  { name: 'Testimonials', href: '#testimonials' },
   { name: 'Contact', href: '#contact' },
 ];
 
@@ -84,7 +84,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-8 pt-8 border-t border-border text-center">
           <p className="text-foreground-secondary text-xs">
-            Building innovative software solutions for businesses worldwide.
+            AI agents and custom software, built in Coeur d&apos;Alene, Idaho.
           </p>
         </div>
       </Container>

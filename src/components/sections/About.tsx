@@ -1,34 +1,29 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { CheckCircle2, Users, Target, Award } from 'lucide-react';
+import { CheckCircle2, MapPin, User } from 'lucide-react';
 import { Section } from '@/components/ui';
-
-const values = [
-  {
-    icon: Users,
-    title: 'Client-Centric',
-    description: 'Your success is our success. We work closely with you to understand your needs.',
-  },
-  {
-    icon: Target,
-    title: 'Results-Driven',
-    description: 'We focus on delivering measurable outcomes that impact your bottom line.',
-  },
-  {
-    icon: Award,
-    title: 'Quality First',
-    description: 'We never compromise on quality, delivering excellence in every project.',
-  },
-];
+import { BUSINESS } from '@/lib/site';
 
 const highlights = [
-  'Agile development methodology',
   'Transparent communication',
-  'Dedicated project managers',
   'Post-launch support',
-  'Scalable architecture',
   'Modern tech stack',
+];
+
+const facts = [
+  {
+    icon: User,
+    title: 'Founded by Jeff Pelton',
+    description:
+      'You work with Jeff directly, from the first call through launch and support.',
+  },
+  {
+    icon: MapPin,
+    title: "Coeur d'Alene, Idaho",
+    description:
+      'Meet in person around the Inland Northwest, or work together over video from anywhere.',
+  },
 ];
 
 export default function About() {
@@ -43,7 +38,7 @@ export default function About() {
             viewport={{ once: true }}
             className="text-primary font-medium mb-4 block"
           >
-            About Us
+            About Appropos
           </motion.span>
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -52,7 +47,7 @@ export default function About() {
             transition={{ delay: 0.1 }}
             className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6"
           >
-            Building the <span className="gradient-text">Future</span> Together
+            A small studio for <span className="gradient-text">AI and software</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -61,9 +56,9 @@ export default function About() {
             transition={{ delay: 0.2 }}
             className="text-foreground-secondary mb-6 text-lg"
           >
-            At Appropos, we believe in the power of technology to transform businesses. 
-            Founded with a vision to deliver innovative software solutions, we&apos;ve grown 
-            into a trusted partner for companies worldwide.
+            Appropos is {BUSINESS.founder.name}&apos;s software studio. We build AI agents,
+            automations and custom web and mobile apps that fit the way a business
+            already works.
           </motion.p>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -72,9 +67,8 @@ export default function About() {
             transition={{ delay: 0.3 }}
             className="text-foreground-secondary mb-8"
           >
-            Our team of experienced developers, designers, and strategists work together 
-            to bring your ideas to life. We combine creativity with technical expertise 
-            to deliver solutions that exceed expectations.
+            We&apos;re based in Coeur d&apos;Alene, Idaho, and work with clients across the
+            Inland Northwest and remotely.
           </motion.p>
 
           {/* Highlights */}
@@ -83,7 +77,7 @@ export default function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.4 }}
-            className="grid grid-cols-2 gap-3"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-3"
           >
             {highlights.map((highlight) => (
               <div key={highlight} className="flex items-center gap-2">
@@ -94,11 +88,11 @@ export default function About() {
           </motion.div>
         </div>
 
-        {/* Right Content - Values */}
+        {/* Right Content - Facts */}
         <div className="space-y-6">
-          {values.map((value, index) => (
+          {facts.map((fact, index) => (
             <motion.div
-              key={value.title}
+              key={fact.title}
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
@@ -107,30 +101,15 @@ export default function About() {
             >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-                  <value.icon className="w-6 h-6 text-secondary" />
+                  <fact.icon className="w-6 h-6 text-secondary" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold mb-2">{value.title}</h3>
-                  <p className="text-foreground-secondary">{value.description}</p>
+                  <h3 className="text-lg font-semibold mb-2">{fact.title}</h3>
+                  <p className="text-foreground-secondary">{fact.description}</p>
                 </div>
               </div>
             </motion.div>
           ))}
-
-          {/* Mission Statement */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4 }}
-            className="bg-gradient-to-r from-primary/10 to-secondary/10 border border-border rounded-2xl p-6"
-          >
-            <p className="text-foreground italic">
-              &ldquo;Our mission is to empower businesses with technology that drives growth, 
-              efficiency, and innovation. We&apos;re not just developers – we&apos;re your partners 
-              in digital transformation.&rdquo;
-            </p>
-          </motion.div>
         </div>
       </div>
     </Section>

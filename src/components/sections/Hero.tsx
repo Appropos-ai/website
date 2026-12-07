@@ -64,18 +64,17 @@ export default function Hero() {
       </div>
 
       <Container className="relative z-10">
-        <div className="text-center max-w-4xl mx-auto">
+        <div className="text-center max-w-5xl mx-auto">
           {/* Main Headline */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-6"
+            className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold leading-tight mb-6"
           >
-            We Build{' '}
-            <span className="gradient-text">Innovative</span>
-            <br />
-            Software Solutions
+            <span className="gradient-text">AI agents</span> and custom software,
+            <br className="hidden sm:block" />{' '}
+            built in Coeur d&apos;Alene
           </motion.h1>
 
           {/* Subheadline */}
@@ -85,8 +84,8 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg sm:text-xl text-foreground-secondary max-w-2xl mx-auto mb-10"
           >
-            Transform your business with cutting-edge technology. From web applications 
-            to enterprise solutions, we deliver excellence at every step.
+            Appropos designs and builds AI agents, workflow automation, and web and
+            mobile apps for businesses in North Idaho and beyond.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -112,29 +111,6 @@ export default function Hero() {
             >
               Explore Services
             </Button>
-          </motion.div>
-
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="grid grid-cols-3 gap-8 mt-16 pt-16 border-t border-border"
-          >
-            {[
-              { value: '100+', label: 'Projects Delivered' },
-              { value: '50+', label: 'Happy Clients' },
-              { value: '30+', label: 'Years Experience' },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="text-2xl sm:text-3xl md:text-4xl font-bold gradient-text">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-foreground-secondary mt-1">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
           </motion.div>
         </div>
       </Container>

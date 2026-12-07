@@ -1,5 +1,5 @@
 import { Navigation, Footer } from '@/components/layout';
-import { Hero, Services, About, Testimonials, Contact } from '@/components/sections';
+import { Hero, Services, About, Contact } from '@/components/sections';
 
 export default function Home() {
   return (
@@ -9,7 +9,6 @@ export default function Home() {
         <Hero />
         <Services />
         <About />
-        <Testimonials />
         <Contact />
       </main>
       <Footer />

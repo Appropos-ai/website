@@ -47,11 +47,14 @@ it first and then this summary.
 ## Where things live
 
 - Landing page sections (copy and layout): `src/components/sections/` (`Hero.tsx`,
-  `Services.tsx`, `About.tsx`, `Testimonials.tsx`, `Contact.tsx`), assembled in `src/app/page.tsx`.
+  `Services.tsx`, `About.tsx`, `Contact.tsx`), assembled in `src/app/page.tsx`. Keep the copy
+  verifiable: no invented testimonials, client counts, team size or stats.
 - Booking page: `src/app/book/`.
 - Brand colours and theme variables: CSS variables at the top of `src/app/globals.css`.
 - Shared navigation, footer and UI pieces: `src/components/layout/` and `src/components/ui/`.
-- Static files (favicons, manifest): `public/`.
+- Static files (share image, icons, manifest): `public/`. The PNGs and `src/app/favicon.ico`
+  are rendered by `node scripts/render-brand-assets.mjs`, which uses chrome-headless-shell (see
+  the script's header). Rerun it after a brand change and commit the output.
 
 ## Analytics
 
@@ -61,6 +64,18 @@ Umami (self-hosted at `https://s.wefav.com`). The tracking snippet and website i
 
 ## SEO
 
-Metadata (Open Graph, Twitter) is in `src/app/layout.tsx`. `robots.txt` and `sitemap.xml`
-are generated at build time from `src/app/robots.ts` and `src/app/sitemap.ts`. When you add
-a page, add its path to `PATHS` in `sitemap.ts`. The site origin is defined in `src/lib/site.ts`.
+Business facts, the home title and description, and the JSON-LD graph (Organization +
+ProfessionalService, the founder Person, WebSite) live in `src/lib/site.ts`. The root layout
+(`src/app/layout.tsx`) uses them for the metadata (Open Graph, Twitter) and emits the JSON-LD.
+The title uses a template, so a page that sets `title: "Foo"` renders as "Foo | Appropos". A
+client-component page sets its metadata from a sibling `layout.tsx` (see `src/app/book/`).
+A page that sets its own title builds its Open Graph and Twitter blocks with `shareMetadata()`
+from `site.ts`, which holds the share image, handles and site name.
+
+`robots.txt` and `sitemap.xml` are generated at build time from `src/app/robots.ts` (allow-all
+plus named search and AI crawlers) and `src/app/sitemap.ts`. When you add a page, add its path
+to `PATHS` in `sitemap.ts`, and to `PAGE_SOURCES` if its source isn't just
+`src/app/<path>/page.tsx`. Each `<lastmod>` is the date of the last git commit that touched
+those sources. Cloudflare Pages clones shallow, so `npm run build` first fetches the full
+history (`scripts/deepen-git-history.mjs`). If history is still missing, `<lastmod>` is left
+out rather than guessed and the build log says so.
