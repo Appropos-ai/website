@@ -67,12 +67,15 @@ const PAGE_SOURCES: Record<string, string[]> = {
     "src/lib/share-card.tsx",
     ...SHARED_SOURCES,
   ],
-  // The tools index lists the tools registry.
+  // The tools index lists the tools registry. Not the whole src/app/tools: estimator edits
+  // shouldn't date the index.
   [TOOLS_PATH]: [
     "src/app/tools/page.tsx",
+    "src/app/tools/card.png",
     "src/lib/tools.ts",
     "src/components/blog",
     "src/components/layout",
+    "src/lib/share-card.tsx",
     ...SHARED_SOURCES,
   ],
   // The estimator changes when a price is re-checked (its data file).
