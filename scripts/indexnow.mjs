@@ -6,8 +6,8 @@
 // 1. Snapshot the live sitemap and check whether the key file is live yet.
 // 2. Wait for this commit's "Cloudflare Pages" check run to finish (needs GITHUB_TOKEN,
 //    GITHUB_REPOSITORY, GITHUB_SHA; skipped when they are missing, e.g. locally).
-// 3. Re-fetch the sitemap and diff <loc>/<lastmod> against the snapshot.
-// 4. POST the new or changed URLs to IndexNow.
+// 3. Re-fetch the sitemap and diff <loc>/<lastmod> against the snapshot (removed URLs count).
+// 4. POST the new, changed or removed URLs to IndexNow.
 //
 // Every sitemap URL is submitted instead when the key file was not live before the deploy
 // (the first deploy under a key), on a manual workflow_dispatch, or with --all.
@@ -200,7 +200,10 @@ async function main() {
     [urls, reason] = [[...after.keys()], "no snapshot: every sitemap URL"];
   } else {
     urls = [...after].filter(([loc, lastmod]) => before.get(loc) !== lastmod).map(([loc]) => loc);
-    reason = "new or changed in the sitemap";
+    // IndexNow wants removed URLs too (a post back to draft, an emptied hub): the engine
+    // recrawls them and drops the 404 or noindex page.
+    urls.push(...[...before.keys()].filter((loc) => !after.has(loc)));
+    reason = "new, changed or removed in the sitemap";
     const since = snapshotIsStale ? await beforeDate() : undefined;
     if (since) {
       // The snapshot was taken after the deploy, so the diff can miss this push's
