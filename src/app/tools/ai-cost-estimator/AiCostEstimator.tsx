@@ -235,41 +235,46 @@ export default function AiCostEstimator({ plans }: { plans: AiPlan[] }) {
 
       <section
         aria-labelledby={`${id}-result`}
-        aria-live="polite"
         className="h-fit rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/15 via-secondary/10 to-transparent p-6 lg:sticky lg:top-28"
       >
         <h2 id={`${id}-result`} className="mb-1 text-sm font-semibold uppercase tracking-wide text-foreground-secondary">
           Your estimate
         </h2>
-        {lines.length === 0 ? (
-          <p className="mt-3 text-lg text-foreground-secondary">
-            Pick at least one subscription to see a monthly cost for {team} {team === 1 ? "person" : "people"}.
-          </p>
-        ) : (
-          <>
-            <p className="text-4xl font-bold">
-              {formatUsd(monthly)}
-              <span className="text-lg font-medium text-foreground-secondary"> a month</span>
+        {/* Only the totals are live: the whole result re-renders on every keystroke. */}
+        <div aria-live="polite" aria-atomic="true">
+          {lines.length === 0 ? (
+            <p className="mt-3 text-lg text-foreground-secondary">
+              Pick at least one subscription to see a monthly cost for {team} {team === 1 ? "person" : "people"}.
             </p>
-            <p className="mb-5 text-foreground-secondary">
-              {formatUsd(monthly * 12)} a year, at list price before tax, {billing === "annual" ? "billed annually" : "billed monthly"}
-              {fallback && " where the plan offers it (see the notes below)"}.
-            </p>
-            <ul className="divide-y divide-border border-y border-border">
-              {lines.map((l) => (
-                <li key={l.key} className="flex items-start justify-between gap-4 py-3">
-                  <span>
-                    <span className="block font-medium">{l.label}</span>
-                    <span className="block text-sm text-foreground-secondary">
-                      {l.seats} × {formatUsd(l.perSeat)}
-                      {l.notes.length > 0 && ` · ${l.notes.join(" ")}`}
-                    </span>
+          ) : (
+            <>
+              <p className="text-4xl font-bold">
+                {formatUsd(monthly)}
+                <span className="text-lg font-medium text-foreground-secondary"> a month</span>
+              </p>
+              <p className="mb-5 text-foreground-secondary">
+                {formatUsd(monthly * 12)} a year, at list price before tax,{" "}
+                {billing === "annual" ? "billed annually" : "billed monthly"}
+                {fallback && " where the plan offers it (see the notes below)"}.
+              </p>
+            </>
+          )}
+        </div>
+        {lines.length > 0 && (
+          <ul className="divide-y divide-border border-y border-border">
+            {lines.map((l) => (
+              <li key={l.key} className="flex items-start justify-between gap-4 py-3">
+                <span>
+                  <span className="block font-medium">{l.label}</span>
+                  <span className="block text-sm text-foreground-secondary">
+                    {l.seats} × {formatUsd(l.perSeat)}
+                    {l.notes.length > 0 && ` · ${l.notes.join(" ")}`}
                   </span>
-                  <span className="whitespace-nowrap font-semibold">{formatUsd(l.total)}</span>
-                </li>
-              ))}
-            </ul>
-          </>
+                </span>
+                <span className="whitespace-nowrap font-semibold">{formatUsd(l.total)}</span>
+              </li>
+            ))}
+          </ul>
         )}
 
         {automation !== "none" && (
