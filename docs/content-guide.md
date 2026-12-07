@@ -239,7 +239,10 @@ static HTML works without JavaScript, and emits `WebApplication` JSON-LD
     `includedNote` (a tool sold only inside its suite, like Gemini). A suite's own tool is
     picked only for visitors on that suite.
   - `rules`: `job`, optional `when` (`suite`, `budget`, `sensitivity` lists), `tool`, `rank`,
-    `reason`, optional `glossary` (a term slug) or `post` (a post's slug; linked once the post is published, so a draft or scheduled post is fine).
+    `reason`, optional `onFreeTier` (true only when the source shows the reason also holds on
+    the tool's free tier: a free budget starts on the free tier only then, and otherwise shows
+    the paid plan with the free tier as one to try), optional `glossary` (a term slug) or `post`
+    (a post's slug; linked once the post is published, so a draft or scheduled post is fine).
     `jobNotes`: one optional note per job, such as where custom work fits better.
   - **Every claim is sourced:** each rule, `dataTerms`, `freeTier`, `regulated` and
     `includedNote` has `sourceUrl` (https, the vendor's own page) and `checkedOn`, as does a job

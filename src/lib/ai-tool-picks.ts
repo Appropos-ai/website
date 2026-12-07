@@ -190,7 +190,7 @@ function pickFact(f: Fact): Fact {
 
 function validateRule(o: unknown, i: number, tools: Map<string, Tool>, links: Links): Rule {
   const where = `rules[${i}]`;
-  const r = checkFields(where, o, ["job", "tool", "rank", "reason", "sourceUrl", "checkedOn"], ["when", "glossary", "post"]);
+  const r = checkFields(where, o, ["job", "tool", "rank", "reason", "sourceUrl", "checkedOn"], ["when", "onFreeTier", "glossary", "post"]);
   const job = oneOf(where, "job", r.job, JOBS);
   const toolId = str(where, "tool", r.tool);
   const at = `${where} (${job}, ${toolId})`;
@@ -218,7 +218,13 @@ function validateRule(o: unknown, i: number, tools: Map<string, Tool>, links: Li
     reason: str(at, "reason", r.reason),
     sourceUrl: httpsUrl(at, "sourceUrl", r.sourceUrl),
     checkedOn: checkedOn(at, r.checkedOn),
+    onFreeTier: false,
   };
+  if (r.onFreeTier !== undefined) {
+    if (typeof r.onFreeTier !== "boolean") throw new PicksError(at, "`onFreeTier` must be true or false");
+    if (r.onFreeTier && !tool.freeTier) throw new PicksError(at, `\`onFreeTier\` is set but ${tool.name} has no \`freeTier\``);
+    rule.onFreeTier = r.onFreeTier;
+  }
   const link = related(at, r, links);
   if (link) rule.related = link;
   return rule;

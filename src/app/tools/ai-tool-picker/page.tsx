@@ -225,8 +225,10 @@ export default async function AiToolPickerPage() {
               terms for the data you named. It shows at most {MAX_PICKS} tools.
             </li>
             <li>
-              A free budget starts you on a free plan only for everyday data. With customer, confidential or regulated
-              data it starts on a business plan, because that is where the vendors list their business data terms.
+              A free budget starts you on a free plan only for everyday data, and only when the vendor&apos;s page
+              shows the reason holds on the free plan; otherwise the pick names the paid plan the reason comes from and
+              the free plan to try. With customer, confidential or regulated data it starts on a business plan,
+              because that is where the vendors list their business data terms.
             </li>
             <li>
               Prices are list prices from the vendors&apos; pricing pages, shared with the{" "}

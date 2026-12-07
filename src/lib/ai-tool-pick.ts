@@ -90,6 +90,9 @@ export type Rule = {
   reason: string;
   sourceUrl: string;
   checkedOn: string;
+  // The reason also holds on the tool's free tier (its source says so). Only then does a free
+  // budget start the pick on the free tier; otherwise the reason is a paid-plan feature.
+  onFreeTier: boolean;
   related?: RelatedLink; // resolved from the rule's `glossary` or `post`
 };
 
@@ -106,6 +109,10 @@ export type Pick = {
   price: string; // its price, in words
   priceSource: { sourceUrl: string; checkedOn: string };
   free: boolean; // starting on a free option
+  // A free budget, and the tool has a free tier the visitor could get, but the pick starts on
+  // the paid plan: because of the data (`data`) or because the reason is a paid-plan feature
+  // (`features`).
+  freeSkipped?: { tier: FreeTier; why: "data" | "features" };
 };
 
 export type PickResult = {
@@ -118,18 +125,20 @@ function matches<T>(list: T[] | undefined, value: T): boolean {
   return list === undefined || list.includes(value);
 }
 
-function eligibleFreeTier(tool: Tool, a: Answers): FreeTier | undefined {
+// On a free budget: the free tier the pick starts on, or the one it passes over and why.
+function freeStart(tool: Tool, rule: Rule, a: Answers): { start?: FreeTier; skipped?: Pick["freeSkipped"] } {
   const f = tool.freeTier;
-  if (!f) return undefined;
-  if (f.suite && f.suite !== a.suite) return undefined;
-  if (a.sensitivity !== "general" && !f.businessData) return undefined;
-  return f;
+  if (a.budget !== "free" || !f) return {};
+  if (f.suite && f.suite !== a.suite) return {};
+  if (a.sensitivity !== "general" && !f.businessData) return { skipped: { tier: f, why: "data" } };
+  if (!rule.onFreeTier) return { skipped: { tier: f, why: "features" } };
+  return { start: f };
 }
 
-// 0 when the tool fits the budget, 1 when it doesn't.
-function budgetMiss(tool: Tool, a: Answers): number {
+// 0 when the pick fits the budget, 1 when it doesn't.
+function budgetMiss(tool: Tool, rule: Rule, a: Answers): number {
   if (tool.price.kind === "included") return 0; // no extra cost on the suite it comes with
-  if (a.budget === "free") return eligibleFreeTier(tool, a) ? 0 : 1;
+  if (a.budget === "free") return freeStart(tool, rule, a).start ? 0 : 1;
   if (a.budget === "about-20") {
     const p = tool.price.annual ?? tool.price.monthly ?? Infinity;
     return p <= 25 ? 0 : 1;
@@ -169,7 +178,7 @@ export function pickTools(data: ToolPicks, a: Answers): PickResult {
     )
     .map((c) => ({
       ...c,
-      key: [c.rule.rank, c.tool.suite && c.tool.suite === a.suite ? 0 : 1, budgetMiss(c.tool, a), dataMiss(c.tool, a), c.i],
+      key: [c.rule.rank, c.tool.suite && c.tool.suite === a.suite ? 0 : 1, budgetMiss(c.tool, c.rule, a), dataMiss(c.tool, a), c.i],
     }))
     .sort((x, y) => {
       for (let k = 0; k < x.key.length; k++) if (x.key[k] !== y.key[k]) return x.key[k] - y.key[k];
@@ -181,15 +190,17 @@ export function pickTools(data: ToolPicks, a: Answers): PickResult {
   for (const { rule, tool } of candidates) {
     if (seen.has(tool.id)) continue;
     seen.add(tool.id);
-    const free = a.budget === "free" ? eligibleFreeTier(tool, a) : undefined;
-    picks.push({
+    const { start: free, skipped } = freeStart(tool, rule, a);
+    const pick: Pick = {
       tool,
       rule,
       plan: free ? free.name : tool.startPlan,
       price: free ? free.text : planPrice(tool.price),
       priceSource: free ?? tool.price,
       free: free !== undefined,
-    });
+    };
+    if (skipped) pick.freeSkipped = skipped;
+    picks.push(pick);
     if (picks.length === MAX_PICKS) break;
   }
   const freeWithSensitiveData =

@@ -118,6 +118,15 @@ export default function AiToolPicker({ data }: { data: ToolPicks }) {
                 <span className="font-semibold">Start on:</span> {p.plan}.{" "}
                 <span className="text-foreground-secondary">{p.price}</span>
               </p>
+              {p.freeSkipped?.why === "features" && (
+                <p className="mt-2 text-sm">
+                  <span className="font-semibold">Free to try:</span>{" "}
+                  <span className="text-foreground-secondary">
+                    {p.freeSkipped.tier.name}. The reason above is from {p.tool.vendor}&apos;s page for {p.plan}, so check
+                    that {p.freeSkipped.tier.name} includes it before you rely on it.
+                  </span>
+                </p>
+              )}
               {answers.sensitivity !== "general" && (
                 <p className="mt-2 text-sm">
                   <span className="font-semibold">Your data:</span>{" "}
