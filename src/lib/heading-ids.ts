@@ -8,7 +8,9 @@
 // an explicit id may be linked to. A first pass collects every id already in the body,
 // whether set by a plugin (a hast element's `id` property) or written in the post as JSX
 // (`<div id="x">`, a literal-string `id` attribute on an MDX JSX element), so generated ids
-// never collide with them.
+// never collide with them. Since an existing id is kept as is, an existing id that is
+// reserved or appears twice fails the build (blog.ts names the post), rather than shipping
+// a page with two elements sharing an id.
 
 // The few hast fields this plugin reads; hast's own types aren't a direct dependency.
 type HastNode = {
@@ -57,7 +59,13 @@ export function rehypeHeadingIds() {
           : node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement"
             ? jsxId(node)
             : undefined;
-      if (id) used.add(id);
+      if (id) {
+        if (RESERVED_IDS.includes(id)) {
+          throw new Error(`id "${id}" is reserved for the post page's own section; rename it`);
+        }
+        if (used.has(id)) throw new Error(`id "${id}" is used twice in the post body`);
+        used.add(id);
+      }
       node.children?.forEach(collect);
     };
     collect(tree);
