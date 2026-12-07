@@ -90,7 +90,7 @@ export const SAME_AS = {
 
 // The local page's path lives in paths.ts (no imports) so blog-topics.ts can use it
 // without a cycle; it's re-exported here for everything else.
-export { AI_COST_ESTIMATOR_PATH, EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH, TOOLS_PATH } from "@/lib/paths";
+export { AI_COST_ESTIMATOR_PATH, AI_TOOL_PICKER_PATH, EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH, TOOLS_PATH } from "@/lib/paths";
 
 // Where Appropos works in person. The local page's service-area sentence and the
 // Organization's `areaServed` both read this list, so they can't drift apart. Remote

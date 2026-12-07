@@ -2,8 +2,9 @@ import { execFileSync } from "node:child_process";
 import type { MetadataRoute } from "next";
 import { getPublishedPosts, newestDate, postLastModified, postPath } from "@/lib/blog";
 import { BLOG_TOPICS, topicPath } from "@/lib/blog-topics";
+import { linkedPostSlugs } from "@/lib/ai-tool-picks";
 import { getGlossary } from "@/lib/glossary";
-import { AI_COST_ESTIMATOR_PATH, AUTHOR_PATH, EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH, SITE_URL, TOOLS_PATH } from "@/lib/site";
+import { AI_COST_ESTIMATOR_PATH, AI_TOOL_PICKER_PATH, AUTHOR_PATH, EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH, SITE_URL, TOOLS_PATH } from "@/lib/site";
 
 // Required so `output: 'export'` emits out/sitemap.xml at build time.
 export const dynamic = "force-static";
@@ -11,7 +12,7 @@ export const dynamic = "force-static";
 // Every hand-written page on the site. Trailing slashes match `trailingSlash: true` in
 // next.config.ts. Add new pages here. Blog posts and topic hubs are added from the
 // content itself (see sitemap() below), dated from their frontmatter rather than git.
-const PATHS = ["/", "/book/", AUTHOR_PATH, LOCAL_PATH, EVENTS_PATH, GLOSSARY_PATH, TOOLS_PATH, AI_COST_ESTIMATOR_PATH];
+const PATHS = ["/", "/book/", AUTHOR_PATH, LOCAL_PATH, EVENTS_PATH, GLOSSARY_PATH, TOOLS_PATH, AI_COST_ESTIMATOR_PATH, AI_TOOL_PICKER_PATH];
 
 // Shared sources every page renders: the root layout, global styles, site facts and
 // metadata (src/lib/site.ts), the topic registry (its hub names are the root JSON-LD's
@@ -89,6 +90,22 @@ const PAGE_SOURCES: Record<string, string[]> = {
     "src/lib/share-card.tsx",
     ...SHARED_SOURCES,
   ],
+  // The picker changes when a rule or a price it quotes is re-checked, or a linked glossary
+  // term changes. A linked post is dated in sitemap() below.
+  [AI_TOOL_PICKER_PATH]: [
+    "src/app/tools/ai-tool-picker",
+    "src/content/ai-tool-picks.json",
+    "src/content/ai-pricing.json",
+    "src/content/glossary.json",
+    "src/lib/ai-tool-picks.ts",
+    "src/lib/ai-tool-pick.ts",
+    "src/lib/ai-pricing.ts",
+    "src/lib/ai-cost.ts",
+    "src/components/blog",
+    "src/components/layout",
+    "src/lib/share-card.tsx",
+    ...SHARED_SOURCES,
+  ],
 };
 
 function git(args: string[]): string | null {
@@ -131,6 +148,10 @@ const LISTS_TOPIC: Record<string, string> = { [LOCAL_PATH]: "coeur-dalene-tech" 
 // updating a linked post changes the page.
 const glossaryPosts = new Set(getGlossary().flatMap((t) => (t.relatedPost ? [t.relatedPost] : [])));
 
+// The AI tool picker shows the title of each post a rule or job note links, so publishing or
+// updating one of those posts changes the page too.
+const pickerPosts = linkedPostSlugs();
+
 // The later of two lastmod values. Comparing as strings works: both start YYYY-MM-DD,
 // and a git timestamp sorts after a bare date on the same day.
 function later(a: string | undefined, b: string | undefined): string | undefined {
@@ -154,7 +175,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           ? posts.filter((p) => p.topics.includes(topic))
           : path === GLOSSARY_PATH
             ? posts.filter((p) => glossaryPosts.has(p.slug))
-            : [];
+            : path === AI_TOOL_PICKER_PATH
+              ? posts.filter((p) => pickerPosts.has(p.slug))
+              : [];
       return entry(path, later(lastModified(path), newestDate(listed)));
     }),
     // The blog index changes when a post is published or updated.

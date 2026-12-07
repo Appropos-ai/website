@@ -26,7 +26,8 @@ Instructions for Claude Code sessions (and cowboy's pipeline stages) working on
   `src/app/glossary/` (data `src/content/glossary.json`, validated by `src/lib/glossary.ts`;
   rules under "Glossary" in `docs/content-guide.md`), and the free tools under `src/app/tools/`
   (the AI cost estimator; prices in `src/content/ai-pricing.json`, validated by
-  `src/lib/ai-pricing.ts`; rules under "Free tools" in `docs/content-guide.md`). Root layout and metadata in
+  `src/lib/ai-pricing.ts`; and the AI tool picker, rules in `src/content/ai-tool-picks.json`,
+  validated by `src/lib/ai-tool-picks.ts`; rules under "Free tools" in `docs/content-guide.md`). Root layout and metadata in
   `src/app/layout.tsx`.
 - Analytics: Umami (`https://s.wefav.com/js/site.js`, website id in `layout.tsx`);
   the contact form fires `contact-submit` events. Keep the snippet intact.
