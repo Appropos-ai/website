@@ -74,4 +74,6 @@ client-component page sets its metadata from a sibling `layout.tsx` (see `src/ap
 plus named search and AI crawlers) and `src/app/sitemap.ts`. When you add a page, add its path
 to `PATHS` in `sitemap.ts`, and to `PAGE_SOURCES` if its source isn't just
 `src/app/<path>/page.tsx`. Each `<lastmod>` is the date of the last git commit that touched
-those sources. In a shallow clone it's left out rather than guessed.
+those sources. Cloudflare Pages clones shallow, so `npm run build` first fetches the full
+history (`scripts/deepen-git-history.mjs`). If history is still missing, `<lastmod>` is left
+out rather than guessed and the build log says so.

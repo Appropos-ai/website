@@ -29,8 +29,12 @@ function git(args: string[]): string | null {
 }
 
 // In a shallow clone the oldest visible commit looks like it touched every file, so
-// its date would be wrong. Omit <lastmod> there rather than guess.
+// its date would be wrong. Omit <lastmod> there rather than guess, and say so in the
+// build log. `npm run build` deepens a shallow clone first (scripts/deepen-git-history.mjs).
 const historyAvailable = git(["rev-parse", "--is-shallow-repository"]) === "false";
+if (!historyAvailable) {
+  console.warn("sitemap: git history unavailable (shallow clone or no git); sitemap.xml has no <lastmod>");
+}
 
 function lastModified(path: string): string | undefined {
   if (!historyAvailable) return undefined;
