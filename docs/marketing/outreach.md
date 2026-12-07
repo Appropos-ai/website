@@ -101,7 +101,8 @@ slot.
 | appropos.ai `/events/` | (#16) | List it once #16 ships and the meetup is real | todo |
 | Chamber community calendar | https://business.cdachamber.com/community-events-calendar (*bot-protected*) | Submit each date | todo |
 
-**The first six talks**, one per blog hub, each a question from `docs/seo-question-bank.md`.
+**The first six talks**, each drawn from a blog hub (five hubs; `ai-models` has two) and each a
+question from `docs/seo-question-bank.md`. The other hubs get talks after these six.
 Write the matching post first, or soon after, so the talk and the page reinforce each other.
 
 | # | Talk (bank question) | Hub (`src/lib/blog-topics.ts`) | Page today | Status |
