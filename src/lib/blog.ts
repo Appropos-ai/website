@@ -124,6 +124,9 @@ function validate(file: string, slug: string, fm: Record<string, unknown>): Post
     const { q, a } = item as Record<string, unknown>;
     return { q: requireString(file, `faq[${i}].q`, q), a: requireString(file, `faq[${i}].a`, a) };
   });
+  if (new Set(faqItems.map((item) => item.q.toLowerCase())).size !== faqItems.length) {
+    throw new PostError(file, "`faq` asks the same question twice");
+  }
 
   if (fm.draft != null && typeof fm.draft !== "boolean") throw new PostError(file, "`draft` must be true or false");
   const heroAlt = fm.heroAlt == null ? undefined : requireString(file, "heroAlt", fm.heroAlt);
