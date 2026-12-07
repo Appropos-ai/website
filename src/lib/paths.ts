@@ -16,3 +16,4 @@ export const GLOSSARY_PATH = "/glossary/";
 // The free tools index (src/app/tools/, listed in src/lib/tools.ts) and its tools.
 export const TOOLS_PATH = "/tools/";
 export const AI_COST_ESTIMATOR_PATH = "/tools/ai-cost-estimator/";
+export const AI_TOOL_PICKER_PATH = "/tools/ai-tool-picker/";

@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { getPublishedPosts, newestDate, postLastModified, postPath } from "@/lib/blog";
 import { BLOG_TOPICS, topicPath } from "@/lib/blog-topics";
 import { getGlossary } from "@/lib/glossary";
-import { AI_COST_ESTIMATOR_PATH, AUTHOR_PATH, EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH, SITE_URL, TOOLS_PATH } from "@/lib/site";
+import { AI_COST_ESTIMATOR_PATH, AI_TOOL_PICKER_PATH, AUTHOR_PATH, EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH, SITE_URL, TOOLS_PATH } from "@/lib/site";
 
 // Required so `output: 'export'` emits out/sitemap.xml at build time.
 export const dynamic = "force-static";
@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 // Every hand-written page on the site. Trailing slashes match `trailingSlash: true` in
 // next.config.ts. Add new pages here. Blog posts and topic hubs are added from the
 // content itself (see sitemap() below), dated from their frontmatter rather than git.
-const PATHS = ["/", "/book/", AUTHOR_PATH, LOCAL_PATH, EVENTS_PATH, GLOSSARY_PATH, TOOLS_PATH, AI_COST_ESTIMATOR_PATH];
+const PATHS = ["/", "/book/", AUTHOR_PATH, LOCAL_PATH, EVENTS_PATH, GLOSSARY_PATH, TOOLS_PATH, AI_COST_ESTIMATOR_PATH, AI_TOOL_PICKER_PATH];
 
 // Shared sources every page renders: the root layout, global styles, site facts and
 // metadata (src/lib/site.ts), the topic registry (its hub names are the root JSON-LD's
@@ -82,6 +82,22 @@ const PAGE_SOURCES: Record<string, string[]> = {
   [AI_COST_ESTIMATOR_PATH]: [
     "src/app/tools/ai-cost-estimator",
     "src/content/ai-pricing.json",
+    "src/lib/ai-pricing.ts",
+    "src/lib/ai-cost.ts",
+    "src/components/blog",
+    "src/components/layout",
+    "src/lib/share-card.tsx",
+    ...SHARED_SOURCES,
+  ],
+  // The picker changes when a rule or a price it quotes is re-checked, or a linked glossary
+  // term changes.
+  [AI_TOOL_PICKER_PATH]: [
+    "src/app/tools/ai-tool-picker",
+    "src/content/ai-tool-picks.json",
+    "src/content/ai-pricing.json",
+    "src/content/glossary.json",
+    "src/lib/ai-tool-picks.ts",
+    "src/lib/ai-tool-pick.ts",
     "src/lib/ai-pricing.ts",
     "src/lib/ai-cost.ts",
     "src/components/blog",

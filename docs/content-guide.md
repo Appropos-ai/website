@@ -221,6 +221,29 @@ static HTML works without JavaScript, and emits `WebApplication` JSON-LD
   `annual` and `monthly` (US dollars per user per month; `null` when not sold that way),
   optional `minSeats`, `maxSeats` and `note`, and the required `sourceUrl` (https, the
   vendor's own pricing page) and `checkedOn` (the date the price was read there).
+- **AI tool picker** (`/tools/ai-tool-picker/`): its rules are `src/content/ai-tool-picks.json`,
+  validated at build by `src/lib/ai-tool-picks.ts`; the matching (`pickTools()`) is the pure
+  `src/lib/ai-tool-pick.ts`, shared by the page's "best tool by job" table and the client
+  picker. Four questions: job, suite (Google Workspace, Microsoft 365, neither), budget (free,
+  about $20 per user, more) and data sensitivity (general, confidential, regulated). Picks are
+  ordered by the rule's `rank` (job fit, 1 best), then the suite the visitor already pays for,
+  then budget fit, then data terms (for regulated data, a tool with a `regulated` fact first),
+  then file order; one per tool, at most 3. The build fails if any combination of answers gets
+  no pick.
+  - `tools`: `id`, `name`, `vendor`, `url`, `startPlan`, `dataTerms`, optional `suite`,
+    `freeTier` (`name`, `businessData`, optional `suite`) and `regulated`, and exactly one of
+    `pricingPlanId` (a plan id in `ai-pricing.json`: prices are never copied here) or
+    `includedNote` (a tool sold only inside its suite, like Gemini). A suite's own tool is
+    picked only for visitors on that suite.
+  - `rules`: `job`, optional `when` (`suite`, `budget`, `sensitivity` lists), `tool`, `rank`,
+    `reason`, optional `glossary` (a term slug) or `post` (a published post's slug).
+    `jobNotes`: one optional note per job, such as where custom work fits better.
+  - **Every claim is sourced:** each rule, `dataTerms`, `freeTier`, `regulated` and
+    `includedNote` has `sourceUrl` (https, the vendor's own page) and `checkedOn`, as does a job
+    note that says something about a vendor. Write a reason only from what that page says, and
+    name where a tool is the better fit rather than ranking vendors overall. Appropos is never a
+    pick and there are no affiliate links; the one CTA is for custom work. Re-check the rules
+    with the prices, monthly.
 - **List prices only**, from the vendor's own page: no promotions, reseller prices or news
   coverage. Re-check when a vendor changes its plans, and at least monthly while the page is
   live; bump `checkedOn` only for a plan actually re-read. The page dates the prices by the oldest

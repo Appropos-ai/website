@@ -9,7 +9,7 @@ import { TOOLS } from "@/lib/tools";
 // The free tools index: one card per tool in src/lib/tools.ts.
 const title = "Free AI Tools for Small Businesses";
 const description =
-  "Free tools from Appropos that answer common AI questions for small businesses, such as what ChatGPT, Claude and Copilot business plans cost a team.";
+  "Free tools from Appropos that answer common AI questions for small businesses, such as which AI tool fits a job and what ChatGPT, Claude and Copilot business plans cost a team.";
 
 export const metadata: Metadata = {
   title,

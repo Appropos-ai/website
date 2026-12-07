@@ -1,0 +1,373 @@
+{
+  "tools": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "vendor": "OpenAI",
+      "url": "https://openai.com/business/chatgpt-pricing/",
+      "startPlan": "ChatGPT Business (Standard seat)",
+      "pricingPlanId": "chatgpt-business",
+      "freeTier": {
+        "name": "ChatGPT Free",
+        "text": "$0: the free version of ChatGPT is available to everyone.",
+        "sourceUrl": "https://openai.com/business/chatgpt-pricing/",
+        "checkedOn": "2026-12-06",
+        "businessData": false
+      },
+      "dataTerms": {
+        "text": "No training on your business data by default, on the Business plan.",
+        "sourceUrl": "https://openai.com/business/chatgpt-pricing/",
+        "checkedOn": "2026-12-06"
+      }
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "vendor": "Anthropic",
+      "url": "https://claude.com/pricing",
+      "startPlan": "Claude Team (Standard seat)",
+      "pricingPlanId": "claude-team",
+      "freeTier": {
+        "name": "Claude Free",
+        "text": "$0: Anthropic's Free plan is free for everyone.",
+        "sourceUrl": "https://claude.com/pricing",
+        "checkedOn": "2026-12-06",
+        "businessData": false
+      },
+      "dataTerms": {
+        "text": "No model training on your content by default, on the Team plan.",
+        "sourceUrl": "https://claude.com/pricing",
+        "checkedOn": "2026-12-06"
+      },
+      "regulated": {
+        "text": "Anthropic offers a HIPAA-ready option on Claude Enterprise, not on the Team plan.",
+        "sourceUrl": "https://claude.com/pricing",
+        "checkedOn": "2026-12-06"
+      }
+    },
+    {
+      "id": "microsoft-365-copilot",
+      "name": "Microsoft 365 Copilot",
+      "vendor": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
+      "suite": "microsoft",
+      "startPlan": "Microsoft 365 Copilot Business",
+      "pricingPlanId": "microsoft-365-copilot-business",
+      "freeTier": {
+        "name": "Copilot Chat",
+        "text": "Included at no additional cost with eligible Microsoft 365 plans.",
+        "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
+        "checkedOn": "2026-12-06",
+        "suite": "microsoft",
+        "businessData": false
+      },
+      "dataTerms": {
+        "text": "Enterprise data protection: prompts and responses stay within the Microsoft 365 service boundary.",
+        "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
+        "checkedOn": "2026-12-06"
+      },
+      "regulated": {
+        "text": "Copilot Business includes enterprise data protection, management, compliance and controls, and logs prompts and responses for eDiscovery under your retention policies.",
+        "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
+        "checkedOn": "2026-12-06"
+      }
+    },
+    {
+      "id": "gemini-workspace",
+      "name": "Gemini in Google Workspace",
+      "vendor": "Google",
+      "url": "https://workspace.google.com/solutions/ai/",
+      "suite": "google",
+      "startPlan": "Google Workspace Business Standard",
+      "includedNote": {
+        "text": "Included in Google Workspace business plans; Gemini in Docs, Sheets and Meet starts at Business Standard.",
+        "sourceUrl": "https://workspace.google.com/pricing",
+        "checkedOn": "2026-12-06"
+      },
+      "dataTerms": {
+        "text": "Google states that your company data is not used to train models.",
+        "sourceUrl": "https://workspace.google.com/pricing",
+        "checkedOn": "2026-12-06"
+      }
+    }
+  ],
+  "rules": [
+    {
+      "job": "writing",
+      "tool": "microsoft-365-copilot",
+      "rank": 1,
+      "when": {
+        "suite": [
+          "microsoft"
+        ]
+      },
+      "reason": "Copilot works inside Word, Outlook and PowerPoint, so you draft where the document or email already is.",
+      "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "ai-assistant"
+    },
+    {
+      "job": "writing",
+      "tool": "gemini-workspace",
+      "rank": 1,
+      "when": {
+        "suite": [
+          "google"
+        ]
+      },
+      "reason": "Gemini works inside Gmail on every Workspace plan and inside Docs from Business Standard, so you draft where the email or document already is.",
+      "sourceUrl": "https://workspace.google.com/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "ai-assistant"
+    },
+    {
+      "job": "writing",
+      "tool": "claude",
+      "rank": 1,
+      "reason": "Projects keep your style guide, examples and reference documents with every chat, so drafts stay in your voice.",
+      "sourceUrl": "https://claude.com/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "prompt"
+    },
+    {
+      "job": "writing",
+      "tool": "chatgpt",
+      "rank": 1,
+      "reason": "Drafts and rewrites any kind of business text, and image generation is included if a post needs a picture.",
+      "sourceUrl": "https://openai.com/business/chatgpt-pricing/",
+      "checkedOn": "2026-12-06",
+      "glossary": "llm"
+    },
+    {
+      "job": "customer-replies",
+      "tool": "microsoft-365-copilot",
+      "rank": 1,
+      "when": {
+        "suite": [
+          "microsoft"
+        ]
+      },
+      "reason": "Copilot drafts inside Outlook and Teams, next to the conversation you are answering.",
+      "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "human-in-the-loop"
+    },
+    {
+      "job": "customer-replies",
+      "tool": "gemini-workspace",
+      "rank": 1,
+      "when": {
+        "suite": [
+          "google"
+        ]
+      },
+      "reason": "Gemini drafts inside Gmail, and Gemini in Gmail is on every Workspace business plan, Business Starter included.",
+      "sourceUrl": "https://workspace.google.com/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "human-in-the-loop"
+    },
+    {
+      "job": "customer-replies",
+      "tool": "chatgpt",
+      "rank": 2,
+      "reason": "Connects to Google Workspace, Microsoft 365 and Slack, so it can draw on your documents when it drafts a reply.",
+      "sourceUrl": "https://openai.com/business/chatgpt-pricing/",
+      "checkedOn": "2026-12-06",
+      "glossary": "human-in-the-loop"
+    },
+    {
+      "job": "customer-replies",
+      "tool": "claude",
+      "rank": 2,
+      "reason": "A Project can hold your policies and past replies, and connectors reach Google Workspace and Microsoft 365, so replies match how you already answer.",
+      "sourceUrl": "https://claude.com/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "human-in-the-loop"
+    },
+    {
+      "job": "research",
+      "tool": "microsoft-365-copilot",
+      "rank": 1,
+      "when": {
+        "suite": [
+          "microsoft"
+        ]
+      },
+      "reason": "Copilot Business includes pre-built agents for research and data analysis, inside the Microsoft 365 you already use.",
+      "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "grounding"
+    },
+    {
+      "job": "research",
+      "tool": "gemini-workspace",
+      "rank": 1,
+      "when": {
+        "suite": [
+          "google"
+        ]
+      },
+      "reason": "Chat with Gemini is on every Workspace plan, and Gemini Notebook has expanded access from Business Standard.",
+      "sourceUrl": "https://workspace.google.com/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "rag"
+    },
+    {
+      "job": "research",
+      "tool": "chatgpt",
+      "rank": 1,
+      "reason": "Deep research is included in the Business plan, for questions that need many sources read and summarized.",
+      "sourceUrl": "https://openai.com/business/chatgpt-pricing/",
+      "checkedOn": "2026-12-06",
+      "glossary": "hallucination"
+    },
+    {
+      "job": "research",
+      "tool": "claude",
+      "rank": 1,
+      "reason": "Research and web search are included in the Team plan, for questions that need current or several sources.",
+      "sourceUrl": "https://claude.com/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "grounding"
+    },
+    {
+      "job": "images-video",
+      "tool": "gemini-workspace",
+      "rank": 1,
+      "when": {
+        "suite": [
+          "google"
+        ]
+      },
+      "reason": "Google Vids, with AI-powered video creation, is on every Workspace business plan, for short videos and video presentations.",
+      "sourceUrl": "https://workspace.google.com/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "multimodal"
+    },
+    {
+      "job": "images-video",
+      "tool": "chatgpt",
+      "rank": 1,
+      "reason": "Image generation is included in the Business plan, for social graphics, illustrations and mock-ups.",
+      "sourceUrl": "https://openai.com/business/chatgpt-pricing/",
+      "checkedOn": "2026-12-06",
+      "glossary": "multimodal"
+    },
+    {
+      "job": "coding",
+      "tool": "claude",
+      "rank": 1,
+      "reason": "Claude Code, Anthropic's coding tool, is included in the Team plan.",
+      "sourceUrl": "https://claude.com/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "agentic"
+    },
+    {
+      "job": "coding",
+      "tool": "chatgpt",
+      "rank": 1,
+      "reason": "Codex, OpenAI's coding tool, is included in the Business plan.",
+      "sourceUrl": "https://openai.com/business/chatgpt-pricing/",
+      "checkedOn": "2026-12-06",
+      "glossary": "agentic"
+    },
+    {
+      "job": "coding",
+      "tool": "microsoft-365-copilot",
+      "rank": 2,
+      "when": {
+        "suite": [
+          "microsoft"
+        ]
+      },
+      "reason": "Copilot works in Excel, and Copilot Business includes a pre-built data-analysis agent: a fit for spreadsheet work rather than software.",
+      "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "job": "coding",
+      "tool": "gemini-workspace",
+      "rank": 2,
+      "when": {
+        "suite": [
+          "google"
+        ]
+      },
+      "reason": "Gemini works in Sheets from Business Standard: a fit for formulas and spreadsheet work rather than software.",
+      "sourceUrl": "https://workspace.google.com/pricing",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "job": "automation",
+      "tool": "microsoft-365-copilot",
+      "rank": 1,
+      "when": {
+        "suite": [
+          "microsoft"
+        ]
+      },
+      "reason": "Copilot Business includes pre-built agents and access to Autopilot for ongoing work in Microsoft 365; Autopilot is billed by usage.",
+      "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "ai-agent"
+    },
+    {
+      "job": "automation",
+      "tool": "gemini-workspace",
+      "rank": 1,
+      "when": {
+        "suite": [
+          "google"
+        ]
+      },
+      "reason": "Workspace Studio, for automating work with AI agents across Workspace apps, is on every Workspace business plan.",
+      "sourceUrl": "https://workspace.google.com/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "ai-agent"
+    },
+    {
+      "job": "automation",
+      "tool": "chatgpt",
+      "rank": 1,
+      "reason": "The Business plan includes workspace agents for customized workflows and apps that connect to internal tools.",
+      "sourceUrl": "https://openai.com/business/chatgpt-pricing/",
+      "checkedOn": "2026-12-06",
+      "glossary": "workflow"
+    },
+    {
+      "job": "automation",
+      "tool": "claude",
+      "rank": 2,
+      "reason": "Connectors link Claude to tools such as Google Workspace and Microsoft 365, for multi-step tasks you start from a chat.",
+      "sourceUrl": "https://claude.com/pricing",
+      "checkedOn": "2026-12-06",
+      "glossary": "integration"
+    }
+  ],
+  "jobNotes": [
+    {
+      "job": "customer-replies",
+      "text": "Have a person read each AI-drafted reply before it reaches a customer. An assistant that answers customers on its own, such as an AI receptionist, is a custom build rather than a subscription.",
+      "glossary": "ai-receptionist"
+    },
+    {
+      "job": "research",
+      "text": "Check any fact, figure or quote an AI tool reports against its source before you rely on it."
+    },
+    {
+      "job": "images-video",
+      "text": "Claude's plans list no image or video generation, so Claude isn't picked for this job. For brand photography or ads, a designer may still be the better fit.",
+      "sourceUrl": "https://claude.com/pricing",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "job": "coding",
+      "text": "These tools help someone who can read code write it faster. Software your business will run on, connected to your other systems, is a build project: that is where custom work fits."
+    },
+    {
+      "job": "automation",
+      "text": "An automation that runs on its own every day, across several of your systems, is usually custom work rather than a subscription feature.",
+      "post": "what-is-an-ai-agent"
+    }
+  ]
+}

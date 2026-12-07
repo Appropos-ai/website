@@ -151,6 +151,14 @@ and checked-on date; the build validates them, and the page's pricing table, ans
 server-rendered from the same data. Rules for re-checking prices are in `docs/content-guide.md`
 ("Free tools").
 
+The second is the AI tool picker, `/tools/ai-tool-picker/`: a visitor answers four questions
+(the main job, Google Workspace or Microsoft 365, budget, data sensitivity) and gets one to three
+of ChatGPT, Claude, Microsoft 365 Copilot and Gemini in Google Workspace, each with a sourced
+reason, the plan to start on, a vendor link and a related glossary entry or post. The rules are
+`src/content/ai-tool-picks.json` (every claim with a source URL and checked-on date; prices come
+from `ai-pricing.json`), validated at build; the matching in `src/lib/ai-tool-pick.ts` also
+renders the page's server-side "best tool by job" table.
+
 ## Analytics
 
 Umami (self-hosted at `https://s.wefav.com`). The tracking snippet and website id are in
