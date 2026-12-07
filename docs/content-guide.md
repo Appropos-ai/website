@@ -188,7 +188,7 @@ term on one page. Per-term pages would be thin, scaled content: don't add them.
   | `term` | Required, as displayed, unique ignoring case. Spell out an acronym: `Retrieval-augmented generation (RAG)`. |
   | `slug` | Required, kebab-case, unique: the anchor (`/glossary/#rag`). Use the short form people search (`rag`, `mcp`, `llm`). **Never change a published slug**: posts and other pages link it. |
   | `category` | Required: `models`, `agents`, `building`, `marketing` or `business`. Shown as a label. |
-  | `definition` | Required, one sentence that starts with the term ("RAG is …", or "A/An/The <term> is …") and ends with a period. It must stand alone when quoted (Rule 3). Also the `DefinedTerm` description in the JSON-LD. |
+  | `definition` | Required, one sentence that starts with the full `term`, acronym included ("Retrieval-augmented generation (RAG) is …", or "A/An/The <term> is …"; "RAG is …" fails the build) and ends with a period. It must stand alone when quoted (Rule 3). Also the `DefinedTerm` description in the JSON-LD. |
   | `context` | Required, one or two sentences on what the term means in practice for a small business. |
   | `relatedPost` | Optional, the slug of the post that explains the term in depth; it must exist in `src/content/blog/`. The link shows only once the post is published. |
   | `sourceUrl` | Optional, https. Only for a named standard or product feature (MCP, AI Overviews, llms.txt): the owner's own page. |
