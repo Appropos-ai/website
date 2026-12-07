@@ -39,6 +39,10 @@ Instructions for Claude Code sessions (and cowboy's pipeline stages) working on
   sitemap and pings IndexNow with new or changed URLs. The key is `public/<32-hex>.txt`
   (public by design); keep exactly one. Index coverage and the AI-visibility panel are checked
   monthly per `docs/ai-visibility-panel.md`.
+- **Response headers:** `public/_headers` (copied to `out/_headers`) sets `X-Frame-Options`,
+  `frame-ancestors 'none'` and `Permissions-Policy` on `/*` and an immutable one-year cache on
+  `/_next/static/*` only (hashed files; never mark HTML, `/api/*` or unhashed assets immutable).
+  No full CSP there. HSTS lives in the Cloudflare zone, not in `_headers`.
 - So: never push anything to `master` that doesn't pass the gate below.
 
 ## Gate (must pass before every commit)

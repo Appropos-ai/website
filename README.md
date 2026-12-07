@@ -42,6 +42,9 @@ Cloudflare Pages is connected to this GitHub repo:
   for the deploy, then tells Bing (via IndexNow) which sitemap URLs are new or changed. It
   needs no secrets; the key is the `public/<key>.txt` file. Run it by hand (Actions → IndexNow
   → Run workflow) to resubmit every URL, or locally with `node scripts/indexnow.mjs --dry-run`.
+- `public/_headers` (copied to `out/_headers`) sets clickjacking and permissions headers on
+  every page and a one-year immutable cache on the hashed `/_next/static/*` assets. HSTS is set
+  in the Cloudflare zone, not there.
 
 The build command is set in the Cloudflare Pages dashboard, not in this repo. `wrangler.jsonc`
 names the Pages project (`website`) and its output directory (`out/`), and holds the contact
