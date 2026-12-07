@@ -19,7 +19,7 @@ const SHARED_SOURCES = ["src/app/layout.tsx", "src/app/globals.css", "src/lib/si
 // Source files (or directories) whose last commit dates each path's <lastmod>.
 // A path not listed here falls back to `src/app<path>page.tsx` plus SHARED_SOURCES.
 const PAGE_SOURCES: Record<string, string[]> = {
-  "/": ["src/app/page.tsx", "src/components/sections", "src/components/layout", ...SHARED_SOURCES],
+  "/": ["src/app/page.tsx", "src/components/sections", "src/components/layout", "src/components/blog", ...SHARED_SOURCES],
   "/book/": ["src/app/book", ...SHARED_SOURCES],
   [AUTHOR_PATH]: ["src/app/about/jeff-pelton", "src/components/blog", "src/components/layout", ...SHARED_SOURCES],
 };
@@ -46,6 +46,16 @@ function lastModified(path: string): string | undefined {
   return git(["log", "-1", "--format=%cI", "--", ...sources]) || undefined;
 }
 
+// Hand-written pages that list posts (LatestPosts on the home page, PostList on the
+// author page) also change when a post is published or updated.
+const LISTS_POSTS = new Set(["/", AUTHOR_PATH]);
+
+// The later of two lastmod values. Comparing as strings works: both start YYYY-MM-DD,
+// and a git timestamp sorts after a bare date on the same day.
+function later(a: string | undefined, b: string | undefined): string | undefined {
+  return a && b ? (a > b ? a : b) : (a ?? b);
+}
+
 function entry(path: string, lastmod: string | undefined): MetadataRoute.Sitemap[number] {
   return lastmod ? { url: `${SITE_URL}${path}`, lastModified: lastmod } : { url: `${SITE_URL}${path}` };
 }
@@ -53,10 +63,11 @@ function entry(path: string, lastmod: string | undefined): MetadataRoute.Sitemap
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Published posts only: drafts and future-dated posts never reach the sitemap.
   const posts = await getPublishedPosts();
+  const newestPost = newestDate(posts);
   return [
-    ...PATHS.map((path) => entry(path, lastModified(path))),
+    ...PATHS.map((path) => entry(path, LISTS_POSTS.has(path) ? later(lastModified(path), newestPost) : lastModified(path))),
     // The blog index changes when a post is published or updated.
-    entry("/blog/", newestDate(posts)),
+    entry("/blog/", newestPost),
     ...BLOG_TOPICS.map((t) => entry(topicPath(t.slug), newestDate(posts.filter((p) => p.topics.includes(t.slug))))),
     ...posts.map((p) => entry(postPath(p.slug), postLastModified(p))),
   ];
