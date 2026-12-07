@@ -5,6 +5,7 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { MDX_COMPONENTS } from "@/components/blog/mdx-components";
 import { BLOG_TOPICS, getTopic } from "@/lib/blog-topics";
+import { rehypeHeadingIds } from "@/lib/heading-ids";
 import { SITE_NAME } from "@/lib/site";
 
 // Blog posts are MDX files in src/content/blog/<slug>.mdx. They are read and compiled at
@@ -148,7 +149,11 @@ async function loadPost(file: string): Promise<Post> {
     compiled = await compileMDX<Record<string, unknown>>({
       source,
       // remark-gfm: tables (Rule 3 of the SEO standard: comparisons as tables).
-      options: { parseFrontmatter: true, mdxOptions: { remarkPlugins: [remarkGfm] } },
+      // rehypeHeadingIds: unique anchor ids on the body's H2/H3s.
+      options: {
+        parseFrontmatter: true,
+        mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeHeadingIds] },
+      },
       components: MDX_COMPONENTS,
     });
   } catch (err) {
