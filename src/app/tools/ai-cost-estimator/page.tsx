@@ -44,9 +44,10 @@ function range(min: number, max: number): string {
 export default function AiCostEstimatorPage() {
   const { plans } = getAiPricing();
   const checkedOn = formatDate(pricesCheckedOn(plans));
+  // The page quotes annual billing first, so at least one plan must be sold that way.
   const annual = priceRange(plans, "annual");
-  const sellsMonthly = plans.filter((p) => p.monthly !== null);
-  const monthly = sellsMonthly.length > 0 ? priceRange(sellsMonthly, "monthly") : null;
+  if (!annual) throw new Error("src/content/ai-pricing.json: no plan has an `annual` price");
+  const monthly = priceRange(plans, "monthly");
   // "ChatGPT Business" rather than "ChatGPT Business (Standard seat)" in running text.
   const names = plans.map((p) => planName(p).replace(/\s*\(.*\)$/, ""));
   const nameList = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(names);

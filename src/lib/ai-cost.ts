@@ -53,9 +53,11 @@ export function estimatePlan(p: AiPlan, team: number, billing: Billing): LineEst
   return { label: planName(p), seats, perSeat: price, total: price * seats, notes };
 }
 
-// The cheapest and dearest per-seat price across plans for one billing choice.
-export function priceRange(plans: AiPlan[], billing: Billing): { min: number; max: number } {
-  const prices = plans.map((p) => seatPrice(p, billing).price);
+// The cheapest and dearest per-seat price for one billing choice, across the plans sold
+// that way (a monthly-only price never counts as an annual one); null if none is.
+export function priceRange(plans: AiPlan[], billing: Billing): { min: number; max: number } | null {
+  const prices = plans.map((p) => (billing === "annual" ? p.annual : p.monthly)).filter((x): x is number => x !== null);
+  if (prices.length === 0) return null;
   return { min: Math.min(...prices), max: Math.max(...prices) };
 }
 
