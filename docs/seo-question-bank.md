@@ -249,7 +249,7 @@ Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business 
 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
-| How can a restaurant or café use AI? | gap | seed | |
+| How can a restaurant or café use AI? | covered | seed | `/blog/how-restaurants-and-cafes-can-use-ai/` |
 | How can a brewery, winery or distillery use AI? | gap | seed | |
 | How can caterers and food trucks use AI? | gap | seed | |
 | How can a hotel, inn or B&B use AI? | gap | seed | |
