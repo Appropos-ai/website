@@ -6,7 +6,6 @@ import { Section } from '@/components/ui';
 import { BUSINESS } from '@/lib/site';
 
 const highlights = [
-  'You work directly with the person building it',
   'Transparent communication',
   'Post-launch support',
   'Modern tech stack',
@@ -68,8 +67,8 @@ export default function About() {
             transition={{ delay: 0.3 }}
             className="text-foreground-secondary mb-8"
           >
-            Based in Coeur d&apos;Alene, Idaho; we work with clients across the Inland
-            Northwest and remotely.
+            We&apos;re based in Coeur d&apos;Alene, Idaho, and work with clients across the
+            Inland Northwest and remotely.
           </motion.p>
 
           {/* Highlights */}
