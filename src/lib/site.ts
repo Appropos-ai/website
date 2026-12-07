@@ -361,6 +361,7 @@ export function eventJsonLd(e: LocalEvent, organizerUrl?: string): JsonLdNode {
           name: e.venue,
           address: {
             "@type": "PostalAddress",
+            ...(e.address ? { streetAddress: e.address } : {}),
             addressLocality: e.city,
             addressRegion: EVENT_CITIES[e.city],
             addressCountry: "US",

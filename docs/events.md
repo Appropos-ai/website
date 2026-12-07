@@ -50,6 +50,7 @@ work items auto-merge. Anyone else editing the data by hand follows the same rul
       "start": "2027-01-12T18:00:00-08:00",
       "end": "2027-01-12T20:00:00-08:00",
       "venue": "Venue name",
+      "address": "123 W Main Ave",
       "city": "Spokane",
       "online": false,
       "organizer": "Who runs it",
@@ -65,7 +66,7 @@ work items auto-merge. Anyone else editing the data by hand follows the same rul
 
 The build fails on any of these:
 
-- **Unknown or missing fields.** `end` and `recurring` are the only optional ones.
+- **Unknown or missing fields.** `end`, `address` and `recurring` are the only optional ones.
 - **`url`.** It must be `https://`, and it must be the organizer's own page for that event or
   group: their Meetup event, their Eventbrite listing, or their own site's calendar. It can't be
   an aggregator or a news story.
@@ -75,7 +76,9 @@ The build fails on any of these:
 - **`city`.** It's one of Coeur d'Alene, Post Falls, Hayden, Sandpoint, Moscow, Spokane or
   Spokane Valley (`EVENT_CITIES` in `src/lib/site.ts`), or `null`. An in-person event
   (`online: false`) needs both a `venue` and a `city`. An online-only event has `venue: null`.
-  A hybrid event has a venue, a city and `online: true`.
+  A hybrid event has a venue, a city and `online: true`. `venue` is the venue's name and
+  `address` its street address ("418 E Lakeside Ave"), which goes into the event's JSON-LD;
+  `address` needs a `venue`. A venue with no name is its street address in `venue` alone.
 - **`cost`.** It's `free`, `paid` or `unknown`, and it's `unknown` unless the organizer's page
   says.
 - **`sourceCheckedOn` and `checkedOn`.** They're real `YYYY-MM-DD` dates, not after the build

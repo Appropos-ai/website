@@ -60,7 +60,7 @@ function EventCard({ event, past = false }: { event: LocalEvent; past?: boolean 
         <p className="mb-2 text-sm text-foreground-secondary">
           {formatEventTime(event)}
           <span aria-hidden="true"> · </span>
-          {event.venue ? `${event.venue}, ` : ""}
+          {event.venue ? `${event.venue}, ${event.address ? `${event.address}, ` : ""}` : ""}
           {eventPlace(event)}
         </p>
         <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-foreground-secondary">

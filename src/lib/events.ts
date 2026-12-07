@@ -33,7 +33,8 @@ export type LocalEvent = {
   title: string;
   start: string; // ISO 8601 date-time with offset
   end?: string;
-  venue: string | null;
+  venue: string | null; // the venue's name (or its street address when it has no name)
+  address?: string; // the street address, e.g. "418 E Lakeside Ave"; needs a venue
   city: EventCity | null;
   online: boolean;
   organizer: string;
@@ -160,7 +161,7 @@ function validateEvent(o: unknown, i: number, groupNames: Set<string>): LocalEve
     where,
     o,
     ["title", "start", "venue", "city", "online", "organizer", "url", "cost", "description", "sourceCheckedOn"],
-    ["end", "recurring"],
+    ["end", "recurring", "address"],
   );
   const event: LocalEvent = {
     title: str(where, "title", e.title),
@@ -180,6 +181,10 @@ function validateEvent(o: unknown, i: number, groupNames: Set<string>): LocalEve
   if (e.end !== undefined) {
     event.end = dateTime(where, "end", e.end);
     if (Date.parse(event.end) < Date.parse(event.start)) throw new EventsError(where, "`end` is before `start`");
+  }
+  if (e.address !== undefined) {
+    event.address = str(where, "address", e.address);
+    if (event.venue === null) throw new EventsError(where, "an event with an `address` needs a `venue`");
   }
   if (e.recurring !== undefined) {
     event.recurring = str(where, "recurring", e.recurring);
