@@ -3,7 +3,9 @@ export const SITE_URL = "https://appropos.ai";
 
 export const SITE_NAME = "Appropos";
 
-// Home-page title and description. Also used for Open Graph, Twitter and the manifest.
+// Home-page title and description, also used for Open Graph and Twitter.
+// public/site.webmanifest is a static file with its own name and description: keep it
+// in step with these by hand.
 export const SITE_TITLE = "AI Agent & Software Development in Coeur d'Alene | Appropos";
 export const SITE_DESCRIPTION =
   "Appropos builds AI agents, automation and custom web and mobile software for businesses in Coeur d'Alene, Idaho, and remotely. Founded by Jeff Pelton.";
