@@ -34,7 +34,11 @@ const { GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_SHA, GITHUB_EVENT_NAME, BEFORE_S
 const forceAll = args.has("--all") || GITHUB_EVENT_NAME === "workflow_dispatch";
 
 const log = (msg) => console.log(`indexnow: ${msg}`);
-const warn = (msg) => console.log(`::warning title=IndexNow::${msg}`);
+// A workflow command is one line: escape %, CR and LF so a multi-line message (a stack)
+// stays in the annotation.
+const escapeCommand = (msg) =>
+  String(msg).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+const warn = (msg) => console.log(`::warning title=IndexNow::${escapeCommand(msg)}`);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // The key is the name of the one 32-hex .txt file in public/ (its contents are the key too).
