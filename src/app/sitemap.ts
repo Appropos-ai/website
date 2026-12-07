@@ -26,7 +26,14 @@ const SHARED_SOURCES = [
 // Source files (or directories) whose last commit dates each path's <lastmod>.
 // A path not listed here falls back to `src/app<path>page.tsx` plus SHARED_SOURCES.
 const PAGE_SOURCES: Record<string, string[]> = {
-  "/": ["src/app/page.tsx", "src/components/sections", "src/components/layout", "src/components/blog", ...SHARED_SOURCES],
+  "/": [
+    "src/app/page.tsx",
+    "src/components/sections",
+    "src/components/layout",
+    "src/components/blog",
+    "src/lib/services.ts",
+    ...SHARED_SOURCES,
+  ],
   "/book/": ["src/app/book", ...SHARED_SOURCES],
   [AUTHOR_PATH]: ["src/app/about/jeff-pelton", "src/components/blog", "src/components/layout", ...SHARED_SOURCES],
   [LOCAL_PATH]: [
