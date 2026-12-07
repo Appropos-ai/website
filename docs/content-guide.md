@@ -100,13 +100,14 @@ its merge request merges: there is no scheduled-publish job. Use today's date as
   | `publishDate` | Required, `YYYY-MM-DD`. |
   | `updatedDate` | Optional, after `publishDate`. Only for a material revision (new facts, new section), never a typo fix. |
   | `topics` | Required, 1–2 slugs from `src/lib/blog-topics.ts`. The first one is the primary topic (breadcrumb, card label). |
-  | `faq` | Required, 3–6 `{q, a}` pairs. Rendered as visible text, no `FAQPage` JSON-LD. |
+  | `faq` | Required, 3–6 `{q, a}` pairs, no question twice. Rendered as visible text, no `FAQPage` JSON-LD. |
   | `draft` | Optional, `true` keeps the post off the site. |
   | `heroAlt` | Optional alt text for the share card. |
 
 - **Body:** starts with the `**In short:**` paragraph (styled as the answer box), then
   `**Key takeaways**` and a list. Headings start at `##` (the title is the only H1; an `#` in
-  the body fails the build). GitHub-flavoured Markdown is on, so tables work.
+  the body fails the build). Each `##`/`###` gets an anchor id from its text (`## What is
+  **MCP**?` → `#what-is-mcp`; a repeat gets `-2`). GitHub-flavoured Markdown is on, so tables work.
 - **Drafts and future dates:** a post with `draft: true` or a `publishDate` after the build
   date (UTC) is left out of every page, the sitemap, the RSS feed and the share cards.
 - **Generated for each post, at build:** the page with its byline, FAQ, CTA and related posts;
@@ -115,7 +116,10 @@ its merge request merges: there is no scheduled-publish job. Use today's date as
   an RSS item in `/blog/rss.xml`; and a card on the blog index, its topic hubs and the home
   page's "Latest" strip.
 - **Topics:** `src/lib/blog-topics.ts` is the registry (hubs, order, intros). Adding a topic
-  is a code change, not a post change.
+  is a code change, not a post change. A hub with no published post yet is `noindex` and left
+  out of the sitemap; its first post brings it in.
+- **Previewing in `npm run dev`:** posts are re-read on each request, so reload the page after
+  editing the `.mdx`.
 - **Build and preview:** `npm run build`, then `npx serve out -l 4310` and open
   `http://localhost:4310/blog/<slug>/`. Look at the card at `/blog/<slug>/card.png`.
 
