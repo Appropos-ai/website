@@ -221,7 +221,10 @@ its merge request merges: there is no scheduled-publish job. Use today's date as
 - **Body:** starts with the `**In short:**` paragraph (styled as the answer box), then
   `**Key takeaways**` and a list. Headings start at `##` (the title is the only H1; an `#` in
   the body fails the build). Each `##`/`###` gets an anchor id from its text (`## What is
-  **MCP**?` → `#what-is-mcp`; a repeat gets `-2`). GitHub-flavoured Markdown is on, so tables work.
+  **MCP**?` → `#what-is-mcp`; a repeat, or one that matches an id you wrote yourself such
+  as `<div id="pricing">`, gets `-2`). An id you write yourself must be unique in the body
+  and not `faq` or `related` (the page's own sections), or the build fails. GitHub-flavoured
+  Markdown is on, so tables work.
 - **Drafts and future dates:** a post with `draft: true` or a `publishDate` after the build
   date (UTC) is left out of every page, the sitemap, the RSS feed and the share cards.
 - **Generated for each post, at build:** the page with its byline, FAQ, CTA and related posts;
