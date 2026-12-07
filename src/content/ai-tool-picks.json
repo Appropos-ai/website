@@ -42,7 +42,8 @@
       "regulated": {
         "text": "Anthropic offers a HIPAA-ready option on Claude Enterprise, not on the Team plan.",
         "sourceUrl": "https://claude.com/pricing",
-        "checkedOn": "2026-12-06"
+        "checkedOn": "2026-12-06",
+        "startPlanQualifies": false
       }
     },
     {
@@ -69,7 +70,8 @@
       "regulated": {
         "text": "Copilot Business includes enterprise data protection, management, compliance and controls, and logs prompts and responses for eDiscovery under your retention policies.",
         "sourceUrl": "https://www.microsoft.com/en-us/microsoft-365-copilot/pricing",
-        "checkedOn": "2026-12-06"
+        "checkedOn": "2026-12-06",
+        "startPlanQualifies": true
       }
     },
     {

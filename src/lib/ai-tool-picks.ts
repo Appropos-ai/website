@@ -175,7 +175,12 @@ function validateTool(o: unknown, i: number, plans: Map<string, ToolPrice>): Too
     }
     tool.freeTier = free;
   }
-  if (t.regulated !== undefined) tool.regulated = pickFact(fact(`${at} regulated`, t.regulated));
+  if (t.regulated !== undefined) {
+    const w = `${at} regulated`;
+    const r = fact(w, t.regulated, ["startPlanQualifies"]);
+    if (typeof r.startPlanQualifies !== "boolean") throw new PicksError(w, "`startPlanQualifies` must be true or false");
+    tool.regulated = { ...pickFact(r), startPlanQualifies: r.startPlanQualifies };
+  }
   return tool;
 }
 

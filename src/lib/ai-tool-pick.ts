@@ -73,8 +73,12 @@ export type Tool = {
   price: ToolPrice;
   freeTier?: FreeTier;
   dataTerms: Fact; // how the business plan treats your data
-  regulated?: Fact; // the vendor's offering for regulated data, if it publishes one
+  regulated?: Regulated; // the vendor's offering for regulated data, if it publishes one
 };
+
+// The vendor's offering for regulated data, and whether the plan the picker starts on
+// (`startPlan`) is that offering. Only a qualifying start plan ranks ahead for regulated data.
+export type Regulated = Fact & { startPlanQualifies: boolean };
 
 export type RelatedLink = { href: string; label: string };
 
@@ -135,7 +139,7 @@ function budgetMiss(tool: Tool, a: Answers): number {
 
 // 0 when the tool's published data terms suit the data, 1 when they fall short.
 function dataMiss(tool: Tool, a: Answers): number {
-  if (a.sensitivity === "regulated") return tool.regulated ? 0 : 1;
+  if (a.sensitivity === "regulated") return tool.regulated?.startPlanQualifies ? 0 : 1;
   return 0;
 }
 

@@ -227,11 +227,14 @@ static HTML works without JavaScript, and emits `WebApplication` JSON-LD
   picker. Four questions: job, suite (Google Workspace, Microsoft 365, neither), budget (free,
   about $20 per user, more) and data sensitivity (general, confidential, regulated). Picks are
   ordered by the rule's `rank` (job fit, 1 best), then the suite the visitor already pays for,
-  then budget fit, then data terms (for regulated data, a tool with a `regulated` fact first),
+  then budget fit, then data terms (for regulated data, a tool whose `regulated` fact has
+  `startPlanQualifies: true` first),
   then file order; one per tool, at most 3. The build fails if any combination of answers gets
   no pick.
   - `tools`: `id`, `name`, `vendor`, `url`, `startPlan`, `dataTerms`, optional `suite`,
-    `freeTier` (`name`, `businessData`, optional `suite`) and `regulated`, and exactly one of
+    `freeTier` (`name`, `businessData`, optional `suite`, which must be the tool's own `suite`)
+    and `regulated` (with `startPlanQualifies`: whether `startPlan` is the offering the fact
+    names), and exactly one of
     `pricingPlanId` (a plan id in `ai-pricing.json`: prices are never copied here) or
     `includedNote` (a tool sold only inside its suite, like Gemini). A suite's own tool is
     picked only for visitors on that suite.
