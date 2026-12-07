@@ -9,11 +9,15 @@ export const dynamic = "force-static";
 // Add new pages here.
 const PATHS = ["/", "/book/"];
 
+// Shared sources every page renders: the root layout, global styles, site facts and
+// metadata (src/lib/site.ts), and the UI primitives.
+const SHARED_SOURCES = ["src/app/layout.tsx", "src/app/globals.css", "src/lib/site.ts", "src/components/ui"];
+
 // Source files (or directories) whose last commit dates each path's <lastmod>.
-// A path not listed here falls back to `src/app<path>page.tsx`.
+// A path not listed here falls back to `src/app<path>page.tsx` plus SHARED_SOURCES.
 const PAGE_SOURCES: Record<string, string[]> = {
-  "/": ["src/app/page.tsx", "src/app/layout.tsx", "src/components/sections", "src/components/layout"],
-  "/book/": ["src/app/book", "src/app/layout.tsx"],
+  "/": ["src/app/page.tsx", "src/components/sections", "src/components/layout", ...SHARED_SOURCES],
+  "/book/": ["src/app/book", ...SHARED_SOURCES],
 };
 
 function git(args: string[]): string | null {
@@ -30,7 +34,7 @@ const historyAvailable = git(["rev-parse", "--is-shallow-repository"]) === "fals
 
 function lastModified(path: string): string | undefined {
   if (!historyAvailable) return undefined;
-  const sources = PAGE_SOURCES[path] ?? [`src/app${path}page.tsx`];
+  const sources = PAGE_SOURCES[path] ?? [`src/app${path}page.tsx`, ...SHARED_SOURCES];
   return git(["log", "-1", "--format=%cI", "--", ...sources]) || undefined;
 }
 
