@@ -21,13 +21,13 @@ gap. This is the source list for new posts and FAQ additions. The method is in
 Collect by hand (scraping Google breaks its terms). Re-collect each head term about once a quarter.
 
 **Collected so far:** none yet. Every row below is `source: seed`: drafted from the blog's
-topics on 2026-12-06, and for the hubs added with "What we cover" (`docs/content-guide.md`) and
-the AI-tool rows in `ai-models` on 2026-12-07, not yet seen in a PAA box. When a seed question turns up in PAA, change its
+topics, the hubs added with "What we cover" (`docs/content-guide.md`) and the AI-tool rows in
+`ai-models`, all on 2026-12-06, and not yet seen in a PAA box. When a seed question turns up in PAA, change its
 source to `PAA <head term> (YYYY-MM-DD)` and adopt Google's exact wording.
 
 **Head terms to collect next:** "AI agent", "AI agent for small business", "custom software
 development", "app development cost", "AI consultant Coeur d'Alene", "software developer Coeur
-d'Alene", "superintelligence", "Claude vs GPT", "AI workflow automation", "AI video
+d'Alene", "superintelligence", "AI workflow automation", "AI video
 generator", "answer engine optimization", "AI for restaurants", "AI receptionist", "what is
 Claude", "ChatGPT vs Claude", "is ChatGPT free", "Copilot for small business".
 
@@ -89,7 +89,6 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | What is Perplexity AI? | gap | seed |  |
 | Is Perplexity free? | gap | seed |  |
 | What can ChatGPT do? | gap | seed |  |
-| Which AI chatbot is best? | gap | seed | May end up answered by the AI-tool picker (#19) |
 | What is Grok? | gap | seed |  |
 | Is Grok free? | gap | seed |  |
 | What is Meta AI? | gap | seed |  |
@@ -125,8 +124,7 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
-| What is the best AI tool for a small business? | gap | seed | May end up answered by the AI-tool picker (#19) |
-| Which AI subscription should a small business pay for? | gap | seed | Pricing may be answered by the AI-cost estimator (#18) |
+| Which AI subscription should a small business pay for? | gap | seed | Pricing may be answered by the planned free "What does AI cost a small business?" estimator (cowboy item #18) |
 | Is Microsoft Copilot worth it for a small business? | gap | seed |  |
 | Does a small business need a ChatGPT team plan or individual Plus accounts? | gap | seed | Use the plan names on OpenAI's pricing page as of the check date |
 | How do you use ChatGPT to reply to Google reviews? | gap | seed | Tool how-to; the should-you question is `ai-small-business` ("Should you reply to Google reviews with AI?") |
@@ -142,10 +140,9 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
 | Can I run AI on my own computer? | gap | seed |  |
-| What is an open-weight AI model? | gap | seed | May end up in the AI glossary (#17) |
+| What is an open-weight AI model? | gap | seed | May end up in the planned plain-English AI glossary page (cowboy item #17) |
 | What computer do you need to run an AI model locally? | gap | seed |  |
 | Is DeepSeek safe to use for business? | gap | seed | Sibling: "Is it safe to put company data into ChatGPT or Claude?" below |
-| Llama vs ChatGPT: can a business use an open model instead? | gap | seed |  |
 
 **Agent and harness tools:**
 
@@ -168,13 +165,13 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | What is the difference between AGI and superintelligence? | gap | seed | |
 | Will AI replace small business jobs? | gap | seed | |
 | How do you write an AI policy for a small business? | gap | seed | |
-| Which AI model should a business use? | gap | seed | |
+| Which AI model should a business use? | gap | seed | Also covers the phrasings "What is the best AI tool for a small business?" and "Which AI chatbot is best?"; may end up answered by the planned free "Which AI tool should I use?" picker (cowboy item #19) |
 | Is it safe to put company data into ChatGPT or Claude? | gap | seed | |
 | Claude vs GPT vs Gemini for coding: which is better? | gap | seed | |
 | Which AI model is best for writing? | gap | seed | |
 | What is a context window in an AI model? | gap | seed | |
 | How do AI model prices compare? | gap | seed | |
-| Open-source vs closed AI models: which should a business use? | gap | seed | |
+| Open-source vs closed AI models: which should a business use? | gap | seed | Also covers the phrasing "Llama vs ChatGPT: can a business use an open model instead?" |
 | How do you test which AI model works best for a task? | gap | seed | |
 | What changed in the latest Claude, GPT and Gemini releases? | gap | seed | |
 | When will AI reach superintelligence? | gap | seed | |
