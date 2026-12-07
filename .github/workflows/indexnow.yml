@@ -1,0 +1,35 @@
+# Tells IndexNow (Bing, Yandex, …) which URLs each production deploy added or changed.
+# Cloudflare Pages deploys master on its own; this waits for that deploy's
+# "Cloudflare Pages" check run, diffs the live sitemap and pings IndexNow.
+# Logic and flags: scripts/indexnow.mjs. A manual run submits every sitemap URL.
+name: IndexNow
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read
+
+# No concurrency group: a queued run would be cancelled by the next push and its URLs
+# lost. Overlapping runs at worst submit a URL twice, which IndexNow accepts.
+
+jobs:
+  ping:
+    # A manual run from another branch would wait on that branch's preview deploy and
+    # resubmit production URLs that don't reflect it.
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Ping IndexNow with new or changed URLs
+        run: node scripts/indexnow.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BEFORE_SHA: ${{ github.event.before }}
