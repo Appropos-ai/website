@@ -61,9 +61,11 @@ export function priceRange(plans: AiPlan[], billing: Billing): { min: number; ma
   return { min: Math.min(...prices), max: Math.max(...prices) };
 }
 
-// The latest checkedOn date across plans (YYYY-MM-DD sorts as a string).
-export function pricesCheckedOn(plans: AiPlan[]): string {
-  return plans.map((p) => p.checkedOn).sort().at(-1) as string;
+// The oldest and newest checkedOn dates across plans (YYYY-MM-DD sorts as a string). A
+// page date covering every plan is the oldest: newer checks don't vouch for the others.
+export function pricesChecked(plans: AiPlan[]): { oldest: string; newest: string } {
+  const dates = plans.map((p) => p.checkedOn).sort();
+  return { oldest: dates[0], newest: dates[dates.length - 1] };
 }
 
 const usd0 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });

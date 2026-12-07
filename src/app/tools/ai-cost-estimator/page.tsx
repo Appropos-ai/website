@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { BlogShell, Breadcrumbs, Faq, JsonLd, PostCta } from "@/components/blog";
-import { formatDate, formatUsd, planName, priceRange, pricesCheckedOn } from "@/lib/ai-cost";
+import { formatDate, formatUsd, planName, priceRange, pricesChecked } from "@/lib/ai-cost";
 import { getAiPricing } from "@/lib/ai-pricing";
 import { topicPath } from "@/lib/blog-topics";
 import { cardPath } from "@/lib/share-card";
@@ -43,7 +43,12 @@ function range(min: number, max: number): string {
 
 export default function AiCostEstimatorPage() {
   const { plans } = getAiPricing();
-  const checkedOn = formatDate(pricesCheckedOn(plans));
+  // "on December 6, 2026", or "between ... and ..." once some plans are re-checked later.
+  const checked = pricesChecked(plans);
+  const checkedOn =
+    checked.oldest === checked.newest
+      ? `on ${formatDate(checked.oldest)}`
+      : `between ${formatDate(checked.oldest)} and ${formatDate(checked.newest)}`;
   // The page quotes annual billing first, so at least one plan must be sold that way.
   const annual = priceRange(plans, "annual");
   if (!annual) throw new Error("src/content/ai-pricing.json: no plan has an `annual` price");
@@ -57,7 +62,7 @@ export default function AiCostEstimatorPage() {
       q: "How much does AI cost for a small business?",
       a: `For off-the-shelf AI assistants, the business plans of ${nameList} cost ${range(annual.min, annual.max)} per user per month at list price billed annually${
         monthly ? `, or ${range(monthly.min, monthly.max)} billed monthly where the vendor sells monthly billing` : ""
-      } (prices checked on ${checkedOn}). A ${EXAMPLE_TEAM}-person team on one of them pays about ${range(
+      } (prices checked ${checkedOn}). A ${EXAMPLE_TEAM}-person team on one of them pays about ${range(
         annual.min * EXAMPLE_TEAM,
         annual.max * EXAMPLE_TEAM,
       )} a month. Custom automations and agents are priced per project, because their cost depends on the work.`,
@@ -119,7 +124,18 @@ export default function AiCostEstimatorPage() {
           running costs.
         </p>
         <p className="mt-4 text-sm text-foreground-secondary">
-          Prices checked on <time dateTime={pricesCheckedOn(plans)}>{checkedOn}</time> on each vendor&apos;s own pricing
+          Prices checked{" "}
+          {checked.oldest === checked.newest ? (
+            <>
+              on <time dateTime={checked.oldest}>{formatDate(checked.oldest)}</time>
+            </>
+          ) : (
+            <>
+              between <time dateTime={checked.oldest}>{formatDate(checked.oldest)}</time> and{" "}
+              <time dateTime={checked.newest}>{formatDate(checked.newest)}</time>
+            </>
+          )}{" "}
+          on each vendor&apos;s own pricing
           page. US list prices, before tax.
         </p>
       </header>
@@ -137,7 +153,7 @@ export default function AiCostEstimatorPage() {
             AI business plan prices
           </h2>
           <p className="mb-6 leading-relaxed text-foreground-secondary">
-            The plans the estimator uses, per user per month, as published by each vendor on {checkedOn}.
+            The plans the estimator uses, per user per month, as published on each vendor&apos;s pricing page (checked {checkedOn}; each row has its own date).
           </p>
           <div className="relative overflow-x-auto rounded-2xl border border-border">
             <table className="w-full min-w-[36rem] text-left text-sm">

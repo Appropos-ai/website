@@ -223,7 +223,8 @@ static HTML works without JavaScript, and emits `WebApplication` JSON-LD
   vendor's own pricing page) and `checkedOn` (the date the price was read there).
 - **List prices only**, from the vendor's own page: no promotions, reseller prices or news
   coverage. Re-check when a vendor changes its plans, and at least monthly while the page is
-  live; bump `checkedOn` only for a plan actually re-read. The page shows the latest date.
+  live; bump `checkedOn` only for a plan actually re-read. The page dates the prices by the oldest
+  `checkedOn` (a range once the dates differ), and each table row shows its own.
 - **No Appropos prices.** The data file holds third-party plans only. Custom automations and
   agents are quoted after a call; the estimator explains what drives their cost and shows no
   figure until Jeff supplies ranges.
