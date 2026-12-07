@@ -19,7 +19,7 @@ service, in `src/lib/services.ts`. One hub per area: sub-topics are posts, not p
 | Area (hub name) | Sub-topics | Hub slug | Homepage service group |
 |---|---|---|---|
 | AI agents & orchestration | agent personas, multi-agent orchestration, AI harnesses (e.g. Claude Code, agent SDKs), MCP and tool use | `ai-agents` | AI agents & automation |
-| AI models compared | new model releases, head-to-head comparisons with competitors, choosing a model, where AI is heading (incl. superintelligence) | `ai-models` | AI agents & automation |
+| AI models & tools | what each major AI tool is and what it costs (ChatGPT, Claude, Gemini, Microsoft Copilot, Perplexity and others), using them for business work, head-to-head comparisons, open and local models, agent tools (e.g. Claude Code, custom GPTs, Claude Projects), new model releases, choosing a model, where AI is heading (incl. superintelligence) | `ai-models` | AI agents & automation |
 | AI workflows & automation | designing and building AI-automated workflows, human-in-the-loop, reliability and cost | `ai-automation` | AI agents & automation |
 | Building software with AI | creating software with AI, maintaining it, deploying it, cloud architecture for AI-powered software | `software-development` | Software & cloud |
 | Web & mobile apps | web apps vs app-store apps, native vs cross-platform, shipping and running an app | `app-development` | Software & cloud |
@@ -78,12 +78,16 @@ an agent. Explain "LLM", "API" and "MCP" on first use.
   changes (a survey period, a catalog term).
 - **Claims about AI vendors and models** need a source from that vendor. The field moves
   monthly: date what you say ("as of December 2026") and don't predict.
-- **Model-comparison posts (`ai-models`)** carry a visible "Checked on <date>" line near the
-  top. Every model or competitor fact (pricing, context window, benchmark, availability)
-  cites the vendor's own published page, not a news story or leaderboard summary. Bump
-  `updatedDate` only when those facts are re-checked, and update the "Checked on" line with
-  it. Be fair: say where each option is the better fit, including where a competitor beats the
-  model you'd pick (the standard's "Page types that get cited").
+- **Tool and model facts (`ai-models`).** Any post that states a fact about an AI tool or
+  model (pricing, plan names, usage limits, features, context window, benchmark,
+  availability) takes it only from the vendor's own pages: its pricing or plans page, docs or
+  release notes, not a news story, leaderboard summary or reseller page. The post carries a
+  visible "Checked on <date>" line near the top, and is re-checked when the vendor changes its
+  plans or pricing: bump `updatedDate` and the "Checked on" line together, and only after the
+  facts are re-checked. Name the vendor with the product (Microsoft Copilot, Nous Research
+  Hermes, Microsoft Muse), since several tool names are shared or ambiguous. Be fair: say what
+  each tool is better at, including where a competitor beats the one you'd pick (the
+  standard's Rule 1 and its comparison-page rules in "Page types that get cited").
 - **Marketing-services posts (`ai-content`, `ai-growth`)** may say Appropos delivers that work
   and link `/#ai-marketing-growth`, but never invent results, clients, campaign or ad
   performance figures, rankings or follower counts.

@@ -33,12 +33,12 @@ const TOPICS = [
   },
   {
     slug: "ai-models",
-    name: "AI models compared",
-    title: "AI models compared",
+    name: "AI models & tools",
+    title: "AI models and tools",
     description:
-      "New AI model releases, head-to-head comparisons from vendors' own published facts, how to choose a model for a job, and where AI is heading.",
+      "What ChatGPT, Claude, Gemini, Copilot and other AI tools are, what they cost, how to use them at work, and how they compare, from vendors' own facts.",
     intro:
-      "Choosing an AI model means matching a job to a model's strengths, price and limits, and those change every few months as vendors ship new releases. The posts here compare models from OpenAI, Anthropic, Google and others using each vendor's own published pricing, context windows and benchmarks, say where each is the better fit, and date every check. They also look at where the technology is heading, including superintelligence, and keep what is known separate from guesswork.",
+      "AI tools such as ChatGPT, Claude, Gemini and Microsoft Copilot are apps built on large language models, the AI models that read and write text, and many offer a free version alongside paid plans. They differ in what they are good at, what they cost, what they do with your data and how they fit the software a business already uses, and vendors change their plans and features often. The posts here explain what each major tool and model is, how to use it for everyday business work, and how they compare, using each vendor's own published pricing, limits and features, saying where each is the better fit and dating every check. They also cover new model releases, open models you can run yourself, and where the technology is heading, including superintelligence, keeping what is known separate from guesswork.",
   },
   {
     slug: "ai-automation",
