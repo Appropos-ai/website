@@ -95,7 +95,7 @@ export default function EventsPage() {
   const { checkedOn, groups, upcoming, past } = getEvents();
   return (
     <BlogShell size="md">
-      <JsonLd nodes={eventsPageJsonLd({ name: `${title} | ${SITE_NAME}`, description, upcoming })} />
+      <JsonLd nodes={eventsPageJsonLd({ name: `${title} | ${SITE_NAME}`, description, upcoming, groups })} />
       <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "Events", path: EVENTS_PATH }]} />
 
       <header className="mb-12 max-w-3xl">

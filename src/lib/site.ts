@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { BLOG_TOPICS } from "@/lib/blog-topics";
-import type { LocalEvent } from "@/lib/events";
+import type { EventGroup, LocalEvent } from "@/lib/events";
 import { EVENTS_PATH, LOCAL_PATH } from "@/lib/paths";
 
 // Canonical site origin. Used by metadataBase (layout.tsx), robots.ts and sitemap.ts.
@@ -350,7 +350,9 @@ export function localPageJsonLd(page: { name: string; description: string }): Js
 // upcoming event. Recurring groups have no date, so they get no Event node. No `offers`:
 // a price only appears on the organizer's page, and `isAccessibleForFree` is set only
 // when the data says free or paid.
-export function eventJsonLd(e: LocalEvent): JsonLdNode {
+// `organizerUrl` is the organizer's own page (its group's page), never the event's: leave it
+// out when there isn't one.
+export function eventJsonLd(e: LocalEvent, organizerUrl?: string): JsonLdNode {
   const inPerson = e.venue !== null && e.city !== null;
   const place =
     inPerson && e.city
@@ -376,14 +378,24 @@ export function eventJsonLd(e: LocalEvent): JsonLdNode {
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: `https://schema.org/${mode}EventAttendanceMode`,
     location: place && virtual ? [place, virtual] : (place ?? virtual),
-    organizer: { "@type": "Organization", name: e.organizer, url: e.url },
+    organizer: { "@type": "Organization", name: e.organizer, ...(organizerUrl ? { url: organizerUrl } : {}) },
     url: e.url,
     ...(e.cost === "unknown" ? {} : { isAccessibleForFree: e.cost === "free" }),
   };
 }
 
-export function eventsPageJsonLd(page: { name: string; description: string; upcoming: LocalEvent[] }): JsonLdNode[] {
+export function eventsPageJsonLd(page: {
+  name: string;
+  description: string;
+  upcoming: LocalEvent[];
+  groups: EventGroup[];
+}): JsonLdNode[] {
   const url = `${SITE_URL}${EVENTS_PATH}`;
+  // An event's organizer URL is its group's page, when the group is run by that organizer.
+  const organizerUrl = (e: LocalEvent) => {
+    const g = page.groups.find((g) => g.name === e.recurring);
+    return g && g.organizer === e.organizer ? g.url : undefined;
+  };
   return [
     {
       "@type": "CollectionPage",
@@ -404,7 +416,7 @@ export function eventsPageJsonLd(page: { name: string; description: string; upco
         itemListElement: page.upcoming.map((e, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          item: eventJsonLd(e),
+          item: eventJsonLd(e, organizerUrl(e)),
         })),
       },
     },
