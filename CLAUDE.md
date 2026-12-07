@@ -92,6 +92,9 @@ and screenshot the affected page in a headless browser.
   `docs/content-guide.md` (the project companion to the shared SEO/AEO standard,
   `~/aws-jeffshouse/guides/seo-aeo-content.md`) and the candidate questions in
   `docs/seo-question-bank.md`. A `Blog post: <question>` work item is built with `/blog-post`.
+- **Off-site outreach** (listings, local organizations, the meetup, press, YouTube,
+  directories, Reddit, and the placement log) follows `docs/marketing/outreach.md`. It is a plan:
+  contact no one and create no account without Jeff's say-so.
 - **Mechanics:** posts are `src/content/blog/<slug>.mdx`, compiled at build time by
   `next-mdx-remote` in `src/lib/blog.ts`, which validates the frontmatter and fails the build
   on a bad post. Every consumer gets posts from `getPublishedPosts()`, which drops drafts and
