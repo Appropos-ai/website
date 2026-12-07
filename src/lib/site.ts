@@ -15,30 +15,45 @@ export const SITE_DESCRIPTION =
 // Open Graph and Twitter for a page. A child segment's openGraph/twitter replaces the
 // root's rather than merging, so every layout that sets its own title builds both from
 // here and the share image, handles and site name stay in one place.
+// `image` is a site path to a 1200×630 PNG (default: the site-wide card). An article
+// (a blog post) passes `article` with its dates so og:type is "article".
 export function shareMetadata({
   title,
   description,
   imageAlt,
+  image = "/og-image.png",
+  article,
 }: {
   title: string;
   description: string;
   imageAlt: string;
+  image?: string;
+  article?: { publishedTime: string; modifiedTime?: string; tags?: string[] };
 }): Pick<Metadata, "openGraph" | "twitter"> {
+  const common = {
+    locale: "en_US",
+    url: "./",
+    siteName: SITE_NAME,
+    title,
+    description,
+    images: [{ url: image, width: 1200, height: 630, alt: imageAlt }],
+  };
   return {
-    openGraph: {
-      type: "website",
-      locale: "en_US",
-      url: "./",
-      siteName: SITE_NAME,
-      title,
-      description,
-      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: imageAlt }],
-    },
+    openGraph: article
+      ? {
+          ...common,
+          type: "article",
+          publishedTime: article.publishedTime,
+          modifiedTime: article.modifiedTime,
+          authors: [`${SITE_URL}${AUTHOR_PATH}`],
+          tags: article.tags,
+        }
+      : { ...common, type: "website" },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-image.png"],
+      images: [image],
       site: "@appropos_ai",
       creator: "@appropos_ai",
     },
@@ -56,6 +71,8 @@ export const BUSINESS = {
   country: "US",
   founder: {
     name: "Jeff Pelton",
+    // The author page (src/app/about/jeff-pelton/), linked from every blog byline.
+    path: "/about/jeff-pelton/",
     linkedin: "https://www.linkedin.com/in/jeffreypelton/",
   },
 } as const;
@@ -67,10 +84,13 @@ export const SAME_AS = {
   x: "https://x.com/appropos_ai",
 } as const;
 
-type JsonLdNode = { "@type": string | string[]; "@id"?: string; [key: string]: unknown };
+export type JsonLdNode = { "@type": string | string[]; "@id"?: string; [key: string]: unknown };
 
-const ORG_ID = `${SITE_URL}/#organization`;
-const FOUNDER_ID = `${SITE_URL}/#founder`;
+export const AUTHOR_PATH = BUSINESS.founder.path;
+
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const FOUNDER_ID = `${SITE_URL}/#founder`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 // One @graph emitted by the root layout as <script type="application/ld+json">.
 export const JSON_LD: { "@context": string; "@graph": JsonLdNode[] } = {
@@ -103,16 +123,162 @@ export const JSON_LD: { "@context": string; "@graph": JsonLdNode[] } = {
       "@type": "Person",
       "@id": FOUNDER_ID,
       name: BUSINESS.founder.name,
+      url: `${SITE_URL}${AUTHOR_PATH}`,
       jobTitle: "Founder",
       worksFor: { "@id": ORG_ID },
       sameAs: [BUSINESS.founder.linkedin],
     },
     {
       "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
+      "@id": WEBSITE_ID,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
       publisher: { "@id": ORG_ID },
     },
   ],
 };
+
+// Page-level JSON-LD (blog posts, the blog index, topic hubs, the author page). Each page
+// emits its own <script> next to the root graph above and points at its nodes by @id
+// rather than repeating them. Build every node from these helpers so they stay in step
+// with the visible page. No FAQPage: a post's FAQ is visible content only.
+
+type Crumb = { name: string; path: string };
+
+export function breadcrumbJsonLd(path: string, crumbs: Crumb[]): JsonLdNode {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${SITE_URL}${path}#breadcrumb`,
+    itemListElement: crumbs.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: `${SITE_URL}${c.path}`,
+    })),
+  };
+}
+
+export function blogPostingJsonLd(post: {
+  path: string;
+  title: string;
+  description: string;
+  publishDate: string;
+  updatedDate?: string;
+  image: string;
+  topics: string[];
+  crumbs: Crumb[];
+}): JsonLdNode[] {
+  const url = `${SITE_URL}${post.path}`;
+  return [
+    {
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: post.title,
+      description: post.description,
+      url,
+      mainEntityOfPage: url,
+      datePublished: post.publishDate,
+      dateModified: post.updatedDate ?? post.publishDate,
+      image: { "@type": "ImageObject", url: `${SITE_URL}${post.image}`, width: 1200, height: 630 },
+      author: { "@type": "Person", "@id": FOUNDER_ID, name: BUSINESS.founder.name, url: `${SITE_URL}${AUTHOR_PATH}` },
+      publisher: { "@id": ORG_ID },
+      isPartOf: { "@id": `${SITE_URL}/blog/#blog` },
+      keywords: post.topics,
+      inLanguage: "en-US",
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+    },
+    breadcrumbJsonLd(post.path, post.crumbs),
+  ];
+}
+
+export function blogJsonLd(posts: { path: string; title: string; publishDate: string }[]): JsonLdNode[] {
+  return [
+    {
+      "@type": "Blog",
+      "@id": `${SITE_URL}/blog/#blog`,
+      name: `${SITE_NAME} blog`,
+      url: `${SITE_URL}/blog/`,
+      publisher: { "@id": ORG_ID },
+      isPartOf: { "@id": WEBSITE_ID },
+      inLanguage: "en-US",
+      blogPost: posts.map((p) => ({
+        "@type": "BlogPosting",
+        "@id": `${SITE_URL}${p.path}#article`,
+        headline: p.title,
+        url: `${SITE_URL}${p.path}`,
+        datePublished: p.publishDate,
+      })),
+    },
+    breadcrumbJsonLd("/blog/", [
+      { name: "Home", path: "/" },
+      { name: "Blog", path: "/blog/" },
+    ]),
+  ];
+}
+
+export function collectionJsonLd(page: {
+  path: string;
+  name: string;
+  description: string;
+  items: { path: string; title: string }[];
+  crumbs: Crumb[];
+}): JsonLdNode[] {
+  const url = `${SITE_URL}${page.path}`;
+  return [
+    {
+      "@type": "CollectionPage",
+      "@id": url,
+      url,
+      name: page.name,
+      description: page.description,
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: { "@id": ORG_ID },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: page.items.map((item, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `${SITE_URL}${item.path}`,
+          name: item.title,
+        })),
+      },
+    },
+    breadcrumbJsonLd(page.path, page.crumbs),
+  ];
+}
+
+export function profilePageJsonLd(): JsonLdNode[] {
+  const url = `${SITE_URL}${AUTHOR_PATH}`;
+  return [
+    {
+      "@type": "ProfilePage",
+      "@id": url,
+      url,
+      name: `${BUSINESS.founder.name}, founder of ${SITE_NAME}`,
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: { "@id": FOUNDER_ID },
+      about: { "@id": FOUNDER_ID },
+    },
+    // The full Person node lives in the root graph (JSON_LD); restate the profile facts
+    // here so the page's own graph is complete when read alone.
+    {
+      "@type": "Person",
+      "@id": FOUNDER_ID,
+      name: BUSINESS.founder.name,
+      url,
+      jobTitle: "Founder",
+      worksFor: { "@id": ORG_ID },
+      sameAs: [BUSINESS.founder.linkedin],
+    },
+    breadcrumbJsonLd(AUTHOR_PATH, [
+      { name: "Home", path: "/" },
+      { name: BUSINESS.founder.name, path: AUTHOR_PATH },
+    ]),
+  ];
+}
+
+// The page-level graph as a JSON string, safe to put in a <script> tag.
+export function jsonLdScript(nodes: JsonLdNode[]): string {
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }).replace(/</g, "\\u003c");
+}

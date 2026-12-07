@@ -19,8 +19,9 @@ Instructions for Claude Code sessions (and cowboy's pipeline stages) working on
   (Production + Preview). Missing config → 500; never add a hard-coded fallback in code. It has its own
   `functions/tsconfig.json` (Workers types) and is excluded from the root tsconfig.
   The Turnstile site key is a public constant in `Contact.tsx`.
-- Pages: `src/app/page.tsx` (landing, built from `src/components/sections/*`) and
-  `src/app/book/` (booking embed). Root layout and metadata in `src/app/layout.tsx`.
+- Pages: `src/app/page.tsx` (landing, built from `src/components/sections/*`),
+  `src/app/book/` (booking embed), the blog under `src/app/blog/` and the author page
+  `src/app/about/jeff-pelton/` (see **Blog** below). Root layout and metadata in `src/app/layout.tsx`.
 - Analytics: Umami (`https://s.wefav.com/js/site.js`, website id in `layout.tsx`);
   the contact form fires `contact-submit` events. Keep the snippet intact.
 
@@ -65,7 +66,30 @@ and screenshot the affected page in a headless browser.
   `src/lib/site.ts`; `src/app/layout.tsx` applies them. A page with its own title sets
   metadata in its segment (a sibling `layout.tsx` for client pages, as in `src/app/book/`)
   and builds openGraph/twitter with `shareMetadata()`, since child objects replace the
-  root's. Add the page to `PATHS` in `src/app/sitemap.ts`.
+  root's. Add the page to `PATHS` in `src/app/sitemap.ts`. Page-level JSON-LD builders
+  (`BlogPosting`, `Blog`, `CollectionPage`, `ProfilePage`, `BreadcrumbList`) are in `site.ts`
+  too, and reference the root graph's nodes by `@id`.
+- Site nav and footer links are absolute (`/#services`, `/blog/`) so they work from every
+  page; on `/` they smooth-scroll.
+
+## Blog
+
+- **Writing a post:** run `/blog-post` (`.claude/commands/blog-post.md`). The rules are in
+  `docs/content-guide.md` (the project companion to the shared SEO/AEO standard,
+  `~/aws-jeffshouse/guides/seo-aeo-content.md`) and the candidate questions in
+  `docs/seo-question-bank.md`. A `Blog post: <question>` work item is built with `/blog-post`.
+- **Mechanics:** posts are `src/content/blog/<slug>.mdx`, compiled at build time by
+  `next-mdx-remote` in `src/lib/blog.ts`, which validates the frontmatter and fails the build
+  on a bad post. Every consumer gets posts from `getPublishedPosts()`, which drops drafts and
+  posts dated after the build date. Topics (hubs, order, intros) are the registry in
+  `src/lib/blog-topics.ts`. Pages: `/blog/`, `/blog/<slug>/`, `/blog/topics/<topic>/`,
+  `/about/jeff-pelton/`.
+- **Build-time routes** (force-static route handlers, allowed under static export like
+  `robots.ts`): `/blog/rss.xml` and the 1200×630 share cards, `card.png/route.tsx` next to
+  each page, rendered with `next/og` from `src/lib/share-card.tsx`. Posts and hubs add
+  themselves to `sitemap.ts` with `lastmod` from frontmatter; only hand-written pages go in
+  `PATHS`.
+- Never rename a published post's file: the slug is the URL and the site has no redirects.
 
 ## Forge
 

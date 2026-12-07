@@ -1,0 +1,88 @@
+---
+title: "What is an AI agent, and when does a business need one?"
+description: "An AI agent is software that uses a language model to pick its own next step and call tools until a task is done. A business needs one when the steps can't be scripted."
+publishDate: 2026-12-06
+topics: [ai-agents]
+heroAlt: "Share card reading: What is an AI agent, and when does a business need one?"
+faq:
+  - q: "Can an AI agent work with the software my business already uses?"
+    a: "An AI agent can usually work with business software that has an API, such as most CRMs, accounting apps, calendars and email services. Software without an API can sometimes be operated through its screens instead, but that is slower and breaks more easily."
+  - q: "What does it cost to run an AI agent?"
+    a: "Running an AI agent costs the language-model usage for each run, which grows with every step and tool call, plus the work of building, monitoring and maintaining it. Capping the steps per run and using a smaller model for simple steps keep the running cost predictable."
+  - q: "What is MCP, the Model Context Protocol?"
+    a: "The Model Context Protocol (MCP) is an open standard for connecting AI applications to outside systems such as files, databases and business apps. Anthropic open-sourced it in November 2024, and an agent that speaks MCP can use any tool exposed through an MCP server."
+  - q: "Do AI agents replace employees?"
+    a: "An AI agent usually replaces a task, not a job. Agents are good at bounded, repetitive work with a clear finish line, and they still need a person to set goals, handle exceptions and check the results that matter."
+  - q: "How do you keep an AI agent from making costly mistakes?"
+    a: "You keep an AI agent safe by limiting what it can touch, logging every action it takes and requiring a person's approval before anything irreversible, such as a payment, a refund or an email to a customer. Start it in a sandbox or on read-only data."
+---
+
+**In short:** An AI agent is software that uses a large language model to decide its own next step: it reads a goal, calls tools such as a search, a database or an inbox, looks at what came back, and repeats until the job is done or it needs a person. A business needs one when a task has too many paths to script in advance but a clear way to tell when it's finished. If the steps are always the same, a simpler automation is cheaper and more reliable.
+
+**Key takeaways**
+
+- An AI agent is defined by **autonomy over its steps**, not by having a chat window.
+- Most business automation should be a fixed workflow, with a language model used for one or two steps inside it.
+- Agents earn their cost on **open-ended, multi-step tasks** where the path changes from case to case.
+- Every agent needs limits: which tools it can use, what needs a person's approval, and a log of what it did.
+- Start with one narrow task you can measure, not a company-wide "AI agent strategy".
+
+## What is an AI agent?
+
+An AI agent is a program in which a large language model (LLM) controls the loop: it decides which action to take, takes it through a tool, reads the result and decides again. The tools are ordinary software: a web search, a database query, a calendar, a ticketing system, an email account. The model is what chooses between them.
+
+Anthropic, the company behind the Claude models, puts it this way in its engineering guide [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): agents are "systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks." That control over the process is the defining feature. A model that only writes text when asked is a language model, not an agent.
+
+## How is an AI agent different from a chatbot or an automation?
+
+An AI agent differs from a chatbot because it acts, and from an automation because it chooses its own steps. The three are easy to confuse, so here they are side by side:
+
+| | Who decides the steps | What it can do | Good for |
+|---|---|---|---|
+| Chatbot | A script or the model, one reply at a time | Answer questions | FAQs, first-line support |
+| Workflow (automation) | A developer, in code, in advance | Run the same steps every time, with or without an LLM in them | Repeatable processes: intake, routing, reports |
+| AI agent | The model, at run time | Call tools, react to results, keep going until done | Varied, multi-step tasks |
+
+The same Anthropic guide defines workflows as "systems where LLMs and tools are orchestrated through predefined code paths." In practice, most useful business systems are workflows with an LLM doing one hard step inside them, such as reading an email and pulling out the order number. Only some of them need to be agents.
+
+## When does a business actually need an AI agent?
+
+A business needs an AI agent when a task has many possible paths, the right path depends on what each step turns up, and a person can still check the result at the end. Anthropic's guide describes the fit as "open-ended problems where it's difficult or impossible to predict the required number of steps."
+
+Signs a task is a good candidate:
+
+1. **The steps vary from case to case.** Researching a supplier, reconciling a messy invoice or triaging a support ticket all go differently each time.
+2. **The tools already exist.** The agent works through systems you have (email, a CRM, a shared drive, an accounting app), ideally ones with an API.
+3. **"Done" is easy to check.** A drafted reply, a filled-in record or a short report can be reviewed in a minute.
+4. **Mistakes are recoverable,** or the irreversible step can wait for a person's approval.
+
+Signs it isn't:
+
+- The process is the same every time. Write the workflow; it will be faster, cheaper and easier to debug.
+- One question, one answer. A plain LLM call, perhaps with your documents attached, is enough.
+- There is no way to check the output short of redoing the work.
+
+Here is a worked example, not a client story: a small property manager gets maintenance requests by email. A workflow can file each email as a ticket. An agent could go further: read the request, look up the unit and the lease, check which vendor covers that building, draft a work order and a reply to the tenant, and leave both for the office manager to approve. The steps change with every request, and the approval step keeps a person in charge of anything that costs money.
+
+## What are the risks of using AI agents?
+
+The main risks are cost, compounding errors and actions you can't take back. Anthropic's guide notes that "agentic systems often trade latency and cost for better task performance," and that their autonomy brings "the potential for compounding errors": a wrong turn early in a run gets built on by every step after it.
+
+The industry has noticed. In June 2025 the research firm Gartner [predicted that over 40% of agentic AI projects will be canceled by the end of 2027](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027), citing escalating costs, unclear business value and inadequate risk controls. The lesson isn't to avoid agents. It's to pick a task where the value is easy to measure, and to build the controls first:
+
+- **Least access.** The agent gets only the tools and data that one task needs, read-only where possible.
+- **Approval gates.** Payments, refunds, deletions and messages to customers wait for a person.
+- **Logs.** Every tool call and result is recorded, so you can see why it did what it did.
+- **A budget.** A cap on steps and model spend per run, so a confused agent stops instead of looping.
+
+## How do you get started with an AI agent?
+
+Start with one narrow, frequent task that someone on your team already does by hand and can judge. Run the agent alongside that person first, compare its output with theirs, and widen its permissions only as it earns them.
+
+1. **Pick the task.** Frequent, multi-step, checkable, and annoying enough that people will welcome help.
+2. **List the tools it needs.** Most business apps have APIs. The open [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) has become a common way to plug them into an agent.
+3. **Try a workflow first.** If fixed steps plus one LLM call handle 90% of cases, ship that and stop.
+4. **Add the agent loop** only for the cases the workflow can't handle, with the controls above.
+5. **Measure it** against the person who did the task: time saved, errors caught, cost per run.
+
+Appropos builds [AI agents, automations and the software around them](/#services), and the [AI agents & orchestration topic](/blog/topics/ai-agents/) collects more on how agents work. If you're in North Idaho, [where Coeur d'Alene businesses can get help with AI](/blog/coeur-dalene-business-ai-help/) lists local options as well.

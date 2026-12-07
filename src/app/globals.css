@@ -118,3 +118,110 @@ body {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
+/* Blog post body (rendered MDX, src/app/blog/[slug]/page.tsx). Hand-rolled instead of
+   @tailwindcss/typography to avoid a dependency for one column of text. */
+.prose-post {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #d4d4d8;
+}
+.prose-post > * + * {
+  margin-top: 1.25em;
+}
+.prose-post h2 {
+  margin-top: 2.25em;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--foreground);
+  scroll-margin-top: 6rem;
+}
+.prose-post h3 {
+  margin-top: 1.75em;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--foreground);
+  scroll-margin-top: 6rem;
+}
+.prose-post h2 + *,
+.prose-post h3 + * {
+  margin-top: 0.75em;
+}
+.prose-post strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.prose-post a {
+  color: #93c5fd;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(147, 197, 253, 0.4);
+}
+.prose-post a:hover {
+  color: var(--foreground);
+  text-decoration-color: currentColor;
+}
+.prose-post ul,
+.prose-post ol {
+  padding-left: 1.5em;
+}
+.prose-post ul {
+  list-style: disc;
+}
+.prose-post ol {
+  list-style: decimal;
+}
+.prose-post li + li {
+  margin-top: 0.4em;
+}
+.prose-post li::marker {
+  color: var(--primary);
+}
+.prose-post blockquote {
+  border-left: 3px solid var(--secondary);
+  padding-left: 1.25em;
+  color: var(--foreground-secondary);
+  font-style: italic;
+}
+.prose-post code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9em;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  padding: 0.1em 0.35em;
+}
+.prose-post hr {
+  border-color: var(--border);
+  margin: 2.5em 0;
+}
+/* The opening "**In short:**" paragraph: the post's answer, set apart. */
+.prose-post > p:first-child {
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(59, 130, 246, 0.08);
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  color: var(--foreground);
+}
+.prose-post table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  display: block;
+  overflow-x: auto;
+}
+.prose-post th,
+.prose-post td {
+  border: 1px solid var(--border);
+  padding: 0.6em 0.8em;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-post th {
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: 600;
+}

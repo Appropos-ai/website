@@ -53,6 +53,8 @@ it first and then this summary.
   `Services.tsx`, `About.tsx`, `Contact.tsx`), assembled in `src/app/page.tsx`. Keep the copy
   verifiable: no invented testimonials, client counts, team size or stats.
 - Booking page: `src/app/book/`.
+- Blog: posts are MDX files in `src/content/blog/`, topics in `src/lib/blog-topics.ts`, pages
+  in `src/app/blog/`, the author page in `src/app/about/jeff-pelton/`. See [Blog](#blog).
 - Brand colours and theme variables: CSS variables at the top of `src/app/globals.css`.
 - Shared navigation, footer and UI pieces: `src/components/layout/` and `src/components/ui/`.
 - Static files (share image, icons, manifest): `public/`. The PNGs and `src/app/favicon.ico`
@@ -98,6 +100,19 @@ NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000BB npm run build   # Turnst
 npx wrangler pages dev out                                            # http://localhost:8788
 ```
 
+## Blog
+
+`/blog/` lists posts newest first, `/blog/<slug>/` is a post and `/blog/topics/<topic>/` is a
+hub per topic. The RSS feed is `/blog/rss.xml`. Each post and hub gets a generated 1200×630
+share card (`card.png` next to the page), JSON-LD and a sitemap entry dated from its
+frontmatter. The home page shows the latest three posts.
+
+To write a post, run `/blog-post` in Claude Code, or follow `docs/content-guide.md` by hand:
+add `src/content/blog/<slug>.mdx` with the frontmatter described there, then `npm run build`.
+The build fails on bad frontmatter. A post with `draft: true` or a future `publishDate` isn't
+published (no pages, sitemap or RSS entry) until a build on or after that date. Candidate
+questions are in `docs/seo-question-bank.md`.
+
 ## Analytics
 
 Umami (self-hosted at `https://s.wefav.com`). The tracking snippet and website id are in
@@ -114,9 +129,13 @@ client-component page sets its metadata from a sibling `layout.tsx` (see `src/ap
 A page that sets its own title builds its Open Graph and Twitter blocks with `shareMetadata()`
 from `site.ts`, which holds the share image, handles and site name.
 
+Blog pages add their own JSON-LD (`BlogPosting`, `Blog`, `CollectionPage`, `ProfilePage`,
+breadcrumbs) from builders in `site.ts`.
+
 `robots.txt` and `sitemap.xml` are generated at build time from `src/app/robots.ts` (allow-all
-plus named search and AI crawlers) and `src/app/sitemap.ts`. When you add a page, add its path
-to `PATHS` in `sitemap.ts`, and to `PAGE_SOURCES` if its source isn't just
+plus named search and AI crawlers) and `src/app/sitemap.ts`. Blog posts and hubs are added automatically, dated by
+`updatedDate ?? publishDate`. When you add any other page, add its path to `PATHS` in
+`sitemap.ts`, and to `PAGE_SOURCES` if its source isn't just
 `src/app/<path>/page.tsx`. Each `<lastmod>` is the date of the last git commit that touched
 those sources. Cloudflare Pages clones shallow, so `npm run build` first fetches the full
 history (`scripts/deepen-git-history.mjs`). If history is still missing, `<lastmod>` is left
