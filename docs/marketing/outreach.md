@@ -15,7 +15,9 @@ Part E, `~/aws-jeffshouse/guides/seo-aeo-content.md`).
   partnership, booking, client or result that doesn't exist yet. Facts about Appropos are the
   ones in `docs/content-guide.md` § Facts.
 - **Status values:** `todo` · `asked` (date) · `in progress` · `done` (date, link) · `declined`
-  · `skip` (why). When a row reaches `done`, add a line to the [placement log](#8-placement-log).
+  · `skip` (why). When a row that produces a public placement (a listing, article, video, talk
+  listing or comment) reaches `done`, add a line to the [placement log](#8-placement-log).
+  Decision and question rows ("Decide whether to join", "Ask the cost") don't go in the log.
 - URLs were checked on 2026-12-06 and come from each organization's own site. A few sites block
   automated checks (marked *bot-protected*); open those in a browser.
 
