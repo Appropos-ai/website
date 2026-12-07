@@ -4,7 +4,7 @@ import { Bot, Code2, Megaphone, Plug } from "lucide-react";
 import { BlogShell, Breadcrumbs, Faq, JsonLd, PostCta, PostList } from "@/components/blog";
 import { getTopicPosts } from "@/lib/blog";
 import { getTopic, topicPath } from "@/lib/blog-topics";
-import { BUSINESS, LOCAL_PATH, localPageJsonLd, SERVICE_AREA, shareMetadata, SITE_NAME, STATE_NAMES } from "@/lib/site";
+import { BUSINESS, EVENTS_PATH, LOCAL_PATH, localPageJsonLd, SERVICE_AREA, shareMetadata, SITE_NAME, STATE_NAMES } from "@/lib/site";
 import { cardPath } from "@/lib/share-card";
 
 // The one local page: it owns "AI / software developer in Coeur d'Alene" searches.
@@ -173,6 +173,17 @@ export default async function CoeurDalenePage() {
         </h2>
         <p className="text-lg leading-relaxed text-foreground-secondary">
           Yes: Appropos meets clients in person in {serviceArea}, and works remotely with businesses anywhere else.
+        </p>
+      </section>
+
+      <section aria-labelledby="local-events" className="mb-14">
+        <h2 id="local-events" className="mb-4 text-2xl font-bold md:text-3xl">
+          Where can I find AI and tech events near Coeur d&apos;Alene?
+        </h2>
+        <p className="text-lg leading-relaxed text-foreground-secondary">
+          The <Link href={EVENTS_PATH} className={linkClass}>AI and tech events calendar</Link> lists upcoming
+          meetups, workshops and talks in Coeur d&apos;Alene, North Idaho and Spokane, plus the groups that meet
+          regularly, each linked to its organizer&apos;s own page.
         </p>
       </section>
 

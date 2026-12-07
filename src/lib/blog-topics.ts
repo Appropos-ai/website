@@ -1,4 +1,4 @@
-import { LOCAL_PATH } from "@/lib/paths";
+import { EVENTS_PATH, LOCAL_PATH } from "@/lib/paths";
 
 // The blog's topic registry: the only taxonomy. Each topic gets a hub page at
 // /blog/topics/<slug>/, and this order is the order hubs appear in on the blog index
@@ -17,8 +17,8 @@ export type BlogTopic = {
   // blog index. A standalone ~150-character answer.
   description: string;
   intro: string;
-  // Optional sentence under the intro linking a related hand-written page.
-  seeAlso?: { text: string; linkText: string; path: string };
+  // Optional sentences under the intro, each linking a related hand-written page.
+  seeAlso?: readonly { text: string; linkText: string; path: string }[];
 };
 
 const TOPICS = [
@@ -102,11 +102,18 @@ const TOPICS = [
       "Technology, AI and software for businesses in Coeur d'Alene and North Idaho: local context, resources and practical questions, with sources.",
     intro:
       "This hub covers technology and business in Coeur d'Alene and the rest of North Idaho, where Appropos is based. Its posts deal with questions local owners actually face, such as hiring tech help, adopting AI and finding local resources, and cite public sources for every local fact. There are no city-swapped pages here; each post has to have something specific to say about the area.",
-    seeAlso: {
-      text: "For what Appropos builds for local businesses and how to work with it, see",
-      linkText: "AI and software development in Coeur d'Alene",
-      path: LOCAL_PATH,
-    },
+    seeAlso: [
+      {
+        text: "For what Appropos builds for local businesses and how to work with it, see",
+        linkText: "AI and software development in Coeur d'Alene",
+        path: LOCAL_PATH,
+      },
+      {
+        text: "For meetups, workshops and other AI and tech events around Coeur d'Alene and Spokane, see",
+        linkText: "the local AI and tech events calendar",
+        path: EVENTS_PATH,
+      },
+    ],
   },
 ] as const satisfies readonly BlogTopic[];
 

@@ -21,7 +21,9 @@ Instructions for Claude Code sessions (and cowboy's pipeline stages) working on
   The Turnstile site key is a public constant in `Contact.tsx`.
 - Pages: `src/app/page.tsx` (landing, built from `src/components/sections/*`),
   `src/app/book/` (booking embed), the blog under `src/app/blog/` and the author page
-  `src/app/about/jeff-pelton/` (see **Blog** below). Root layout and metadata in `src/app/layout.tsx`.
+  `src/app/about/jeff-pelton/` (see **Blog** below), the local page `src/app/coeur-dalene/`
+  and the events calendar `src/app/events/` (see **Events** below). Root layout and metadata
+  in `src/app/layout.tsx`.
 - Analytics: Umami (`https://s.wefav.com/js/site.js`, website id in `layout.tsx`);
   the contact form fires `contact-submit` events. Keep the snippet intact.
 
@@ -107,6 +109,14 @@ and screenshot the affected page in a headless browser.
   themselves to `sitemap.ts` with `lastmod` from frontmatter (a hub also from the git date of
   its own text); only hand-written pages go in `PATHS`.
 - Never rename a published post's file: the slug is the URL and the site has no redirects.
+
+## Events
+
+- `/events/` lists local AI and tech events from `src/content/events.json`, validated at build
+  by `src/lib/events.ts` (a bad entry fails the build; upcoming/past is split by build time).
+- **Before touching the data or the page, read `docs/events.md`**: the sources, the rules
+  (only events confirmed on the organizer's own page, never a guessed date) and the weekly
+  run's prompt. A data-only change commits `events.json` as `Events update <YYYY-MM-DD>`.
 
 ## Forge
 

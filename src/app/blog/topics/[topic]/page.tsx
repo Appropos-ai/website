@@ -64,15 +64,15 @@ export default async function TopicHub({ params }: Props) {
           <span className="gradient-text">{topic.title}</span>
         </h1>
         <p className="text-lg leading-relaxed text-foreground-secondary">{topic.intro}</p>
-        {topic.seeAlso && (
-          <p className="mt-4 leading-relaxed text-foreground-secondary">
-            {topic.seeAlso.text}{" "}
-            <Link href={topic.seeAlso.path} className="text-primary hover:underline">
-              {topic.seeAlso.linkText}
+        {topic.seeAlso?.map((see) => (
+          <p key={see.path} className="mt-4 leading-relaxed text-foreground-secondary">
+            {see.text}{" "}
+            <Link href={see.path} className="text-primary hover:underline">
+              {see.linkText}
             </Link>
             .
           </p>
-        )}
+        ))}
       </header>
 
       <section aria-labelledby="topic-posts" className="mb-14">

@@ -5,3 +5,6 @@
 // The local page (src/app/coeur-dalene/): the one page that owns local searches. Nearby
 // towns are named on it, never given pages of their own (docs/content-guide.md).
 export const LOCAL_PATH = "/coeur-dalene/";
+
+// The local AI and tech events calendar (src/app/events/, data in src/content/events.json).
+export const EVENTS_PATH = "/events/";

@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import type { MetadataRoute } from "next";
 import { getPublishedPosts, newestDate, postLastModified, postPath } from "@/lib/blog";
 import { BLOG_TOPICS, topicPath } from "@/lib/blog-topics";
-import { AUTHOR_PATH, LOCAL_PATH, SITE_URL } from "@/lib/site";
+import { AUTHOR_PATH, EVENTS_PATH, LOCAL_PATH, SITE_URL } from "@/lib/site";
 
 // Required so `output: 'export'` emits out/sitemap.xml at build time.
 export const dynamic = "force-static";
@@ -10,7 +10,7 @@ export const dynamic = "force-static";
 // Every hand-written page on the site. Trailing slashes match `trailingSlash: true` in
 // next.config.ts. Add new pages here. Blog posts and topic hubs are added from the
 // content itself (see sitemap() below), dated from their frontmatter rather than git.
-const PATHS = ["/", "/book/", AUTHOR_PATH, LOCAL_PATH];
+const PATHS = ["/", "/book/", AUTHOR_PATH, LOCAL_PATH, EVENTS_PATH];
 
 // Shared sources every page renders: the root layout, global styles, site facts and
 // metadata (src/lib/site.ts), the topic registry (its hub names are the root JSON-LD's
@@ -42,6 +42,17 @@ const PAGE_SOURCES: Record<string, string[]> = {
     "src/components/layout",
     "src/lib/blog-topics.ts",
     "src/lib/blog.ts",
+    "src/lib/share-card.tsx",
+    ...SHARED_SOURCES,
+  ],
+  // The events page changes when its data file does (the weekly "Events update" commit).
+  // Past events also drop off by build date, but that isn't an edit worth a new lastmod.
+  [EVENTS_PATH]: [
+    "src/app/events",
+    "src/content/events.json",
+    "src/lib/events.ts",
+    "src/components/blog",
+    "src/components/layout",
     "src/lib/share-card.tsx",
     ...SHARED_SOURCES,
   ],

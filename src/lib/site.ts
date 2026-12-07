@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BLOG_TOPICS } from "@/lib/blog-topics";
-import { LOCAL_PATH } from "@/lib/paths";
+import type { LocalEvent } from "@/lib/events";
+import { EVENTS_PATH, LOCAL_PATH } from "@/lib/paths";
 
 // Canonical site origin. Used by metadataBase (layout.tsx), robots.ts and sitemap.ts.
 export const SITE_URL = "https://appropos.ai";
@@ -88,7 +89,7 @@ export const SAME_AS = {
 
 // The local page's path lives in paths.ts (no imports) so blog-topics.ts can use it
 // without a cycle; it's re-exported here for everything else.
-export { LOCAL_PATH } from "@/lib/paths";
+export { EVENTS_PATH, LOCAL_PATH } from "@/lib/paths";
 
 // Where Appropos works in person. The local page's service-area sentence and the
 // Organization's `areaServed` both read this list, so they can't drift apart. Remote
@@ -107,6 +108,21 @@ export const STATE_NAMES: Record<(typeof SERVICE_AREA)[number]["region"], string
   ID: "Idaho",
   WA: "Washington",
 };
+
+// The cities an event on /events/ may be in (wider than SERVICE_AREA: it adds Moscow and
+// Spokane Valley). src/lib/events.ts fails the build on any other city; an online event
+// run by a regional organizer sets city: null. Rules in docs/events.md.
+export const EVENT_CITIES = {
+  "Coeur d'Alene": "ID",
+  "Post Falls": "ID",
+  Hayden: "ID",
+  Sandpoint: "ID",
+  Moscow: "ID",
+  Spokane: "WA",
+  "Spokane Valley": "WA",
+} as const satisfies Record<string, keyof typeof STATE_NAMES>;
+
+export type EventCity = keyof typeof EVENT_CITIES;
 
 export type JsonLdNode = { "@type": string | string[]; "@id"?: string; [key: string]: unknown };
 
@@ -326,6 +342,75 @@ export function localPageJsonLd(page: { name: string; description: string }): Js
     breadcrumbJsonLd(LOCAL_PATH, [
       { name: "Home", path: "/" },
       { name: "Coeur d'Alene", path: LOCAL_PATH },
+    ]),
+  ];
+}
+
+// The events page (/events/): a CollectionPage whose ItemList holds one Event per
+// upcoming event. Recurring groups have no date, so they get no Event node. No `offers`:
+// a price only appears on the organizer's page, and `isAccessibleForFree` is set only
+// when the data says free or paid.
+export function eventJsonLd(e: LocalEvent): JsonLdNode {
+  const inPerson = e.venue !== null && e.city !== null;
+  const place =
+    inPerson && e.city
+      ? {
+          "@type": "Place",
+          name: e.venue,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: e.city,
+            addressRegion: EVENT_CITIES[e.city],
+            addressCountry: "US",
+          },
+        }
+      : null;
+  const virtual = e.online ? { "@type": "VirtualLocation", url: e.url } : null;
+  const mode = place && virtual ? "Mixed" : place ? "Offline" : "Online";
+  return {
+    "@type": "Event",
+    name: e.title,
+    description: e.description,
+    startDate: e.start,
+    ...(e.end ? { endDate: e.end } : {}),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: `https://schema.org/${mode}EventAttendanceMode`,
+    location: place && virtual ? [place, virtual] : (place ?? virtual),
+    organizer: { "@type": "Organization", name: e.organizer, url: e.url },
+    url: e.url,
+    ...(e.cost === "unknown" ? {} : { isAccessibleForFree: e.cost === "free" }),
+  };
+}
+
+export function eventsPageJsonLd(page: { name: string; description: string; upcoming: LocalEvent[] }): JsonLdNode[] {
+  const url = `${SITE_URL}${EVENTS_PATH}`;
+  return [
+    {
+      "@type": "CollectionPage",
+      "@id": url,
+      url,
+      name: page.name,
+      description: page.description,
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: { "@id": ORG_ID },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      inLanguage: "en-US",
+      mainEntity: {
+        "@type": "ItemList",
+        "@id": `${url}#upcoming`,
+        name: "Upcoming events",
+        itemListOrder: "https://schema.org/ItemListOrderAscending",
+        numberOfItems: page.upcoming.length,
+        itemListElement: page.upcoming.map((e, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: eventJsonLd(e),
+        })),
+      },
+    },
+    breadcrumbJsonLd(EVENTS_PATH, [
+      { name: "Home", path: "/" },
+      { name: "Events", path: EVENTS_PATH },
     ]),
   ];
 }

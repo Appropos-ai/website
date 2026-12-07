@@ -123,6 +123,15 @@ The build fails on bad frontmatter. A post with `draft: true` or a future `publi
 published (no pages, sitemap or RSS entry) until a build on or after that date. Candidate
 questions are in `docs/seo-question-bank.md`.
 
+## Events
+
+`/events/` is a calendar of AI and tech events in Coeur d'Alene, North Idaho and Spokane:
+upcoming events, recurring groups and past events from the last 12 months. The data is
+`src/content/events.json`; the build validates it (a bad entry fails the build) and moves an
+event to Past once it has ended. A weekly run keeps it current following `docs/events.md`,
+which holds the sources, the rules (organizer-confirmed only, never a guessed date) and the
+run's prompt.
+
 ## Analytics
 
 Umami (self-hosted at `https://s.wefav.com`). The tracking snippet and website id are in
