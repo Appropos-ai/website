@@ -9,6 +9,7 @@ import {
   BUDGETS,
   DEFAULT_ANSWERS,
   JOBS,
+  type Pick,
   pickTools,
   SENSITIVITIES,
   SUITES,
@@ -50,6 +51,19 @@ export default function AiToolPicker({ data }: { data: ToolPicks }) {
   const { picks, freeWithSensitiveData } = pickTools(data, answers);
   const note = data.jobNotes.find((n) => n.job === answers.job);
   const jobLabel = JOBS.find((j) => j.value === answers.job)?.label.toLowerCase();
+
+  // A card's facts can be read on different days (the rule, the price, the data terms): it
+  // shows the oldest, so its "checked" date holds for everything on it.
+  const checkedOn = (p: Pick) =>
+    [
+      p.rule.checkedOn,
+      p.priceSource.checkedOn,
+      p.freeSkipped?.why === "features" ? p.freeSkipped.tier.checkedOn : undefined,
+      answers.sensitivity !== "general" ? p.tool.dataTerms.checkedOn : undefined,
+      answers.sensitivity === "regulated" ? p.tool.regulated?.checkedOn : undefined,
+    ]
+      .filter((d): d is string => d !== undefined)
+      .sort()[0];
 
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) => setAnswers((a) => ({ ...a, [key]: value }));
 
@@ -150,7 +164,7 @@ export default function AiToolPicker({ data }: { data: ToolPicks }) {
                 )}
               </p>
               <p className="mt-2 text-xs text-foreground-secondary">
-                Checked <time dateTime={p.rule.checkedOn}>{formatDate(p.rule.checkedOn)}</time> on {p.tool.vendor}&apos;s own
+                Checked <time dateTime={checkedOn(p)}>{formatDate(checkedOn(p))}</time> on {p.tool.vendor}&apos;s own
                 page.
               </p>
             </li>
