@@ -1,4 +1,4 @@
-import { EVENTS_PATH, LOCAL_PATH } from "@/lib/paths";
+import { AI_COST_ESTIMATOR_PATH, EVENTS_PATH, LOCAL_PATH } from "@/lib/paths";
 
 // The blog's topic registry: the only taxonomy. Each topic gets a hub page at
 // /blog/topics/<slug>/, and this order is the order hubs appear in on the blog index
@@ -39,6 +39,13 @@ const TOPICS = [
       "What ChatGPT, Claude, Gemini, Copilot and other AI tools are, what they cost, how to use them at work, and how they compare, from vendors' own facts.",
     intro:
       "AI tools such as ChatGPT, Claude, Gemini and Microsoft Copilot are apps built on large language models, the AI models that read and write text, and many offer a free version alongside paid plans. They differ in what they are good at, what they cost, what they do with your data and how they fit the software a business already uses, and vendors change their plans and features often. The posts here explain what each major tool and model is, how to use it for everyday business work, and how they compare, using each vendor's own published pricing, limits and features, saying where each is the better fit and dating every check. They also cover new model releases, open models you can run yourself, and where the technology is heading, including superintelligence, keeping what is known separate from guesswork.",
+    seeAlso: [
+      {
+        text: "To estimate what these business plans would cost your team, from each vendor's published prices, try",
+        linkText: "the free AI cost estimator",
+        path: AI_COST_ESTIMATOR_PATH,
+      },
+    ],
   },
   {
     slug: "ai-automation",
@@ -93,6 +100,13 @@ const TOPICS = [
       "Practical AI for local small businesses, one industry at a time: real tasks, the software each trade already uses, and what not to hand to AI.",
     intro:
       "AI for a small business is mostly about the tasks an owner already does every week, such as answering the phone, booking appointments, replying to reviews and posting to social media, and often starts with AI features in software the business already pays for. Each post here takes one kind of local business, names its real tasks and the systems it typically runs, and walks through one workflow worth setting up and what to keep in human hands. Posts that apply to every small business, such as what AI costs and where to start, are here too.",
+    seeAlso: [
+      {
+        text: "To estimate what ChatGPT, Claude or Copilot business plans would cost your team each month, try",
+        linkText: "the free AI cost estimator",
+        path: AI_COST_ESTIMATOR_PATH,
+      },
+    ],
   },
   {
     slug: "coeur-dalene-tech",

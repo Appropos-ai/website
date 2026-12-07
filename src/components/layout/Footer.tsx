@@ -4,7 +4,7 @@ import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Github, Twitter, Linkedin, Mail } from 'lucide-react';
 import { Container } from '@/components/ui';
-import { BUSINESS, EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH, SAME_AS } from '@/lib/site';
+import { BUSINESS, EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH, SAME_AS, TOOLS_PATH } from '@/lib/site';
 
 const socialLinks = [
   { name: 'Appropos on GitHub', icon: Github, href: SAME_AS.github },
@@ -20,6 +20,7 @@ const footerLinks = [
   { name: 'Contact', href: '/#contact' },
   { name: 'Blog', href: '/blog/' },
   { name: 'Glossary', href: GLOSSARY_PATH },
+  { name: 'Free tools', href: TOOLS_PATH },
   { name: 'Events', href: EVENTS_PATH },
   { name: "Coeur d'Alene", href: LOCAL_PATH },
 ];

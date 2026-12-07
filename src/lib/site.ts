@@ -90,7 +90,7 @@ export const SAME_AS = {
 
 // The local page's path lives in paths.ts (no imports) so blog-topics.ts can use it
 // without a cycle; it's re-exported here for everything else.
-export { EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH } from "@/lib/paths";
+export { AI_COST_ESTIMATOR_PATH, EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH, TOOLS_PATH } from "@/lib/paths";
 
 // Where Appropos works in person. The local page's service-area sentence and the
 // Organization's `areaServed` both read this list, so they can't drift apart. Remote
@@ -468,6 +468,49 @@ export function glossaryPageJsonLd(page: { name: string; description: string; te
       { name: "Home", path: "/" },
       { name: "Glossary", path: GLOSSARY_PATH },
     ]),
+  ];
+}
+
+// A free tool's page (/tools/<tool>/): a WebPage whose main entity is the tool itself, a
+// free WebApplication that runs in the browser, published by the Organization.
+export function toolPageJsonLd(page: {
+  path: string;
+  name: string;
+  description: string;
+  appName: string;
+  appDescription: string;
+  crumbs: Crumb[];
+}): JsonLdNode[] {
+  const url = `${SITE_URL}${page.path}`;
+  const appId = `${url}#app`;
+  return [
+    {
+      "@type": "WebPage",
+      "@id": url,
+      url,
+      name: page.name,
+      description: page.description,
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: { "@id": ORG_ID },
+      mainEntity: { "@id": appId },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "WebApplication",
+      "@id": appId,
+      name: page.appName,
+      description: page.appDescription,
+      url,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Any",
+      browserRequirements: "Requires JavaScript.",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@id": ORG_ID },
+      inLanguage: "en-US",
+    },
+    breadcrumbJsonLd(page.path, page.crumbs),
   ];
 }
 

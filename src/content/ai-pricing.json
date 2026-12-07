@@ -1,0 +1,44 @@
+{
+  "currency": "USD",
+  "plans": [
+    {
+      "id": "chatgpt-business",
+      "vendor": "OpenAI",
+      "product": "ChatGPT",
+      "plan": "Business (Standard seat)",
+      "unit": "per user per month",
+      "annual": 20,
+      "monthly": 25,
+      "maxSeats": 200,
+      "note": "A Premium seat with higher limits is $100 billed annually or $125 billed monthly.",
+      "sourceUrl": "https://openai.com/business/chatgpt-pricing/",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "id": "claude-team",
+      "vendor": "Anthropic",
+      "product": "Claude",
+      "plan": "Team (Standard seat)",
+      "unit": "per user per month",
+      "annual": 20,
+      "monthly": 25,
+      "minSeats": 2,
+      "maxSeats": 150,
+      "note": "A Premium seat with higher limits is $100 billed annually or $125 billed monthly.",
+      "sourceUrl": "https://claude.com/pricing",
+      "checkedOn": "2026-12-06"
+    },
+    {
+      "id": "microsoft-365-copilot-business",
+      "vendor": "Microsoft",
+      "product": "Microsoft 365",
+      "plan": "Copilot Business",
+      "unit": "per user per month",
+      "annual": 21,
+      "monthly": null,
+      "note": "Annual subscription only. Microsoft also sells it bundled: Microsoft 365 Business Standard with Copilot is $23.50 and Business Premium with Copilot is $32.00 per user per month, paid yearly.",
+      "sourceUrl": "https://www.microsoft.com/en-us/copilot/solutions/business",
+      "checkedOn": "2026-12-06"
+    }
+  ]
+}
