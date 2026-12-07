@@ -40,10 +40,16 @@ function str(where: string, field: string, value: unknown): string {
   return value.trim();
 }
 
+// At most two decimals. value * 100 isn't exact in floating point (19.99 * 100 is
+// 1998.9999999999998), so compare within a tolerance rather than for equality.
+function wholeCents(value: number): boolean {
+  return Math.abs(value * 100 - Math.round(value * 100)) < 1e-6;
+}
+
 // A price in dollars: positive, at most two decimals. `null` means "not sold that way".
 function price(where: string, field: string, value: unknown): number | null {
   if (value === null) return null;
-  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0 || Math.round(value * 100) !== value * 100) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0 || !wholeCents(value)) {
     throw new PricingError(where, `\`${field}\` must be a positive dollar amount or null (got ${JSON.stringify(value)})`);
   }
   return value;
