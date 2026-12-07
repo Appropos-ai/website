@@ -37,8 +37,10 @@ class GlossaryError extends Error {
 }
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-// Ids the page itself uses, which a term's anchor must not collide with.
-const RESERVED_IDS = new Set(["main", "terms", "in-short"]);
+// Ids a term's anchor must not collide with: the page's element ids (`in-short`, `terms`,
+// `letter-*`) and the fragments its JSON-LD gives other nodes (`#terms`, `#breadcrumb`).
+// Add to this when the page or glossaryPageJsonLd in src/lib/site.ts gains an id.
+const RESERVED_IDS = new Set(["in-short", "terms", "breadcrumb"]);
 const RESERVED_PREFIX = "letter-";
 // A definition may open with an article before the term ("An AI agent is …").
 const ARTICLE_RE = /^(?:a|an|the)\s+/i;
