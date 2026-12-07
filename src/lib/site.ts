@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { BLOG_TOPICS } from "@/lib/blog-topics";
+import { LOCAL_PATH } from "@/lib/paths";
 
 // Canonical site origin. Used by metadataBase (layout.tsx), robots.ts and sitemap.ts.
 export const SITE_URL = "https://appropos.ai";
@@ -84,9 +86,9 @@ export const SAME_AS = {
   x: "https://x.com/appropos_ai",
 } as const;
 
-// The local page (src/app/coeur-dalene/): the one page that owns local searches. Nearby
-// towns are named on it, never given pages of their own (docs/content-guide.md).
-export const LOCAL_PATH = "/coeur-dalene/";
+// The local page's path lives in paths.ts (no imports) so blog-topics.ts can use it
+// without a cycle; it's re-exported here for everything else.
+export { LOCAL_PATH } from "@/lib/paths";
 
 // Where Appropos works in person. The local page's service-area sentence and the
 // Organization's `areaServed` both read this list, so they can't drift apart. Remote
@@ -138,6 +140,9 @@ export const JSON_LD: { "@context": string; "@graph": JsonLdNode[] } = {
         ...[...new Set(SERVICE_AREA.map((c) => c.region))].map((r) => ({ "@type": "State", name: STATE_NAMES[r] })),
         { "@type": "Country", name: "United States" },
       ],
+      // What the business covers: the blog's topic hubs, one per specialization area
+      // (docs/content-guide.md, "What we cover").
+      knowsAbout: BLOG_TOPICS.map((t) => t.name),
       founder: { "@id": FOUNDER_ID },
       sameAs: Object.values(SAME_AS),
     },

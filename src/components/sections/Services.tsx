@@ -1,66 +1,11 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { 
-  Code2, 
-  Smartphone, 
-  Cloud, 
-  Database, 
-  Zap,
-  Network,
-  Sparkles,
-  Workflow,
-  Bot
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Section, Card } from '@/components/ui';
-
-const services = [
-  {
-    icon: Network,
-    title: 'AI Orchestration',
-    description: 'Multi-model and multi-agent systems that route tasks, call your tools and data, and keep LLM workflows reliable, observable, and cost-efficient.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Content Generation',
-    description: 'On-brand copy, documents, images, and product content generated at scale with human review, guardrails, and your own knowledge base.',
-  },
-  {
-    icon: Workflow,
-    title: 'Intelligent Automation',
-    description: 'AI-powered workflows that take over repetitive work like triage, data entry, reporting, and approvals across the tools your team already uses.',
-  },
-  {
-    icon: Bot,
-    title: 'AI Assistants & Agents',
-    description: 'Custom chat assistants and autonomous agents for support, sales, and internal operations, grounded in your data and integrated with your systems.',
-  },
-  {
-    icon: Code2,
-    title: 'Web Development',
-    description: 'Custom web applications built with modern frameworks like React, Next.js, and Node.js for optimal performance and scalability.',
-  },
-  {
-    icon: Smartphone,
-    title: 'Mobile Apps',
-    description: 'Native and cross-platform mobile applications for iOS and Android using React Native and Flutter.',
-  },
-  {
-    icon: Cloud,
-    title: 'Cloud Solutions',
-    description: 'Cloud architecture and deployment on AWS, Azure, and GCP with automated CI/CD pipelines.',
-  },
-  {
-    icon: Database,
-    title: 'Data Engineering',
-    description: 'Data pipelines, analytics platforms, and machine learning solutions to unlock insights from your data.',
-  },
-  {
-    icon: Zap,
-    title: 'API Development',
-    description: 'RESTful and GraphQL APIs designed for performance, security, and seamless integration.',
-  },
-];
+import { getTopic, topicPath } from '@/lib/blog-topics';
+import { SERVICE_GROUPS } from '@/lib/services';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -111,34 +56,66 @@ export default function Services() {
           transition={{ delay: 0.2 }}
           className="text-foreground-secondary max-w-2xl mx-auto"
         >
-          From AI orchestration and automation to full-stack software, we build solutions 
-          tailored to your business needs, from concept to deployment and beyond.
+          We build AI agents and automation, custom software and apps, and run AI-assisted
+          marketing for businesses, from first plan to launch and support.
         </motion.p>
       </div>
 
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-      >
-        {services.map((service) => (
-          <motion.div key={service.title} variants={itemVariants}>
-            <Card glow="primary" className="h-full">
-              <div className="flex flex-col h-full">
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <service.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold mb-3">{service.title}</h3>
-                <p className="text-foreground-secondary flex-grow">
-                  {service.description}
-                </p>
-              </div>
-            </Card>
-          </motion.div>
+      <div className="space-y-20">
+        {SERVICE_GROUPS.map((group) => (
+          <div key={group.id} id={group.id} className="scroll-mt-24">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="mb-8"
+            >
+              <h3 className="text-2xl sm:text-3xl font-bold mb-3">{group.title}</h3>
+              <p className="text-foreground-secondary max-w-3xl">{group.intro}</p>
+            </motion.div>
+
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {group.services.map((service) => (
+                <motion.div key={service.title} variants={itemVariants}>
+                  <Card glow="primary" className="h-full">
+                    <div className="flex flex-col h-full">
+                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                        <service.icon className="w-6 h-6 text-primary" />
+                      </div>
+                      <h4 className="text-xl font-semibold mb-3">{service.title}</h4>
+                      <p className="text-foreground-secondary flex-grow">
+                        {service.description}
+                      </p>
+                    </div>
+                  </Card>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <p className="mt-6 text-sm text-foreground-secondary">
+              <span className="font-medium text-foreground">Read more on the blog:</span>{' '}
+              {group.hubs.map((slug, i) => (
+                <span key={slug}>
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  <Link
+                    href={topicPath(slug)}
+                    className="inline-flex items-center gap-1 text-primary hover:underline"
+                  >
+                    {getTopic(slug)?.name}
+                    <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                  </Link>
+                </span>
+              ))}
+            </p>
+          </div>
         ))}
-      </motion.div>
+      </div>
     </Section>
   );
 }

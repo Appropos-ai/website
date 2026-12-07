@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Bot, Code2, Plug } from "lucide-react";
+import { Bot, Code2, Megaphone, Plug } from "lucide-react";
 import { BlogShell, Breadcrumbs, Faq, JsonLd, PostCta, PostList } from "@/components/blog";
 import { getTopicPosts } from "@/lib/blog";
 import { getTopic, topicPath } from "@/lib/blog-topics";
@@ -38,8 +38,8 @@ const stateGroups = [...new Set(SERVICE_AREA.map((c) => c.region))].map(
 const serviceArea =
   stateGroups.length > 1 ? `${stateGroups.slice(0, -1).join(", ")}, and ${stateGroups.at(-1)}` : stateGroups[0];
 
-// The home page's services (src/components/sections/Services.tsx), grouped by what a
-// local business usually asks for.
+// A local summary of the home page's three service groups (src/lib/services.ts), split
+// by what a local business usually asks for. Keep it covering every group there.
 const services = [
   {
     icon: Bot,
@@ -49,12 +49,17 @@ const services = [
   {
     icon: Code2,
     name: "Web and mobile apps",
-    text: "Custom web applications, and native or cross-platform mobile apps for iOS and Android, built for the way your business already works.",
+    text: "Custom web applications, and native or cross-platform mobile apps for iOS and Android, built for the way your business already works and maintained after launch.",
   },
   {
     icon: Plug,
     name: "Integrations and APIs",
     text: "APIs and data pipelines that connect your systems, so an AI agent or a new app can read and update the records you already keep, plus cloud hosting and deployment to run it.",
+  },
+  {
+    icon: Megaphone,
+    name: "AI marketing and growth",
+    text: "Marketing produced with AI tools and reviewed by a person: images and short videos, social media posts, paid ad campaigns, SEO and AEO, content writing, and lead capture that routes inquiries to your team.",
   },
 ];
 

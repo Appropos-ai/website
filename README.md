@@ -51,7 +51,9 @@ it first and then this summary.
 
 - Landing page sections (copy and layout): `src/components/sections/` (`Hero.tsx`,
   `Services.tsx`, `About.tsx`, `Contact.tsx`), assembled in `src/app/page.tsx`. Keep the copy
-  verifiable: no invented testimonials, client counts, team size or stats.
+  verifiable: no invented testimonials, client counts, team size or stats. The services (three
+  groups, their cards and blog hubs) are data in `src/lib/services.ts`; what Appropos covers is
+  recorded in `docs/content-guide.md` ("What we cover").
 - Booking page: `src/app/book/`.
 - Blog: posts are MDX files in `src/content/blog/`, topics in `src/lib/blog-topics.ts`, pages
   in `src/app/blog/`, the author page in `src/app/about/jeff-pelton/`. See [Blog](#blog).
