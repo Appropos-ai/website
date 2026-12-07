@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BlogShell, Breadcrumbs, Faq, JsonLd, PostCta } from "@/components/blog";
 import { formatDate, formatUsd, priceRange } from "@/lib/ai-cost";
 import { getAiPricing } from "@/lib/ai-pricing";
-import { DEFAULT_ANSWERS, JOBS, MAX_PICKS, pickTools, planPrice, SUITES, type Tool } from "@/lib/ai-tool-pick";
+import { DEFAULT_ANSWERS, type Job, JOBS, MAX_PICKS, pickTools, planPrice, SUITES, type Tool } from "@/lib/ai-tool-pick";
 import { getAiToolPicks } from "@/lib/ai-tool-picks";
 import { topicPath } from "@/lib/blog-topics";
 import { cardPath } from "@/lib/share-card";
@@ -58,6 +58,18 @@ export default async function AiToolPickerPage() {
   const claude = byId("claude");
   const copilot = byId("microsoft-365-copilot");
   const gemini = byId("gemini-workspace");
+  // The copy below says what ChatGPT and Claude do by job ("both handle writing, research and
+  // coding", "ChatGPT is the one for images"). Fail the build if the rules stop saying so.
+  const hasRule = (tool: Tool, job: Job) => data.rules.some((r) => r.tool === tool.id && r.job === job);
+  for (const job of ["writing", "research", "coding"] as const) {
+    for (const tool of [chatgpt, claude]) {
+      if (!hasRule(tool, job)) throw new Error(`src/content/ai-tool-picks.json: the picker page says ${tool.name} handles ${job}, but no rule does`);
+    }
+  }
+  if (!hasRule(chatgpt, "images-video") || hasRule(claude, "images-video")) {
+    throw new Error("src/content/ai-tool-picks.json: the picker page says ChatGPT, not Claude, is the one for images; update its copy");
+  }
+  const samePrice = planPrice(chatgpt.price) === planPrice(claude.price);
   const annual = priceRange(getAiPricing().plans, "annual");
   if (!annual) throw new Error("src/content/ai-pricing.json: no plan has an `annual` price");
   const seatRange = annual.min === annual.max ? formatUsd(annual.min) : `${formatUsd(annual.min)} to ${formatUsd(annual.max)}`;
@@ -89,11 +101,11 @@ export default async function AiToolPickerPage() {
   const faq = [
     {
       q: "Which AI tool should a small business use?",
-      a: `Start from the job and the software you already pay for. A business on Microsoft 365 usually gets the most from ${copilot.name}, which works inside Word, Outlook and Teams; a business on Google Workspace already has ${gemini.name} in Gmail. Otherwise ChatGPT and Claude are the general-purpose choices, and both business seats are ${planPrice(chatgpt.price) === planPrice(claude.price) ? planPrice(chatgpt.price) : "priced per user per month"}. Pick one tool for one job, try it for a month, and add another only if a job is left uncovered.`,
+      a: `Start from the job and the software you already pay for. A business on Microsoft 365 usually gets the most from ${copilot.name}, which works inside Word, Outlook and Teams; a business on Google Workspace already has ${gemini.name} in Gmail. Otherwise ChatGPT and Claude are the general-purpose choices, and both business seats are ${samePrice ? planPrice(chatgpt.price) : "priced per user per month"}. Pick one tool for one job, try it for a month, and add another only if a job is left uncovered.`,
     },
     {
       q: "ChatGPT or Claude for my business?",
-      a: "Both are strong general assistants with business plans at the same list price, and both include research and a coding tool (Codex and Claude Code). ChatGPT is the one to pick if you need images, because image generation is in its Business plan and Claude's plans list none. Claude's Projects suit writing in a consistent voice from your own reference documents. If the job is plain drafting and summarizing, either works: choose the one your team finds easier to use.",
+      a: `Both are strong general assistants${samePrice ? " with business plans at the same list price" : ""}, and both include research and a coding tool (Codex and Claude Code). ChatGPT is the one to pick if you need images, because image generation is in its Business plan and Claude's plans list none. Claude's Projects suit writing in a consistent voice from your own reference documents. If the job is plain drafting and summarizing, either works: choose the one your team finds easier to use.`,
     },
     {
       q: "I already pay for Microsoft 365 or Google Workspace. Do I need another AI tool?",
