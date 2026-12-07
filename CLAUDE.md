@@ -34,6 +34,11 @@ Instructions for Claude Code sessions (and cowboy's pipeline stages) working on
 - `wrangler.jsonc` names the Pages project (`website`, output `out/`) and holds the
   Function's `compatibility_date` and plain `vars`. It is the source of truth for non-secret
   vars; plain-text vars added in the dashboard are ignored.
+- **IndexNow runs from GitHub Actions after each `master` push** (`.github/workflows/indexnow.yml`,
+  `scripts/indexnow.mjs`): it waits for the "Cloudflare Pages" check run, diffs the live
+  sitemap and pings IndexNow with new or changed URLs. The key is `public/<32-hex>.txt`
+  (public by design); keep exactly one. Index coverage and the AI-visibility panel are checked
+  monthly per `docs/ai-visibility-panel.md`.
 - So: never push anything to `master` that doesn't pass the gate below.
 
 ## Gate (must pass before every commit)

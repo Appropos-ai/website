@@ -38,6 +38,10 @@ Cloudflare Pages is connected to this GitHub repo:
 
 - A push to `master` builds and deploys **https://appropos.ai**.
 - A push to any other branch gets a preview deploy.
+- After each push to `master`, the IndexNow workflow (`.github/workflows/indexnow.yml`) waits
+  for the deploy, then tells Bing (via IndexNow) which sitemap URLs are new or changed. It
+  needs no secrets; the key is the `public/<key>.txt` file. Run it by hand (Actions → IndexNow
+  → Run workflow) to resubmit every URL, or locally with `node scripts/indexnow.mjs --dry-run`.
 
 The build command is set in the Cloudflare Pages dashboard, not in this repo. `wrangler.jsonc`
 names the Pages project (`website`) and its output directory (`out/`), and holds the contact
@@ -120,6 +124,9 @@ questions are in `docs/seo-question-bank.md`.
 Umami (self-hosted at `https://s.wefav.com`). The tracking snippet and website id are in
 `src/app/layout.tsx`. The contact form (`src/components/sections/Contact.tsx`) sends
 `contact-submit` events.
+
+Once a month, Google index coverage, Bing and a fixed panel of buyer prompts to AI assistants
+are checked and logged in `docs/ai-visibility-panel.md`, which holds the procedure.
 
 ## SEO
 
