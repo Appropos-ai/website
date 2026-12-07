@@ -6,7 +6,8 @@ The public marketing site for Appropos: **https://appropos.ai**.
 
 Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Framer Motion, lucide-react icons and
 react-hook-form for the contact form. The site is a **static export**
-(`output: 'export'` in `next.config.ts`). There is no server runtime and there are no API routes.
+(`output: 'export'` in `next.config.ts`). The only server code is one Cloudflare Pages
+Function for the contact form (see [Contact form](#contact-form)).
 
 ## Getting started
 
@@ -25,6 +26,7 @@ Before every commit:
 ```sh
 npm run lint    # eslint, must be clean
 npm run build   # next build + static export to out/
+npm run typecheck:functions   # type-check the Pages Function in functions/
 ```
 
 To preview the production build locally, run `npx serve out`. Don't use `npm run start`:
@@ -38,7 +40,8 @@ Cloudflare Pages is connected to this GitHub repo:
 - A push to any other branch gets a preview deploy.
 
 The build command is set in the Cloudflare Pages dashboard, not in this repo. `wrangler.jsonc`
-names the Pages project (`website`) and its output directory (`out/`). Merging to `master` ships to production, so only merge changes that pass lint
+names the Pages project (`website`) and its output directory (`out/`), and holds the contact
+Function's `compatibility_date` and plain variables. Merging to `master` ships to production, so only merge changes that pass lint
 and build.
 
 `CLAUDE.md` is the source of truth for the deploy and pre-commit rules. If they change, update
@@ -55,6 +58,45 @@ it first and then this summary.
 - Static files (share image, icons, manifest): `public/`. The PNGs and `src/app/favicon.ico`
   are rendered by `node scripts/render-brand-assets.mjs`, which uses chrome-headless-shell (see
   the script's header). Rerun it after a brand change and commit the output.
+
+## Contact form
+
+The form in `src/components/sections/Contact.tsx` runs an invisible Cloudflare Turnstile
+check, then POSTs JSON to `/api/contact`. That's the Pages Function
+`functions/api/contact.ts`. It verifies the Turnstile token, validates the fields and emails
+the message to `CONTACT_TO` through `mail.wefav.com:587` (STARTTLS). The email comes from
+`Appropos website <forms@wefav.com>`, with Reply-To set to the visitor. If sending fails, the
+visitor sees an error that points them to contact@appropos.ai.
+
+The Function's configuration comes from two places, both applying to Production and Preview:
+
+| Name | Kind | Where | Value |
+| --- | --- | --- | --- |
+| `SMTP_HOST` | variable | `wrangler.jsonc` (`vars`) | `mail.wefav.com` |
+| `SMTP_PORT` | variable | `wrangler.jsonc` (`vars`) | `587` |
+| `SMTP_USER` | variable | `wrangler.jsonc` (`vars`) | `forms@wefav.com` (also the From address) |
+| `CONTACT_TO` | variable | `wrangler.jsonc` (`vars`) | `contact@appropos.ai` |
+| `SMTP_PASS` | secret | dashboard | the `forms@wefav.com` mailbox password |
+| `TURNSTILE_SECRET_KEY` | secret | dashboard | the Turnstile widget's secret key |
+
+Because the repo has a `wrangler.jsonc`, Pages takes plain variables only from that file and
+ignores plain-text variables set in the dashboard. Change them in `wrangler.jsonc`. Only the
+two secrets are set in the dashboard (Pages project `website` → Settings → Variables and
+Secrets, Production and Preview).
+
+If any of them is missing, every submission returns 500 and the log names what's missing.
+
+To test it locally, create a git-ignored `.dev.vars` with the two secrets. `wrangler pages dev`
+reads the plain variables from `wrangler.jsonc`; any you put in `.dev.vars` (for example an
+`SMTP_HOST` you can reach) override them. Use Cloudflare's
+Turnstile test secret `1x0000000000000000000000000000000AA` (always passes) or
+`2x0000000000000000000000000000000AA` (always fails), and an SMTP server you can reach.
+Then run:
+
+```sh
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000BB npm run build   # Turnstile test site key
+npx wrangler pages dev out                                            # http://localhost:8788
+```
 
 ## Analytics
 

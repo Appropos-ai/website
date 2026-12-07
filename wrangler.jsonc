@@ -1,4 +1,16 @@
 {
     "name": "website",
-    "pages_build_output_dir": "out"
+    "pages_build_output_dir": "out",
+    // Runtime for functions/ (the contact-form Pages Function).
+    "compatibility_date": "2026-12-01",
+    // Plain (non-secret) vars for functions/api/contact.ts, production and preview.
+    // Because this file exists, Pages takes plain vars from here and ignores the
+    // dashboard's plain-text vars. Secrets (SMTP_PASS, TURNSTILE_SECRET_KEY) stay
+    // in the dashboard.
+    "vars": {
+        "SMTP_HOST": "mail.wefav.com",
+        "SMTP_PORT": "587",
+        "SMTP_USER": "forms@wefav.com",
+        "CONTACT_TO": "contact@appropos.ai"
+    }
 }
