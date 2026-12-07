@@ -16,7 +16,7 @@ import {
   type ToolPicks,
   type ToolPrice,
 } from "@/lib/ai-tool-pick";
-import { getPublishedPosts, postPath } from "@/lib/blog";
+import { getAllPosts, isPublished, postPath } from "@/lib/blog";
 import { getGlossary } from "@/lib/glossary";
 import { GLOSSARY_PATH } from "@/lib/paths";
 
@@ -103,9 +103,13 @@ function listOf<T extends string>(where: string, field: string, value: unknown, 
 
 const PAID_SUITES = SUITES.filter((s) => s.value !== "neither");
 
-type Links = { glossary: Map<string, string>; posts: Map<string, string> };
+// `posts` maps a published post's slug to its title; `allPosts` holds every post's slug,
+// drafts and future-dated posts included.
+type Links = { glossary: Map<string, string>; posts: Map<string, string>; allPosts: Set<string> };
 
-// A rule's or note's `glossary` (a term slug) or `post` (a published post's slug), as a link.
+// A rule's or note's `glossary` (a term slug) or `post` (a post's slug), as a link. A post that
+// exists but isn't published yet (a draft, or dated after the build) gets no link until it is,
+// like the glossary's `relatedPost`; only a slug with no post at all fails the build.
 function related(where: string, o: Obj, links: Links): RelatedLink | undefined {
   if (o.glossary !== undefined && o.post !== undefined) throw new PicksError(where, "give `glossary` or `post`, not both");
   if (o.glossary !== undefined) {
@@ -116,9 +120,9 @@ function related(where: string, o: Obj, links: Links): RelatedLink | undefined {
   }
   if (o.post !== undefined) {
     const slug = str(where, "post", o.post);
+    if (!links.allPosts.has(slug)) throw new PicksError(where, `\`post\` names no post in src/content/blog/: ${slug}`);
     const title = links.posts.get(slug);
-    if (!title) throw new PicksError(where, `\`post\` is not a published post: ${slug}`);
-    return { href: postPath(slug), label: title };
+    return title ? { href: postPath(slug), label: title } : undefined;
   }
   return undefined;
 }
@@ -280,9 +284,11 @@ export async function getAiToolPicks(): Promise<ToolPicks> {
       { kind: "plan", planId: p.id, annual: p.annual, monthly: p.monthly, sourceUrl: p.sourceUrl, checkedOn: p.checkedOn },
     ]),
   );
+  const allPosts = await getAllPosts();
   const links: Links = {
     glossary: new Map(getGlossary().map((t) => [t.slug, t.term])),
-    posts: new Map((await getPublishedPosts()).map((p) => [p.slug, p.title])),
+    posts: new Map(allPosts.filter((p) => isPublished(p)).map((p) => [p.slug, p.title])),
+    allPosts: new Set(allPosts.map((p) => p.slug)),
   };
   return validatePicks(raw, plans, links);
 }
