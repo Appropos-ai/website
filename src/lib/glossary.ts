@@ -95,7 +95,7 @@ function validateTerm(o: unknown, i: number): GlossaryTerm {
   if (RESERVED_IDS.has(term.slug) || term.slug.startsWith(RESERVED_PREFIX)) {
     throw new GlossaryError(at, `\`slug\` ${term.slug} is an id the page already uses`);
   }
-  if (!(term.category in GLOSSARY_CATEGORIES)) {
+  if (!Object.hasOwn(GLOSSARY_CATEGORIES, term.category)) {
     throw new GlossaryError(
       at,
       `\`category\` must be one of ${Object.keys(GLOSSARY_CATEGORIES).join(", ")} (got ${term.category})`,
