@@ -24,7 +24,7 @@ export const SUITES = [
 export const BUDGETS = [
   { value: "free", label: "Free", hint: "Nothing extra per month to start." },
   { value: "about-20", label: "About $20 per user", hint: "One business seat a month." },
-  { value: "more", label: "More", hint: "Higher limits or more than one tool." },
+  { value: "more", label: "More", hint: "Room for higher-limit seats or bundles." },
 ] as const;
 
 export const SENSITIVITIES = [
@@ -60,7 +60,15 @@ export type FreeTier = Fact & {
 // A tool's price, resolved at build time: a plan in ai-pricing.json, or a sourced note for
 // a tool sold only inside a suite (Gemini comes with Google Workspace business plans).
 export type ToolPrice =
-  | { kind: "plan"; planId: string; annual: number | null; monthly: number | null; sourceUrl: string; checkedOn: string }
+  | {
+      kind: "plan";
+      planId: string;
+      annual: number | null;
+      monthly: number | null;
+      note?: string; // the plan's note in ai-pricing.json: its higher-limit seat or bundles
+      sourceUrl: string;
+      checkedOn: string;
+    }
   | ({ kind: "included" } & Fact);
 
 export type Tool = {
@@ -109,6 +117,9 @@ export type Pick = {
   price: string; // its price, in words
   priceSource: { sourceUrl: string; checkedOn: string };
   free: boolean; // starting on a free option
+  // A "More" budget: the vendor's higher-limit seat or bundles for the plan (its note in
+  // ai-pricing.json, from the same pricing page).
+  more?: string;
   // A free budget, and the tool has a free tier the visitor could get, but the pick starts on
   // the paid plan: because of the data (`data`) or because the reason is a paid-plan feature
   // (`features`).
@@ -201,6 +212,7 @@ export function pickTools(data: ToolPicks, a: Answers): PickResult {
       free: free !== undefined,
     };
     if (skipped) pick.freeSkipped = skipped;
+    if (a.budget === "more" && tool.price.kind === "plan" && tool.price.note) pick.more = tool.price.note;
     picks.push(pick);
     if (picks.length === MAX_PICKS) break;
   }

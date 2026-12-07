@@ -300,7 +300,15 @@ export async function getAiToolPicks(): Promise<ToolPicks> {
   const plans = new Map<string, ToolPrice>(
     getAiPricing().plans.map((p) => [
       p.id,
-      { kind: "plan", planId: p.id, annual: p.annual, monthly: p.monthly, sourceUrl: p.sourceUrl, checkedOn: p.checkedOn },
+      {
+        kind: "plan",
+        planId: p.id,
+        annual: p.annual,
+        monthly: p.monthly,
+        ...(p.note ? { note: p.note } : {}),
+        sourceUrl: p.sourceUrl,
+        checkedOn: p.checkedOn,
+      },
     ]),
   );
   const allPosts = await getAllPosts();

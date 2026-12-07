@@ -132,6 +132,12 @@ export default function AiToolPicker({ data }: { data: ToolPicks }) {
                 <span className="font-semibold">Start on:</span> {p.plan}.{" "}
                 <span className="text-foreground-secondary">{p.price}</span>
               </p>
+              {p.more && (
+                <p className="mt-2 text-sm">
+                  <span className="font-semibold">With more budget:</span>{" "}
+                  <span className="text-foreground-secondary">{p.more}</span>
+                </p>
+              )}
               {p.freeSkipped?.why === "features" && (
                 <p className="mt-2 text-sm">
                   <span className="font-semibold">Free to try:</span>{" "}

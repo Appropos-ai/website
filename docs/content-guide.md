@@ -225,7 +225,9 @@ static HTML works without JavaScript, and emits `WebApplication` JSON-LD
   validated at build by `src/lib/ai-tool-picks.ts`; the matching (`pickTools()`) is the pure
   `src/lib/ai-tool-pick.ts`, shared by the page's "best tool by job" table and the client
   picker. Four questions: job, suite (Google Workspace, Microsoft 365, neither), budget (free,
-  about $20 per user, more) and data sensitivity (general, confidential, regulated). Picks are
+  about $20 per user, more) and data sensitivity (general, confidential, regulated). A "More"
+  budget adds each picked plan's `note` from `ai-pricing.json` (its higher-limit seat or
+  bundles), so keep those notes about what more money buys. Picks are
   ordered by the rule's `rank` (job fit, 1 best), then the suite the visitor already pays for,
   then budget fit, then data terms (for regulated data, a tool whose `regulated` fact has
   `startPlanQualifies: true` first),
