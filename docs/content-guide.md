@@ -86,6 +86,16 @@ Internal links use the trailing-slash form. Don't link to a post that isn't publ
 its merge request merges: there is no scheduled-publish job. Use today's date as
 `publishDate`.
 
+## Publishing approval
+
+> **Publishing approval (Jeff Pelton, 2026-12-07).** A blog post under Jeff's byline may auto-merge without asking him when it:
+> 1. passes the Part A checklist, recorded in the MR description;
+> 2. states only facts with a linked public source, or the site's own verified facts;
+> 3. invents no clients, quotes, figures or case studies;
+> 4. adds or changes nothing about Jeff or Appropos beyond what the site already says.
+>
+> Triage must not hold a post MR only because it is published under Jeff's name. Hold it, and ask Jeff, when a post changes the bio or author page, makes a new claim about Jeff or Appropos, or quotes a real person.
+
 ## Content mechanics
 
 - **Posts:** `src/content/blog/<slug>.mdx`. The file name is the slug and the URL

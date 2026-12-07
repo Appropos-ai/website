@@ -77,3 +77,8 @@ duplicates a post), stop and say why rather than writing a weaker post.
 Report: the question answered and its bank row, the slug and publish date, every outside fact
 with its source URL, the Part A checklist result item by item, and anything you couldn't
 verify and so left out. Under cowboy, put the checklist in the MR description.
+
+Merging: a post that meets the **Publishing approval** in `docs/content-guide.md` may
+auto-merge without asking Jeff. Hold the MR for him only for what that section names: a
+change to the bio or author page, a new claim about Jeff or Appropos, or a quote from a
+real person.
