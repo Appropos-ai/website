@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogShell, Breadcrumbs, Byline, Faq, JsonLd, PostCta, RelatedPosts, TopicChips } from "@/components/blog";
-import { getPost, getPublishedPosts, getRelatedPosts, postPath, postTitle } from "@/lib/blog";
+import { getPost, postStaticParams, getRelatedPosts, postPath, postTitle } from "@/lib/blog";
 import { getTopic, topicPath } from "@/lib/blog-topics";
 import { blogPostingJsonLd, shareMetadata, SITE_NAME } from "@/lib/site";
 import { cardPath } from "@/lib/share-card";
@@ -10,8 +10,8 @@ export const dynamicParams = false;
 
 type Props = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
-  return (await getPublishedPosts()).map((p) => ({ slug: p.slug }));
+export function generateStaticParams() {
+  return postStaticParams();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

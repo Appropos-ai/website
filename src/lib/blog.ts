@@ -196,6 +196,17 @@ export async function getPost(slug: string): Promise<Post | undefined> {
   return (await getPublishedPosts()).find((p) => p.slug === slug);
 }
 
+// A slug no post can have: SLUG_RE rejects the underscore.
+export const NO_POST_SLUG = "_none";
+
+// generateStaticParams for the /blog/[slug] routes. With `output: 'export'`, Next fails the
+// build when a dynamic route returns no params, so while nothing is published (every
+// post a draft or future-dated) the routes get one placeholder that renders a 404.
+export async function postStaticParams(): Promise<{ slug: string }[]> {
+  const posts = await getPublishedPosts();
+  return posts.length > 0 ? posts.map((p) => ({ slug: p.slug })) : [{ slug: NO_POST_SLUG }];
+}
+
 export async function getTopicPosts(topic: string): Promise<Post[]> {
   return (await getPublishedPosts()).filter((p) => p.topics.includes(topic));
 }

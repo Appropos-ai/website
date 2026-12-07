@@ -1,4 +1,4 @@
-import { getPost, getPublishedPosts } from "@/lib/blog";
+import { getPost, postStaticParams } from "@/lib/blog";
 import { getTopic } from "@/lib/blog-topics";
 import { shareCard } from "@/lib/share-card";
 
@@ -6,8 +6,8 @@ import { shareCard } from "@/lib/share-card";
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
-export async function generateStaticParams() {
-  return (await getPublishedPosts()).map((p) => ({ slug: p.slug }));
+export function generateStaticParams() {
+  return postStaticParams();
 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
