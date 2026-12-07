@@ -65,6 +65,13 @@ duplicates a post), stop and say why rather than writing a weaker post.
    comparisons as tables. 600–1,200 words. 2–3 internal links with descriptive anchors (another
    post, a topic hub, `/#services`), trailing slashes, and only to published pages. **No CTA in
    the body**: the page adds the one "Book a call" block itself.
+
+   **Glossary** (`src/content/glossary.json`, rules under "Glossary" in the content guide):
+   - You may link a technical term's first mention to `/glossary/#<slug>` when the glossary
+     has it (these don't count toward the 2–3 internal links).
+   - If the post introduces an AI term the glossary lacks, add an entry in the same change.
+   - If the post is the deeper explanation of a glossary term, set that entry's `relatedPost`
+     to the post's slug.
 5. **Run the Part A checklist** (the standard's "Before publishing" list) item by item and fix
    what fails. Count the title and description lengths rather than estimating.
 6. **Update the bank row** in `docs/seo-question-bank.md` in the same change: status
@@ -82,7 +89,7 @@ duplicates a post), stop and say why rather than writing a weaker post.
      cowboy.
 8. **Revising an existing post:** keep the slug and `publishDate`. Set `updatedDate` to today
    only for a material change (new facts, a new section, a changed figure), never for a typo.
-9. **Commit** the MDX and the bank change together, by explicit path, with a subject like
+9. **Commit** the MDX, the bank change and any glossary change together, by explicit path, with a subject like
    `Add blog post: <question>` and, from a work item, a `Part of #<N>` line.
 
 Report: the question answered and its bank row, the slug and publish date, every outside fact

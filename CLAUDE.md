@@ -21,9 +21,11 @@ Instructions for Claude Code sessions (and cowboy's pipeline stages) working on
   The Turnstile site key is a public constant in `Contact.tsx`.
 - Pages: `src/app/page.tsx` (landing, built from `src/components/sections/*`),
   `src/app/book/` (booking embed), the blog under `src/app/blog/` and the author page
-  `src/app/about/jeff-pelton/` (see **Blog** below), the local page `src/app/coeur-dalene/`
-  and the events calendar `src/app/events/` (see **Events** below). Root layout and metadata
-  in `src/app/layout.tsx`.
+  `src/app/about/jeff-pelton/` (see **Blog** below), the local page `src/app/coeur-dalene/`,
+  the events calendar `src/app/events/` (see **Events** below) and the AI glossary
+  `src/app/glossary/` (data `src/content/glossary.json`, validated by `src/lib/glossary.ts`;
+  rules under "Glossary" in `docs/content-guide.md`). Root layout and metadata in
+  `src/app/layout.tsx`.
 - Analytics: Umami (`https://s.wefav.com/js/site.js`, website id in `layout.tsx`);
   the contact form fires `contact-submit` events. Keep the snippet intact.
 

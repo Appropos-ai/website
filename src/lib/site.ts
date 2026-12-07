@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { BLOG_TOPICS } from "@/lib/blog-topics";
 import type { EventGroup, LocalEvent } from "@/lib/events";
-import { EVENTS_PATH, LOCAL_PATH } from "@/lib/paths";
+import type { GlossaryTerm } from "@/lib/glossary";
+import { EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH } from "@/lib/paths";
 
 // Canonical site origin. Used by metadataBase (layout.tsx), robots.ts and sitemap.ts.
 export const SITE_URL = "https://appropos.ai";
@@ -89,7 +90,7 @@ export const SAME_AS = {
 
 // The local page's path lives in paths.ts (no imports) so blog-topics.ts can use it
 // without a cycle; it's re-exported here for everything else.
-export { EVENTS_PATH, LOCAL_PATH } from "@/lib/paths";
+export { EVENTS_PATH, GLOSSARY_PATH, LOCAL_PATH } from "@/lib/paths";
 
 // Where Appropos works in person. The local page's service-area sentence and the
 // Organization's `areaServed` both read this list, so they can't drift apart. Remote
@@ -424,6 +425,48 @@ export function eventsPageJsonLd(page: {
     breadcrumbJsonLd(EVENTS_PATH, [
       { name: "Home", path: "/" },
       { name: "Events", path: EVENTS_PATH },
+    ]),
+  ];
+}
+
+// The glossary page: a CollectionPage whose main entity is a DefinedTermSet holding one
+// DefinedTerm per entry, each with the same anchor (@id) and definition as the visible page.
+export function glossaryPageJsonLd(page: { name: string; description: string; terms: GlossaryTerm[] }): JsonLdNode[] {
+  const url = `${SITE_URL}${GLOSSARY_PATH}`;
+  const setId = `${url}#terms`;
+  return [
+    {
+      "@type": "CollectionPage",
+      "@id": url,
+      url,
+      name: page.name,
+      description: page.description,
+      isPartOf: { "@id": WEBSITE_ID },
+      publisher: { "@id": ORG_ID },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      inLanguage: "en-US",
+      mainEntity: { "@id": setId },
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": setId,
+      name: "AI glossary: plain-English definitions",
+      url,
+      publisher: { "@id": ORG_ID },
+      inLanguage: "en-US",
+      hasDefinedTerm: page.terms.map((t) => ({
+        "@type": "DefinedTerm",
+        "@id": `${url}#${t.slug}`,
+        name: t.term,
+        description: t.definition,
+        termCode: t.slug,
+        url: `${url}#${t.slug}`,
+        inDefinedTermSet: { "@id": setId },
+      })),
+    },
+    breadcrumbJsonLd(GLOSSARY_PATH, [
+      { name: "Home", path: "/" },
+      { name: "Glossary", path: GLOSSARY_PATH },
     ]),
   ];
 }

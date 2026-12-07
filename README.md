@@ -132,6 +132,14 @@ event to Past once it has ended. A weekly run keeps it current following `docs/e
 which holds the sources, the rules (organizer-confirmed only, never a guessed date) and the
 run's prompt.
 
+## Glossary
+
+`/glossary/` is a plain-English AI glossary: one page, an A–Z jump list and an anchor per term
+(`/glossary/#rag`). The data is `src/content/glossary.json`; the build validates it (unique
+slugs and terms, a definition that starts with the term, a `relatedPost` that exists) and
+emits the visible entries and the `DefinedTermSet` JSON-LD from the same data. Rules for adding
+terms are in `docs/content-guide.md` ("Glossary").
+
 ## Analytics
 
 Umami (self-hosted at `https://s.wefav.com`). The tracking snippet and website id are in
