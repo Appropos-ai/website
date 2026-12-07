@@ -1,8 +1,8 @@
 import { LOCAL_PATH } from "@/lib/paths";
 
 // The blog's topic registry: the only taxonomy. Each topic gets a hub page at
-// /blog/topics/<slug>/, and this order is the order hubs appear in on the blog index,
-// on posts and in the footer. A post's `topics` frontmatter must use these slugs, and
+// /blog/topics/<slug>/, and this order is the order hubs appear in on the blog index
+// and on posts. A post's `topics` frontmatter must use these slugs, and
 // the build fails on any other value (src/lib/blog.ts).
 //
 // `intro` is the hub's answer-first opening paragraph: true, plain, no claims about
