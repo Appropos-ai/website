@@ -28,8 +28,9 @@ duplicates a post), stop and say why rather than writing a weaker post.
    `~/aws-jeffshouse/guides/seo-aeo-content.md` (or load the `seo-aeo-content` skill). Read
    `src/content/blog/what-is-an-ai-agent.mdx` as the reference post. Check the post's hub
    against "What we cover", and follow its hub rules: the industry guardrails for an
-   `ai-small-business` post, the comparison rule for an `ai-models` post, the
-   marketing-services rule for an `ai-content` or `ai-growth` post.
+   `ai-small-business` post, the "Tool and model facts" rule for every `ai-models` post
+   (not only comparisons), the marketing-services rule for an `ai-content` or `ai-growth`
+   post.
 2. **Pin the one question and dedupe it (Rule 2).** Find its row in
    `docs/seo-question-bank.md`. Then check that no published post already answers it:
    `ls src/content/blog/`, and `grep -ril "<2–3 key words>" src/content/blog/` for each
