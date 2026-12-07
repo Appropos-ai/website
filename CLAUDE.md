@@ -87,8 +87,8 @@ and screenshot the affected page in a headless browser.
 - **Build-time routes** (force-static route handlers, allowed under static export like
   `robots.ts`): `/blog/rss.xml` and the 1200×630 share cards, `card.png/route.tsx` next to
   each page, rendered with `next/og` from `src/lib/share-card.tsx`. Posts and hubs add
-  themselves to `sitemap.ts` with `lastmod` from frontmatter; only hand-written pages go in
-  `PATHS`.
+  themselves to `sitemap.ts` with `lastmod` from frontmatter (a hub also from the git date of
+  its own text); only hand-written pages go in `PATHS`.
 - Never rename a published post's file: the slug is the URL and the site has no redirects.
 
 ## Forge

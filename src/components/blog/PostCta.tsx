@@ -2,7 +2,8 @@ import Link from "next/link";
 import { CalendarDays } from "lucide-react";
 import { BUSINESS } from "@/lib/site";
 
-// The one call to action on a post: "Book a call" → /book/ (docs/content-guide.md).
+// The one call to action on a post or the Coeur d'Alene page: "Book a call" → /book/
+// (docs/content-guide.md).
 export default function PostCta() {
   return (
     <aside className="mt-16 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/15 via-secondary/10 to-transparent p-8 text-center">

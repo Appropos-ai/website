@@ -134,7 +134,8 @@ breadcrumbs) from builders in `site.ts`.
 
 `robots.txt` and `sitemap.xml` are generated at build time from `src/app/robots.ts` (allow-all
 plus named search and AI crawlers) and `src/app/sitemap.ts`. Blog posts and hubs are added automatically, dated by
-`updatedDate ?? publishDate`. When you add any other page, add its path to `PATHS` in
+`updatedDate ?? publishDate` (a hub by its newest post, or by the last commit to
+`blog-topics.ts` or the hub page if that is later). When you add any other page, add its path to `PATHS` in
 `sitemap.ts`, and to `PAGE_SOURCES` if its source isn't just
 `src/app/<path>/page.tsx`. Each `<lastmod>` is the date of the last git commit that touched
 those sources. Cloudflare Pages clones shallow, so `npm run build` first fetches the full

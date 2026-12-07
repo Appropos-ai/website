@@ -84,6 +84,28 @@ export const SAME_AS = {
   x: "https://x.com/appropos_ai",
 } as const;
 
+// The local page (src/app/coeur-dalene/): the one page that owns local searches. Nearby
+// towns are named on it, never given pages of their own (docs/content-guide.md).
+export const LOCAL_PATH = "/coeur-dalene/";
+
+// Where Appropos works in person. The local page's service-area sentence and the
+// Organization's `areaServed` both read this list, so they can't drift apart. Remote
+// work anywhere in the US is the `Country` entry in `areaServed`.
+export const SERVICE_AREA = [
+  { name: "Coeur d'Alene", region: "ID" },
+  { name: "Post Falls", region: "ID" },
+  { name: "Hayden", region: "ID" },
+  { name: "Sandpoint", region: "ID" },
+  { name: "Spokane", region: "WA" },
+] as const;
+
+// Full state name for each SERVICE_AREA region. Typed by the regions in the list, so a
+// town in a new state fails the build until its state is named here.
+export const STATE_NAMES: Record<(typeof SERVICE_AREA)[number]["region"], string> = {
+  ID: "Idaho",
+  WA: "Washington",
+};
+
 export type JsonLdNode = { "@type": string | string[]; "@id"?: string; [key: string]: unknown };
 
 export const AUTHOR_PATH = BUSINESS.founder.path;
@@ -112,8 +134,8 @@ export const JSON_LD: { "@context": string; "@graph": JsonLdNode[] } = {
         addressCountry: BUSINESS.country,
       },
       areaServed: [
-        { "@type": "City", name: "Coeur d'Alene, ID" },
-        { "@type": "State", name: "Idaho" },
+        ...SERVICE_AREA.map((c) => ({ "@type": "City", name: `${c.name}, ${c.region}` })),
+        ...[...new Set(SERVICE_AREA.map((c) => c.region))].map((r) => ({ "@type": "State", name: STATE_NAMES[r] })),
         { "@type": "Country", name: "United States" },
       ],
       founder: { "@id": FOUNDER_ID },
@@ -138,10 +160,11 @@ export const JSON_LD: { "@context": string; "@graph": JsonLdNode[] } = {
   ],
 };
 
-// Page-level JSON-LD (blog posts, the blog index, topic hubs, the author page). Each page
-// emits its own <script> next to the root graph above and points at its nodes by @id
-// rather than repeating them. Build every node from these helpers so they stay in step
-// with the visible page. No FAQPage: a post's FAQ is visible content only.
+// Page-level JSON-LD (blog posts, the blog index, topic hubs, the author page, the
+// Coeur d'Alene page). Each page emits its own <script> next to the root graph above and
+// points at its nodes by @id rather than repeating them. Build every node from these
+// helpers so they stay in step with the visible page. No FAQPage: an FAQ is visible
+// content only.
 
 type Crumb = { name: string; path: string };
 
@@ -274,6 +297,30 @@ export function profilePageJsonLd(): JsonLdNode[] {
     breadcrumbJsonLd(AUTHOR_PATH, [
       { name: "Home", path: "/" },
       { name: BUSINESS.founder.name, path: AUTHOR_PATH },
+    ]),
+  ];
+}
+
+// The Coeur d'Alene page. The business itself is the root graph's Organization node
+// (with the service area in its `areaServed`); this page only points at it.
+export function localPageJsonLd(page: { name: string; description: string }): JsonLdNode[] {
+  const url = `${SITE_URL}${LOCAL_PATH}`;
+  return [
+    {
+      "@type": "WebPage",
+      "@id": url,
+      url,
+      name: page.name,
+      description: page.description,
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": ORG_ID },
+      mainEntity: { "@id": ORG_ID },
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+      inLanguage: "en-US",
+    },
+    breadcrumbJsonLd(LOCAL_PATH, [
+      { name: "Home", path: "/" },
+      { name: "Coeur d'Alene", path: LOCAL_PATH },
     ]),
   ];
 }
