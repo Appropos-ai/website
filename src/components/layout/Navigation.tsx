@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sparkles } from 'lucide-react';
 import { Button, Container } from '@/components/ui';
+import { EVENTS_PATH } from '@/lib/site';
 
 // Absolute hrefs so the links work from every page. On the home page, the section links
 // smooth-scroll instead of navigating (see onNavClick).
@@ -13,6 +14,7 @@ const navLinks = [
   { name: 'About', href: '/#about' },
   { name: 'Contact', href: '/#contact' },
   { name: 'Blog', href: '/blog/' },
+  { name: 'Events', href: EVENTS_PATH },
 ];
 
 export default function Navigation() {
