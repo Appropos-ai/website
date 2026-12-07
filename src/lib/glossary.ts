@@ -152,16 +152,21 @@ export function getGlossary(): GlossaryTerm[] {
   } catch (err) {
     throw new GlossaryError("", `could not be read as JSON: ${err instanceof Error ? err.message : String(err)}`);
   }
-  return validateGlossary(raw).sort((a, b) => a.term.localeCompare(b.term, "en", { sensitivity: "base" }));
+  // By heading letter first ("#" after Z, as in the page's jump list), then by name.
+  const rank = (t: GlossaryTerm) => (termLetter(t) === "#" ? 26 : termLetter(t).charCodeAt(0) - 65);
+  return validateGlossary(raw).sort(
+    (a, b) => rank(a) - rank(b) || a.term.localeCompare(b.term, "en", { sensitivity: "base" }),
+  );
 }
 
-// The A–Z heading a term files under: its first letter, upper-cased ("#" for a digit or symbol).
+// The A–Z heading a term files under: its first letter, upper-cased with any accent dropped
+// ("É" files under E), or "#" for a digit or symbol.
 export function termLetter(t: GlossaryTerm): string {
-  const c = t.term.charAt(0).toUpperCase();
+  const c = t.term.charAt(0).normalize("NFD").charAt(0).toUpperCase();
   return c >= "A" && c <= "Z" ? c : "#";
 }
 
-// Terms grouped by letter, in A–Z order.
+// Terms grouped by letter, in A–Z order with "#" last (getGlossary's order).
 export function glossaryByLetter(terms: GlossaryTerm[]): { letter: string; terms: GlossaryTerm[] }[] {
   const groups = new Map<string, GlossaryTerm[]>();
   for (const t of terms) {
