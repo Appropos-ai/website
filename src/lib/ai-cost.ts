@@ -22,6 +22,7 @@ export type AiPlan = {
 export type AiPricing = { currency: "USD"; plans: AiPlan[] };
 
 export type LineEstimate = {
+  key: string; // the plan's id; CUSTOM_LINE_KEY for the user's own subscription
   label: string;
   seats: number;
   perSeat: number;
@@ -30,6 +31,9 @@ export type LineEstimate = {
 };
 
 export const MAX_TEAM = 300;
+
+// Not kebab-case, so it can't collide with a plan id.
+export const CUSTOM_LINE_KEY = "_custom";
 
 export function planName(p: AiPlan): string {
   return `${p.product} ${p.plan}`;
@@ -50,7 +54,7 @@ export function estimatePlan(p: AiPlan, team: number, billing: Billing): LineEst
   if (used !== billing) notes.push(`Sold ${used === "annual" ? "with annual billing" : "monthly"} only.`);
   if (seats > team) notes.push(`Minimum of ${p.minSeats} seats.`);
   if (p.maxSeats !== undefined && team > p.maxSeats) notes.push(`This plan covers up to ${p.maxSeats} users.`);
-  return { label: planName(p), seats, perSeat: price, total: price * seats, notes };
+  return { key: p.id, label: planName(p), seats, perSeat: price, total: price * seats, notes };
 }
 
 // The cheapest and dearest per-seat price for one billing choice, across the plans sold

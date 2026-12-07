@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import {
   type AiPlan,
   type Billing,
+  CUSTOM_LINE_KEY,
   estimatePlan,
   formatUsd,
   type LineEstimate,
@@ -67,6 +68,7 @@ export default function AiCostEstimator({ plans }: { plans: AiPlan[] }) {
   const customValue = Number(customPrice);
   if (customOn && customPrice.trim() !== "" && Number.isFinite(customValue) && customValue > 0) {
     lines.push({
+      key: CUSTOM_LINE_KEY,
       label: customName.trim() || "Custom subscription",
       seats: team,
       perSeat: customValue,
@@ -252,7 +254,7 @@ export default function AiCostEstimator({ plans }: { plans: AiPlan[] }) {
             </p>
             <ul className="divide-y divide-border border-y border-border">
               {lines.map((l) => (
-                <li key={l.label} className="flex items-start justify-between gap-4 py-3">
+                <li key={l.key} className="flex items-start justify-between gap-4 py-3">
                   <span>
                     <span className="block font-medium">{l.label}</span>
                     <span className="block text-sm text-foreground-secondary">
