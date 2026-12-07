@@ -1,3 +1,5 @@
+import { LOCAL_PATH } from "@/lib/site";
+
 // The blog's topic registry: the only taxonomy. Each topic gets a hub page at
 // /blog/topics/<slug>/, and this order is the order hubs appear in on the blog index,
 // on posts and in the footer. A post's `topics` frontmatter must use these slugs, and
@@ -67,7 +69,7 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
     seeAlso: {
       text: "For what Appropos builds for local businesses and how to work with it, see",
       linkText: "AI and software development in Coeur d'Alene",
-      path: "/coeur-dalene/",
+      path: LOCAL_PATH,
     },
   },
 ];
