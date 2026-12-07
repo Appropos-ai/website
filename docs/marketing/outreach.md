@@ -11,9 +11,13 @@ Part E, `~/aws-jeffshouse/guides/seo-aeo-content.md`).
   already researched as a dead end, which starts at `skip` with the reason. Jeff takes or
   approves each step. An agent helping him may draft a pitch, a listing or a talk outline, but
   contacts no one and creates no account without Jeff's say-so.
-- **Rule 1 applies off-site too.** Nothing here, and nothing we send, claims a membership,
-  partnership, booking, client or result that doesn't exist yet. Facts about Appropos are the
-  ones in `docs/content-guide.md` § Facts.
+- **The house standard's Rule 1 applies off-site too** ("everything must be true, and
+  checkable", `~/aws-jeffshouse/guides/seo-aeo-content.md`). Nothing here, and nothing we send,
+  claims a membership, partnership, booking, client or result that doesn't exist yet. Facts
+  about Appropos are the ones in `docs/content-guide.md` § Facts: where they come from.
+- **Work items cited by number:** #15 is the monthly AI-visibility panel
+  (`docs/ai-visibility-panel.md`, live); #16 is the planned events calendar at
+  appropos.ai `/events/` (not built yet). Anything that depends on #16 waits until it ships.
 - **Status values:** `todo` · `asked` (date) · `in progress` · `done` (date, link) · `declined`
   · `skip` (why). When a row that produces a public placement (a listing, article, video, talk
   listing or comment) reaches `done`, add a line to the [placement log](#8-placement-log).
