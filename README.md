@@ -69,6 +69,8 @@ ProfessionalService, the founder Person, WebSite) live in `src/lib/site.ts`. The
 (`src/app/layout.tsx`) uses them for the metadata (Open Graph, Twitter) and emits the JSON-LD.
 The title uses a template, so a page that sets `title: "Foo"` renders as "Foo | Appropos". A
 client-component page sets its metadata from a sibling `layout.tsx` (see `src/app/book/`).
+A page that sets its own title builds its Open Graph and Twitter blocks with `shareMetadata()`
+from `site.ts`, which holds the share image, handles and site name.
 
 `robots.txt` and `sitemap.xml` are generated at build time from `src/app/robots.ts` (allow-all
 plus named search and AI crawlers) and `src/app/sitemap.ts`. When you add a page, add its path

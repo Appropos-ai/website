@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { BUSINESS, JSON_LD, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { BUSINESS, JSON_LD, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, shareMetadata } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,30 +37,11 @@ export const metadata: Metadata = {
   },
   // Relative to metadataBase, so each page gets its own canonical and og:url.
   alternates: { canonical: "./" },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "./",
-    siteName: SITE_NAME,
+  ...shareMetadata({
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Appropos: AI agents and custom software, built in Coeur d'Alene",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: ["/og-image.png"],
-    site: "@appropos_ai",
-    creator: "@appropos_ai",
-  },
+    imageAlt: "Appropos: AI agents and custom software, built in Coeur d'Alene",
+  }),
   icons: {
     icon: [
       { url: "/favicon.ico" },

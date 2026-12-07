@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+
 // Canonical site origin. Used by metadataBase (layout.tsx), robots.ts and sitemap.ts.
 export const SITE_URL = "https://appropos.ai";
 
@@ -9,6 +11,39 @@ export const SITE_NAME = "Appropos";
 export const SITE_TITLE = "AI Agent & Software Development in Coeur d'Alene | Appropos";
 export const SITE_DESCRIPTION =
   "Appropos builds AI agents, automation and custom web and mobile software for businesses in Coeur d'Alene, Idaho, and remotely. Founded by Jeff Pelton.";
+
+// Open Graph and Twitter for a page. A child segment's openGraph/twitter replaces the
+// root's rather than merging, so every layout that sets its own title builds both from
+// here and the share image, handles and site name stay in one place.
+export function shareMetadata({
+  title,
+  description,
+  imageAlt,
+}: {
+  title: string;
+  description: string;
+  imageAlt: string;
+}): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url: "./",
+      siteName: SITE_NAME,
+      title,
+      description,
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/og-image.png"],
+      site: "@appropos_ai",
+      creator: "@appropos_ai",
+    },
+  };
+}
 
 // Facts about the business. Only verifiable facts: a service-area business with no
 // street address, no ratings and no prices.

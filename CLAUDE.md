@@ -39,8 +39,12 @@ and screenshot the affected page in a headless browser.
 - Small, focused changes; imperative, sentence-case commit subjects.
 - Don't add dependencies without a reason stated in the plan.
 - Keep it static-export-safe: no server actions, no route handlers, no runtime-only APIs.
-- SEO metadata lives in `src/app/layout.tsx` (Open Graph, Twitter). Keep it consistent with
-  any page you add.
+- SEO metadata: site facts, the home title/description, the JSON-LD graph and
+  `shareMetadata()` (Open Graph + Twitter: share image, handles, site name) live in
+  `src/lib/site.ts`; `src/app/layout.tsx` applies them. A page with its own title sets
+  metadata in its segment (a sibling `layout.tsx` for client pages, as in `src/app/book/`)
+  and builds openGraph/twitter with `shareMetadata()`, since child objects replace the
+  root's. Add the page to `PATHS` in `src/app/sitemap.ts`.
 
 ## Forge
 
