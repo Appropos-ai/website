@@ -6,7 +6,9 @@
 // 1. Snapshot the live sitemap and check whether the key file is live yet.
 // 2. Wait for this commit's "Cloudflare Pages" check run to finish (needs GITHUB_TOKEN,
 //    GITHUB_REPOSITORY, GITHUB_SHA; skipped when they are missing, e.g. locally).
-// 3. Re-fetch the sitemap and diff <loc>/<lastmod> against the snapshot (removed URLs count).
+// 3. Re-fetch the sitemap and diff <loc>/<lastmod> against the snapshot (removed URLs count),
+//    plus every URL whose lastmod is from the day before the previous commit on, in case
+//    the deploy went live before the snapshot.
 // 4. POST the new, changed or removed URLs to IndexNow.
 //
 // Every sitemap URL is submitted instead when the key file was not live before the deploy
@@ -130,8 +132,9 @@ async function waitForDeploy() {
   return "timeout";
 }
 
-// The previous master commit's date, for the race where the deploy finished before the
-// snapshot was taken (the snapshot is then already the new sitemap).
+// The previous master commit's date, for the race where the deploy went live before the
+// snapshot was taken (the snapshot is then already the new sitemap). Undefined when
+// BEFORE_SHA is missing, all zeros or unreadable (a force-push, an API error).
 async function beforeDate() {
   if (!BEFORE_SHA || /^0+$/.test(BEFORE_SHA)) return undefined;
   try {
@@ -215,15 +218,34 @@ async function main() {
     // recrawls them and drops the 404 or noindex page.
     urls.push(...[...before.keys()].filter((loc) => !after.has(loc)));
     reason = "new, changed or removed in the sitemap";
-    const since = snapshotIsStale ? await beforeDate() : undefined;
+    // The snapshot can already be the new sitemap: the deploy may go live before it is
+    // taken, even while the check run still reads in progress, and the diff is then empty.
+    // So always add the URLs whose lastmod falls on or after the day before the previous
+    // master commit. Day granularity because post lastmods are bare frontmatter dates and
+    // git ones carry the committer's offset; the spare day absorbs both. Resubmitting an
+    // unchanged URL is harmless.
+    const since = canWait ? await beforeDate() : undefined;
     if (since) {
-      // The snapshot was taken after the deploy, so the diff can miss this push's
-      // changes. Add every URL whose lastmod is newer than the previous commit.
+      const day = new Date(since.getTime() - 86_400_000).toISOString().slice(0, 10);
       const recent = [...after]
-        .filter(([, lastmod]) => lastmod && new Date(lastmod) > since)
+        .filter(([, lastmod]) => lastmod && lastmod.slice(0, 10) >= day)
         .map(([loc]) => loc);
       urls = [...new Set([...urls, ...recent])];
-      reason += ` (deploy finished before the snapshot; plus lastmod after ${since.toISOString()})`;
+      reason += `, plus lastmod on or after ${day}`;
+    } else if (snapshotIsStale) {
+      [urls, reason] = [
+        [...after.keys()],
+        "deploy finished before the snapshot and the previous commit's date is unknown: every sitemap URL",
+      ];
+      warn(
+        `the snapshot was taken after the deploy and ${BEFORE_SHA || "the previous commit"} ` +
+          "could not be read; submitting every URL",
+      );
+    } else if (canWait) {
+      warn(
+        `could not read the previous commit's date (${BEFORE_SHA || "no BEFORE_SHA"}); ` +
+          "a change the deploy made live before the snapshot would be missed",
+      );
     }
   }
   log(`${urls.length} URL(s) to submit — ${reason}`);
