@@ -47,9 +47,12 @@ is a service-area business.
 | YouTube channel | https://www.youtube.com/ | Create when the first video is ready (section 5) | todo |
 
 **Keeping `sameAs` in step.** `SAME_AS` in `src/lib/site.ts` lists the company's own profiles.
-It is the Organization's `sameAs` in the JSON-LD and drives the footer's social links. When a
-new **company** profile goes live (LinkedIn company page, YouTube channel, Google Business
-Profile share link), add it there in a small commit. Add it only once it is public and filled
+It is the Organization's `sameAs` in the JSON-LD. The visible links are separate, hand-written
+lists that read only `SAME_AS.github` and `SAME_AS.x`: `socialLinks` in
+`src/components/layout/Footer.tsx` and `profiles` in `src/app/about/jeff-pelton/page.tsx`. When
+a new **company** profile goes live (LinkedIn company page, YouTube channel, Google Business
+Profile share link), add it to `SAME_AS` and to both lists (with a lucide icon) in one small
+commit; otherwise it reaches the JSON-LD but no visitor sees it. Add it only once it is public and filled
 in. Jeff's personal LinkedIn stays on the Person (`BUSINESS.founder.linkedin`), never in
 `SAME_AS`. A Wikidata item comes later and only if defensible
 (https://www.wikidata.org/wiki/Wikidata:Notability).
