@@ -77,6 +77,8 @@ export default function AiCostEstimator({ plans }: { plans: AiPlan[] }) {
     });
   }
   const monthly = lines.reduce((sum, l) => sum + l.total, 0);
+  // A ticked plan not sold with the chosen billing is priced on the one it is sold with.
+  const fallback = plans.some((p) => selected.includes(p.id) && seatPrice(p, billing).billing !== billing);
 
   const toggle = (planId: string) =>
     setSelected((s) => (s.includes(planId) ? s.filter((x) => x !== planId) : [...s, planId]));
@@ -250,7 +252,8 @@ export default function AiCostEstimator({ plans }: { plans: AiPlan[] }) {
               <span className="text-lg font-medium text-foreground-secondary"> a month</span>
             </p>
             <p className="mb-5 text-foreground-secondary">
-              {formatUsd(monthly * 12)} a year, at list price before tax, {billing === "annual" ? "billed annually" : "billed monthly"}.
+              {formatUsd(monthly * 12)} a year, at list price before tax, {billing === "annual" ? "billed annually" : "billed monthly"}
+              {fallback && " where the plan offers it (see the notes below)"}.
             </p>
             <ul className="divide-y divide-border border-y border-border">
               {lines.map((l) => (
