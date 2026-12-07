@@ -53,7 +53,8 @@ class EventsError extends Error {
 }
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const DATE_TIME_RE = /^(\d{4}-\d{2}-\d{2})T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/;
+// Hours 00–23, minutes and seconds 00–59: Date.parse would roll T24:00 over to the next day.
+const DATE_TIME_RE = /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/;
 
 // A real calendar date in YYYY-MM-DD form (2027-02-30 fails).
 function isRealDate(s: string): boolean {
