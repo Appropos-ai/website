@@ -162,7 +162,13 @@ function validateTool(o: unknown, i: number, plans: Map<string, ToolPrice>): Too
     const f = fact(w, t.freeTier, ["name", "businessData", "suite?"]);
     if (typeof f.businessData !== "boolean") throw new PicksError(w, "`businessData` must be true or false");
     const free: FreeTier = { ...pickFact(f), name: str(w, "name", f.name), businessData: f.businessData };
-    if (f.suite !== undefined) free.suite = oneOf(w, "suite", f.suite, PAID_SUITES);
+    if (f.suite !== undefined) {
+      free.suite = oneOf(w, "suite", f.suite, PAID_SUITES);
+      // A suite-only free tier belongs to a tool of that suite.
+      if (free.suite !== tool.suite) {
+        throw new PicksError(w, `\`suite\` must match the tool's own \`suite\` (got ${free.suite}, tool has ${tool.suite ?? "none"})`);
+      }
+    }
     tool.freeTier = free;
   }
   if (t.regulated !== undefined) tool.regulated = pickFact(fact(`${at} regulated`, t.regulated));
