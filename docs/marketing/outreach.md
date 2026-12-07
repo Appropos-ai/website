@@ -7,7 +7,8 @@ Part E, `~/aws-jeffshouse/guides/seo-aeo-content.md`).
 
 **How to use it**
 
-- This doc is a plan, not a record of things done. Every row starts at `todo`. Jeff takes or
+- This doc is a plan, not a record of things done. Every row starts at `todo`, except a row
+  already researched as a dead end, which starts at `skip` with the reason. Jeff takes or
   approves each step. An agent helping him may draft a pitch, a listing or a talk outline, but
   contacts no one and creates no account without Jeff's say-so.
 - **Rule 1 applies off-site too.** Nothing here, and nothing we send, claims a membership,
@@ -128,7 +129,7 @@ or data we actually collected.
 | Journal of Business (Spokane) | https://www.spokanejournal.com/contactus · newsroom: https://www.spokanejournal.com/Newsroom · events: https://www.spokanejournal.com/events | Editor: local data or a story on AI use by Inland Northwest small businesses. Events listing for the meetup | todo |
 | Spokesman-Review business desk | https://www.spokesman.com/staff/business-division/ · newsletters: https://www.spokesman.com/newsletters/ | Business reporters: the local data angle | todo |
 | Spokane Public Radio (regional news) | https://www.spokanepublicradio.org/contact-us · https://www.spokanepublicradio.org/regional-news | A regional-news story or interview on small businesses and AI, if there is a data hook | todo |
-| KVNI (Coeur d'Alene AM radio) | — | The Coeur d'Alene Press reported on 2026-11-01 (https://cdapress.com/news/2026/nov/01/end-of-a-local-radio-era/) that KVNI's local news programming ended. Check before pitching | skip (no local news desk) |
+| KVNI (Coeur d'Alene AM radio) | — | The Coeur d'Alene Press reported on 2026-11-01 (https://cdapress.com/news/2026/nov/01/end-of-a-local-radio-era/) that KVNI's local news programming ended. Revisit only if a local news desk returns | skip (no local news desk) |
 | Chamber and GSI newsletters | https://cdachamber.com/contact/ · https://greaterspokane.org/newsletter-sign-up/ | Ask whether they list member or community events (only after joining, if membership is required) | todo |
 
 **Pitch angles**
