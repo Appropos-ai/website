@@ -140,6 +140,17 @@ slugs and terms, a definition that starts with the term, a `relatedPost` that ex
 emits the visible entries and the `DefinedTermSet` JSON-LD from the same data. Rules for adding
 terms are in `docs/content-guide.md` ("Glossary").
 
+## Free tools
+
+`/tools/` lists free interactive tools (registry: `src/lib/tools.ts`). The first is the AI cost
+estimator, `/tools/ai-cost-estimator/`: a visitor picks a team size, the AI business plans
+they're considering (ChatGPT Business, Claude Team, Microsoft 365 Copilot Business, or a custom
+line) and billing, and gets a monthly and yearly cost from published list prices. It runs
+entirely in the browser. The prices are `src/content/ai-pricing.json`, each with its source URL
+and checked-on date; the build validates them, and the page's pricing table, answer and FAQ are
+server-rendered from the same data. Rules for re-checking prices are in `docs/content-guide.md`
+("Free tools").
+
 ## Analytics
 
 Umami (self-hosted at `https://s.wefav.com`). The tracking snippet and website id are in

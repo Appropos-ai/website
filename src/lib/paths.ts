@@ -12,3 +12,7 @@ export const EVENTS_PATH = "/events/";
 // The plain-English AI glossary (src/app/glossary/, data in src/content/glossary.json).
 // Each term is an anchor on it: `${GLOSSARY_PATH}#<slug>`.
 export const GLOSSARY_PATH = "/glossary/";
+
+// The free tools index (src/app/tools/, listed in src/lib/tools.ts) and its tools.
+export const TOOLS_PATH = "/tools/";
+export const AI_COST_ESTIMATOR_PATH = "/tools/ai-cost-estimator/";

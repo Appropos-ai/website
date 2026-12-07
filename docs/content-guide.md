@@ -89,6 +89,11 @@ vocabulary too: keep its definitions and the posts in step.
   Hermes, Microsoft Muse), since several tool names are shared or ambiguous. Be fair: say what
   each tool is better at, including where a competitor beats the one you'd pick (the
   standard's Rule 1 and its comparison-page rules in "Page types that get cited").
+- **AI plan prices** (ChatGPT Business, Claude Team, Microsoft 365 Copilot Business and any
+  plan added later) live in one place, `src/content/ai-pricing.json`, the source of truth for
+  the AI cost estimator and for posts. A post that quotes one of those prices uses the figure
+  and `checkedOn` date there; if the vendor's page now says something else, update the data
+  file (see "Free tools") in the same change rather than writing a different number.
 - **Marketing-services posts (`ai-content`, `ai-growth`)** may say Appropos delivers that work
   and link `/#ai-marketing-growth`, but never invent results, clients, campaign or ad
   performance figures, rankings or follower counts.
@@ -201,6 +206,27 @@ term on one page. Per-term pages would be thin, scaled content: don't add them.
   for the same query (Rule 2).
 - **Linking:** a post may link a term's first mention to `/glossary/#<slug>`, once per term,
   and only for a term that exists. Link the post instead when one covers the term.
+
+## Free tools
+
+`/tools/` (`src/app/tools/page.tsx`) lists free interactive tools; the registry is
+`src/lib/tools.ts`. Each tool page answers its question in server-rendered text (an
+`In short:` paragraph, the data it uses, "How we calculate", an FAQ and the one CTA) so the
+static HTML works without JavaScript, and emits `WebApplication` JSON-LD
+(`toolPageJsonLd()` in `src/lib/site.ts`).
+
+- **AI cost estimator** (`/tools/ai-cost-estimator/`): its prices are
+  `src/content/ai-pricing.json`, validated at build by `src/lib/ai-pricing.ts` (a bad entry
+  fails the build). Each plan has `vendor`, `product`, `plan`, `unit` (`per user per month`),
+  `annual` and `monthly` (US dollars per user per month; `null` when not sold that way),
+  optional `minSeats`, `maxSeats` and `note`, and the required `sourceUrl` (https, the
+  vendor's own pricing page) and `checkedOn` (the date the price was read there).
+- **List prices only**, from the vendor's own page: no promotions, reseller prices or news
+  coverage. Re-check when a vendor changes its plans, and at least monthly while the page is
+  live; bump `checkedOn` only for a plan actually re-read. The page shows the latest date.
+- **No Appropos prices.** The data file holds third-party plans only. Custom automations and
+  agents are quoted after a call; the estimator explains what drives their cost and shows no
+  figure until Jeff supplies ranges.
 
 ## CTA and words to avoid
 
