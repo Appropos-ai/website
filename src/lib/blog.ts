@@ -172,22 +172,27 @@ export function buildDate(): string {
 
 let allPosts: Promise<Post[]> | undefined;
 
-// Every post on disk, validated, newest first. Memoized per build worker.
+// Every post on disk, validated, newest first. Memoized per build worker. Under
+// `next dev` the posts are re-read on every call: the dev server doesn't reload this
+// module when an .mdx file changes, so a cache would serve the old text until a restart.
 export function getAllPosts(): Promise<Post[]> {
-  allPosts ??= (async () => {
-    const files = fs.existsSync(POSTS_DIR) ? fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith(".mdx")) : [];
-    const posts = await Promise.all(files.map(loadPost));
-    const titles = new Map<string, string>();
-    for (const p of posts) {
-      const key = p.title.toLowerCase();
-      if (titles.has(key)) {
-        throw new PostError(`${p.slug}.mdx`, `title duplicates ${titles.get(key)}.mdx: titles must be unique`);
-      }
-      titles.set(key, p.slug);
-    }
-    return posts.sort((a, b) => b.publishDate.localeCompare(a.publishDate) || a.slug.localeCompare(b.slug));
-  })();
+  if (process.env.NODE_ENV !== "production") return readAllPosts();
+  allPosts ??= readAllPosts();
   return allPosts;
+}
+
+async function readAllPosts(): Promise<Post[]> {
+  const files = fs.existsSync(POSTS_DIR) ? fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith(".mdx")) : [];
+  const posts = await Promise.all(files.map(loadPost));
+  const titles = new Map<string, string>();
+  for (const p of posts) {
+    const key = p.title.toLowerCase();
+    if (titles.has(key)) {
+      throw new PostError(`${p.slug}.mdx`, `title duplicates ${titles.get(key)}.mdx: titles must be unique`);
+    }
+    titles.set(key, p.slug);
+  }
+  return posts.sort((a, b) => b.publishDate.localeCompare(a.publishDate) || a.slug.localeCompare(b.slug));
 }
 
 export function isPublished(post: PostMeta, today = buildDate()): boolean {
