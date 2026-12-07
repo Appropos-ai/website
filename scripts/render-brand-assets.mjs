@@ -12,7 +12,7 @@
 // The Geist font comes from the `next` package, so run `npm ci` first.
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -33,7 +33,14 @@ function findHeadlessShell() {
 }
 
 const CHROME = process.env.CHROME || findHeadlessShell() || "chrome-headless-shell";
-const FONT = pathToFileURL(join(ROOT, "node_modules/next/dist/next-devtools/server/font/geist-latin.woff2")).href;
+// A private path inside `next`; it can move on a `next` upgrade. A missing font would
+// fail silently in Chrome and render every asset in a fallback sans-serif, so stop here.
+const FONT_PATH = join(ROOT, "node_modules/next/dist/next-devtools/server/font/geist-latin.woff2");
+if (!existsSync(FONT_PATH)) {
+  console.error(`Geist font not found at ${FONT_PATH}.\nRun \`npm ci\` first; if it still fails, find geist-latin.woff2 under node_modules/next and update FONT_PATH.`);
+  process.exit(1);
+}
+const FONT = pathToFileURL(FONT_PATH).href;
 
 // Brand colours from src/app/globals.css.
 const BG = "#0a0a0f";
@@ -88,6 +95,7 @@ const tmp = mkdtempSync(join(tmpdir(), "appropos-assets-"));
 function render(html, width, height, out) {
   const page = join(tmp, "page.html");
   writeFileSync(page, html);
+  const started = Date.now();
   execFileSync(CHROME, [
     "--headless",
     "--disable-gpu",
@@ -99,7 +107,11 @@ function render(html, width, height, out) {
     `--window-size=${width},${height}`,
     `--screenshot=${out}`,
     pathToFileURL(page).href,
-  ], { stdio: "ignore" });
+  ], { stdio: ["ignore", "ignore", "inherit"] });
+  // Chrome can exit 0 without writing the screenshot; don't report a stale file as new.
+  if (!existsSync(out) || statSync(out).mtimeMs < started - 1000) {
+    throw new Error(`${CHROME} exited without writing ${out}`);
+  }
   console.log(`wrote ${out.replace(ROOT + "/", "")} (${width}x${height})`);
 }
 
