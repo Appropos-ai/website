@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { Github, Twitter, Linkedin, Mail } from 'lucide-react';
 import { Container } from '@/components/ui';
@@ -12,14 +13,17 @@ const socialLinks = [
   { name: 'Email Appropos', icon: Mail, href: `mailto:${BUSINESS.email}` },
 ];
 
+// Absolute hrefs so the links work from every page (smooth-scrolled on the home page).
 const footerLinks = [
-  { name: 'Services', href: '#services' },
-  { name: 'About', href: '#about' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Services', href: '/#services' },
+  { name: 'About', href: '/#about' },
+  { name: 'Contact', href: '/#contact' },
+  { name: 'Blog', href: '/blog/' },
 ];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const isHome = usePathname() === '/';
 
   return (
     <footer className="bg-background-secondary border-t border-border py-12">
@@ -28,8 +32,9 @@ export default function Footer() {
           {/* Logo and Copyright */}
           <div className="text-center md:text-left">
             <motion.a
-              href="#"
+              href="/"
               onClick={(e) => {
+                if (!isHome) return;
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
@@ -50,9 +55,10 @@ export default function Footer() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => {
-                  e.preventDefault();
-                  const element = document.querySelector(link.href);
+                  if (!isHome || !link.href.startsWith('/#')) return;
+                  const element = document.querySelector(link.href.slice(1));
                   if (element) {
+                    e.preventDefault();
                     element.scrollIntoView({ behavior: 'smooth' });
                   }
                 }}

@@ -1,14 +1,18 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sparkles } from 'lucide-react';
 import { Button, Container } from '@/components/ui';
 
+// Absolute hrefs so the links work from every page. On the home page, the section links
+// smooth-scroll instead of navigating (see onNavClick).
 const navLinks = [
-  { name: 'Services', href: '#services' },
-  { name: 'About', href: '#about' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Services', href: '/#services' },
+  { name: 'About', href: '/#about' },
+  { name: 'Contact', href: '/#contact' },
+  { name: 'Blog', href: '/blog/' },
 ];
 
 export default function Navigation() {
@@ -24,12 +28,25 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (href: string) => {
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === '/';
+
+  // On the home page, "/#section" scrolls to the section; anywhere else the link (or the
+  // router, for the Get Started button) navigates normally.
+  const onNavClick = (e: React.MouseEvent, href: string) => {
     setIsMobileMenuOpen(false);
-    const element = document.querySelector(href);
+    if (!isHome || !href.startsWith('/#')) return;
+    const element = document.querySelector(href.slice(1));
     if (element) {
+      e.preventDefault();
       element.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const goToContact = (e: React.MouseEvent) => {
+    onNavClick(e, '/#contact');
+    if (!isHome) router.push('/#contact');
   };
 
   return (
@@ -46,8 +63,9 @@ export default function Navigation() {
           <nav className="flex items-center justify-between">
             {/* Logo */}
             <motion.a
-              href="#"
+              href="/"
               onClick={(e) => {
+                if (!isHome) return;
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
@@ -73,10 +91,7 @@ export default function Navigation() {
                 <motion.a
                   key={link.name}
                   href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(link.href);
-                  }}
+                  onClick={(e) => onNavClick(e, link.href)}
                   onMouseEnter={() => setHoveredLink(link.name)}
                   onMouseLeave={() => setHoveredLink(null)}
                   className="relative px-5 py-2 text-sm font-medium tracking-wide uppercase"
@@ -119,7 +134,7 @@ export default function Navigation() {
                 <Button
                   variant="primary"
                   size="sm"
-                  onClick={() => scrollToSection('#contact')}
+                  onClick={goToContact}
                 >
                   <Sparkles size={16} className="mr-1" />
                   Get Started
@@ -187,10 +202,7 @@ export default function Navigation() {
                 <motion.a
                   key={link.name}
                   href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(link.href);
-                  }}
+                  onClick={(e) => onNavClick(e, link.href)}
                   initial={{ opacity: 0, y: 30, filter: 'blur(10px)' }}
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   exit={{ opacity: 0, y: -20 }}
@@ -210,7 +222,7 @@ export default function Navigation() {
                 <Button
                   variant="primary"
                   size="lg"
-                  onClick={() => scrollToSection('#contact')}
+                  onClick={goToContact}
                 >
                   <Sparkles size={18} className="mr-2" />
                   Get Started

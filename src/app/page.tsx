@@ -1,5 +1,6 @@
 import { Navigation, Footer } from '@/components/layout';
 import { Hero, Services, About, Contact } from '@/components/sections';
+import { LatestPosts } from '@/components/blog';
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
         <Hero />
         <Services />
         <About />
+        <LatestPosts />
         <Contact />
       </main>
       <Footer />
