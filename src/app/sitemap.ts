@@ -68,7 +68,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...PATHS.map((path) => entry(path, LISTS_POSTS.has(path) ? later(lastModified(path), newestPost) : lastModified(path))),
     // The blog index changes when a post is published or updated.
     entry("/blog/", newestPost),
-    ...BLOG_TOPICS.map((t) => entry(topicPath(t.slug), newestDate(posts.filter((p) => p.topics.includes(t.slug))))),
+    // A hub with no published posts yet is noindex (see its page), so it stays out.
+    ...BLOG_TOPICS.flatMap((t) => {
+      const topicPosts = posts.filter((p) => p.topics.includes(t.slug));
+      return topicPosts.length > 0 ? [entry(topicPath(t.slug), newestDate(topicPosts))] : [];
+    }),
     ...posts.map((p) => entry(postPath(p.slug), postLastModified(p))),
   ];
 }

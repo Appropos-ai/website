@@ -18,8 +18,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const topic = getTopic((await params).topic);
   if (!topic) return {};
+  // Until a hub has a published post it is only its intro: keep it out of search
+  // indexes (and out of the sitemap) rather than publish a thin page.
+  const empty = (await getTopicPosts(topic.slug)).length === 0;
   return {
     title: topic.title,
+    ...(empty && { robots: { index: false, follow: true } }),
     description: topic.description,
     alternates: { canonical: "./" },
     ...shareMetadata({
