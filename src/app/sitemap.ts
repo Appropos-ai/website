@@ -27,6 +27,8 @@ const PAGE_SOURCES: Record<string, string[]> = {
     "src/components/blog",
     "src/components/layout",
     "src/lib/blog-topics.ts",
+    "src/lib/blog.ts",
+    "src/lib/share-card.tsx",
     ...SHARED_SOURCES,
   ],
 };
@@ -52,6 +54,12 @@ function lastModified(path: string): string | undefined {
   const sources = PAGE_SOURCES[path] ?? [`src/app${path}page.tsx`, ...SHARED_SOURCES];
   return git(["log", "-1", "--format=%cI", "--", ...sources]) || undefined;
 }
+
+// A topic hub's hand-written parts: its intro and seeAlso (the registry) and the hub page.
+const HUB_SOURCES = ["src/lib/blog-topics.ts", "src/app/blog/topics/[topic]"];
+const hubLastModified = historyAvailable
+  ? git(["log", "-1", "--format=%cI", "--", ...HUB_SOURCES]) || undefined
+  : undefined;
 
 // Hand-written pages that list posts (LatestPosts on the home page, PostList on the
 // author page) also change when a post is published or updated.
@@ -83,10 +91,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
     // The blog index changes when a post is published or updated.
     entry("/blog/", newestPost),
-    // A hub with no published posts yet is noindex (see its page), so it stays out.
+    // A hub with no published posts yet is noindex (see its page), so it stays out. A hub
+    // changes when one of its posts does or when its own text does.
     ...BLOG_TOPICS.flatMap((t) => {
       const topicPosts = posts.filter((p) => p.topics.includes(t.slug));
-      return topicPosts.length > 0 ? [entry(topicPath(t.slug), newestDate(topicPosts))] : [];
+      return topicPosts.length > 0 ? [entry(topicPath(t.slug), later(newestDate(topicPosts), hubLastModified))] : [];
     }),
     ...posts.map((p) => entry(postPath(p.slug), postLastModified(p))),
   ];
