@@ -4,7 +4,7 @@ import { Bot, Code2, Plug } from "lucide-react";
 import { BlogShell, Breadcrumbs, Faq, JsonLd, PostCta, PostList } from "@/components/blog";
 import { getTopicPosts } from "@/lib/blog";
 import { getTopic, topicPath } from "@/lib/blog-topics";
-import { BUSINESS, LOCAL_PATH, localPageJsonLd, SERVICE_AREA, shareMetadata, SITE_NAME } from "@/lib/site";
+import { BUSINESS, LOCAL_PATH, localPageJsonLd, SERVICE_AREA, shareMetadata, SITE_NAME, STATE_NAMES } from "@/lib/site";
 import { cardPath } from "@/lib/share-card";
 
 // The one local page: it owns "AI / software developer in Coeur d'Alene" searches.
@@ -28,10 +28,15 @@ export const metadata: Metadata = {
   }),
 };
 
-// "Coeur d'Alene, Post Falls, Hayden and Sandpoint in Idaho, and Spokane, Washington"
-const idahoTowns = SERVICE_AREA.filter((c) => c.region === "ID").map((c) => c.name);
-const otherTowns = SERVICE_AREA.filter((c) => c.region !== "ID").map((c) => `${c.name}, Washington`);
-const serviceArea = `${idahoTowns.slice(0, -1).join(", ")} and ${idahoTowns.at(-1)} in Idaho, and ${otherTowns.join(", ")}`;
+// "Coeur d'Alene, Post Falls, Hayden and Sandpoint in Idaho, and Spokane in Washington":
+// one group per state, in SERVICE_AREA order, so any edit to the list still reads right.
+// en-GB lists have no serial comma, matching the site's copy; a comma separates the groups.
+const and = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" });
+const stateGroups = [...new Set(SERVICE_AREA.map((c) => c.region))].map(
+  (region) => `${and.format(SERVICE_AREA.filter((c) => c.region === region).map((c) => c.name))} in ${STATE_NAMES[region]}`,
+);
+const serviceArea =
+  stateGroups.length > 1 ? `${stateGroups.slice(0, -1).join(", ")}, and ${stateGroups.at(-1)}` : stateGroups[0];
 
 // The home page's services (src/components/sections/Services.tsx), grouped by what a
 // local business usually asks for.
@@ -113,8 +118,8 @@ export default async function CoeurDalenePage() {
         </p>
       </header>
 
-      <section aria-labelledby="services" className="mb-14">
-        <h2 id="services" className="mb-6 text-2xl font-bold md:text-3xl">
+      <section aria-labelledby="local-services" className="mb-14">
+        <h2 id="local-services" className="mb-6 text-2xl font-bold md:text-3xl">
           What does Appropos build for Coeur d&apos;Alene businesses?
         </h2>
         <ul className="space-y-4">
@@ -166,7 +171,7 @@ export default async function CoeurDalenePage() {
         </p>
       </section>
 
-      {topic && (
+      {topic && posts.length > 0 && (
         <section aria-labelledby="local-posts" className="mb-14">
           <h2 id="local-posts" className="mb-4 text-2xl font-bold md:text-3xl">
             What has Appropos written about tech in Coeur d&apos;Alene?
@@ -175,7 +180,7 @@ export default async function CoeurDalenePage() {
             The <Link href={topicPath(topic.slug)} className={linkClass}>{topic.name}</Link> topic on the blog covers
             local questions with public sources, such as where a business can get help with AI.
           </p>
-          {posts.length > 0 && <PostList posts={posts} headingLevel="h3" />}
+          <PostList posts={posts} headingLevel="h3" />
         </section>
       )}
 

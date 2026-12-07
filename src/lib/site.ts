@@ -99,6 +99,13 @@ export const SERVICE_AREA = [
   { name: "Spokane", region: "WA" },
 ] as const;
 
+// Full state name for each SERVICE_AREA region. Typed by the regions in the list, so a
+// town in a new state fails the build until its state is named here.
+export const STATE_NAMES: Record<(typeof SERVICE_AREA)[number]["region"], string> = {
+  ID: "Idaho",
+  WA: "Washington",
+};
+
 export type JsonLdNode = { "@type": string | string[]; "@id"?: string; [key: string]: unknown };
 
 export const AUTHOR_PATH = BUSINESS.founder.path;
@@ -128,7 +135,7 @@ export const JSON_LD: { "@context": string; "@graph": JsonLdNode[] } = {
       },
       areaServed: [
         ...SERVICE_AREA.map((c) => ({ "@type": "City", name: `${c.name}, ${c.region}` })),
-        { "@type": "State", name: "Idaho" },
+        ...[...new Set(SERVICE_AREA.map((c) => c.region))].map((r) => ({ "@type": "State", name: STATE_NAMES[r] })),
         { "@type": "Country", name: "United States" },
       ],
       founder: { "@id": FOUNDER_ID },

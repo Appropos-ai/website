@@ -67,8 +67,10 @@ searches such as "software developer Coeur d'Alene" or "AI consultant North Idah
   apps, integrations), worded from `Services.tsx`;
 - how a project works (intro call → scope → build → support), with **no timelines or prices**;
 - the service area as **one sentence**, built from `SERVICE_AREA` in `src/lib/site.ts`. The
-  same list is the Organization's `areaServed` in the JSON-LD, so edit it there only;
-- a link to the `coeur-dalene-tech` hub and its posts, a 3–6 item FAQ, and the one CTA.
+  same list is the Organization's `areaServed` in the JSON-LD, so edit it there only (a town
+  in a new state also needs that state in `STATE_NAMES`);
+- a link to the `coeur-dalene-tech` hub and its posts (the section is left out while the topic
+  has no published posts), a 3–6 item FAQ, and the one CTA.
 
 Rules: nearby towns (Post Falls, Hayden, Sandpoint, Spokane) are named on this page and **never
 get pages of their own**. It is a service-area business: no street address, ratings, prices,
