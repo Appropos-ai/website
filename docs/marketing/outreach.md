@@ -82,7 +82,7 @@ The events calendar (#16) draws on the same organizations; keep the names the sa
 
 ## 3. Monthly "AI for Small Business" meetup in Coeur d'Alene
 
-**Format:** free, monthly, about 45 minutes of talk then Q&A. One question per evening, answered
+**Format:** free to attend, monthly, about 45 minutes of talk then Q&A. One question per evening, answered
 plainly for owners and staff of small local businesses, with no pitch beyond one line at the end
 on who Jeff is and where the notes live. Same night each month (pick once a venue says yes).
 
@@ -103,7 +103,7 @@ slot.
 
 | Where | URL (own site) | The ask | Status |
 |---|---|---|---|
-| Meetup | https://www.meetup.com/how-to-start-a-group/ | Start the group "AI for Small Business – Coeur d'Alene" and post each month's talk | todo |
+| Meetup | https://www.meetup.com/how-to-start-a-group/ | Meetup charges organizers a subscription to run a group; check the current price on its site and decide whether it's worth it alongside the free Eventbrite listing. If yes, start the group "AI for Small Business – Coeur d'Alene" and post each month's talk | todo |
 | Eventbrite | https://www.eventbrite.com/organizer/overview/ | A free event per month | todo |
 | appropos.ai `/events/` | (#16) | List it once #16 ships and the meetup is real | todo |
 | Chamber community calendar | https://business.cdachamber.com/community-events-calendar (*bot-protected*) | Submit each date | todo |
