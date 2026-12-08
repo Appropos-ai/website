@@ -74,9 +74,9 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
-| What is ChatGPT? | gap | seed |  |
-| Is ChatGPT free? | gap | seed |  |
-| How much does ChatGPT cost? | gap | seed |  |
+| What is ChatGPT? | covered | seed | `/blog/what-is-chatgpt/` |
+| Is ChatGPT free? | phrasing | seed | `/blog/what-is-chatgpt/` (FAQ); a full post is still a gap |
+| How much does ChatGPT cost? | phrasing | seed | `/blog/what-is-chatgpt/` (FAQ: Free and the Business seat only; Go, Plus and Pro prices are not stated); a full post is still a gap |
 | What is Claude AI? | gap | seed |  |
 | Is Claude free? | gap | seed |  |
 | How much does Claude cost? | gap | seed |  |
@@ -88,7 +88,7 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | How much does Copilot for Microsoft 365 cost? | gap | seed |  |
 | What is Perplexity AI? | gap | seed |  |
 | Is Perplexity free? | gap | seed |  |
-| What can ChatGPT do? | gap | seed |  |
+| What can ChatGPT do? | phrasing | seed | `/blog/what-is-chatgpt/` (FAQ); a full post is still a gap |
 | What is Grok? | gap | seed |  |
 | Is Grok free? | gap | seed |  |
 | What is Meta AI? | gap | seed |  |
