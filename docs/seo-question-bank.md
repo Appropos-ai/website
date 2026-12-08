@@ -76,7 +76,7 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 |---|---|---|---|
 | What is ChatGPT? | covered | seed | `/blog/what-is-chatgpt/` |
 | Is ChatGPT free? | phrasing | seed | `/blog/what-is-chatgpt/` (FAQ); a full post is still a gap |
-| How much does ChatGPT cost? | phrasing | seed | `/blog/what-is-chatgpt/` (FAQ); a full post is still a gap |
+| How much does ChatGPT cost? | phrasing | seed | `/blog/what-is-chatgpt/` (FAQ: Free and the Business seat only; Go, Plus and Pro prices are not stated); a full post is still a gap |
 | What is Claude AI? | gap | seed |  |
 | Is Claude free? | gap | seed |  |
 | How much does Claude cost? | gap | seed |  |
