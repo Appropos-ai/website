@@ -308,7 +308,8 @@
       "slug": "aeo",
       "category": "marketing",
       "definition": "Answer engine optimization (AEO) is the work of making your content easy for AI assistants and AI search features to quote, cite and recommend in their answers.",
-      "context": "AEO builds on SEO: answer the question in the first sentence, keep facts checkable and make the page easy for crawlers to read."
+      "context": "AEO builds on SEO: answer the question in the first sentence, keep facts checkable and make the page easy for crawlers to read.",
+      "relatedPost": "what-is-answer-engine-optimization"
     },
     {
       "term": "Generative engine optimization (GEO)",

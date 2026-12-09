@@ -232,14 +232,17 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
-| What is answer engine optimization? | gap | seed | |
-| What is the difference between SEO and AEO? | gap | seed | |
-| How do you get your business mentioned in ChatGPT answers? | gap | seed | |
+| What is answer engine optimization? | covered | seed | `/blog/what-is-answer-engine-optimization/` |
+| What is the difference between SEO and AEO? | covered | seed | `/blog/what-is-answer-engine-optimization/` (H2) |
+| How do you get your business mentioned in ChatGPT answers? | phrasing | seed | `/blog/what-is-answer-engine-optimization/` (FAQ); a full post is still a gap |
 | Can AI run Google Ads? | gap | seed | |
 | Does AI-written content rank on Google? | gap | seed | |
 | How do you use AI for lead generation? | gap | seed | |
 | Is AI good at writing ad copy? | gap | seed | |
-| How do you measure traffic from AI search? | gap | seed | |
+| How do you measure traffic from AI search? | phrasing | seed | `/blog/what-is-answer-engine-optimization/` (FAQ); a full post is still a gap |
+| Is GEO the same as AEO? | phrasing | seed | `/blog/what-is-answer-engine-optimization/` (FAQ) |
+| Do you need llms.txt for AI search? | phrasing | seed | `/blog/what-is-answer-engine-optimization/` (FAQ) |
+| Can you block AI training but still appear in AI answers? | phrasing | seed | `/blog/what-is-answer-engine-optimization/` (FAQ) |
 
 ### Topic: AI for small businesses (`ai-small-business`)
 
