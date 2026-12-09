@@ -1,0 +1,79 @@
+---
+title: "What is answer engine optimization?"
+description: "Answer engine optimization (AEO) is making your pages easy for AI assistants and AI search to quote, cite and recommend. It builds on SEO rather than replacing it."
+publishDate: 2026-12-09
+topics: [ai-growth]
+heroAlt: "Share card reading: What is answer engine optimization?"
+faq:
+  - q: "How do you get your business mentioned in ChatGPT answers?"
+    a: "To be cited in ChatGPT search answers, a site has to let OpenAI's OAI-SearchBot crawl it; OpenAI says sites that block it \"will not be shown in ChatGPT search answers.\" Beyond that, publish clear pages that answer your customers' questions, keep your business details accurate and consistent, and remember OpenAI's own caveat: \"Placement is not guaranteed.\""
+  - q: "How do you measure traffic from AI search?"
+    a: "You measure traffic from AI search in two places: your analytics tool's referrer report, where you can look for visits that came from AI tools, and Google Search Console, which Google says shows how people find your content through AI Overviews and AI Mode. Expect small numbers, and track the trend rather than single days."
+  - q: "Is GEO the same as AEO?"
+    a: "Generative engine optimization (GEO) is another name for answer engine optimization (AEO), and the practical work is the same: clear, sourced, answer-first pages that AI tools can crawl and quote. The term GEO comes from a 2023 research paper of that name."
+  - q: "Do you need llms.txt for AI search?"
+    a: "You don't need llms.txt or special schema markup to appear in Google's AI features. Google says \"there's no special schema.org markup you need to add\" and that Google Search ignores llms.txt files. Structured data still helps search engines read your business details, so keep it accurate."
+  - q: "Can you block AI training but still appear in AI answers?"
+    a: "You can block AI training and still appear in AI search answers, because the crawlers are separate. OpenAI's GPTBot collects content that may be used to train its models and OAI-SearchBot surfaces sites in ChatGPT search, and OpenAI says \"each setting is independent of the others.\" Perplexity says its search crawler, PerplexityBot, is not used to crawl content for AI foundation models."
+---
+
+**In short:** [Answer engine optimization](/glossary/#aeo) (AEO) is the work of making your web pages easy for AI assistants and AI search features, such as ChatGPT search, Perplexity and Google's [AI Overviews](/glossary/#ai-overviews), to find, quote and cite in their answers. AEO builds on [search engine optimization](/glossary/#seo) (SEO) rather than replacing it: the page still has to be crawlable and indexed. What AEO adds is writing that puts a direct, checkable answer to a real question where a machine can lift it out.
+
+*Checked on December 9, 2026 against OpenAI's, Perplexity's and Google's own pages.*
+
+**Key takeaways**
+
+- AEO aims to get your page **cited inside an AI answer**; SEO aims to get it **ranked in a list of links**. Most of the work overlaps.
+- An [answer engine](/glossary/#answer-engine) can only cite what its crawler can read. Blocking OpenAI's or Perplexity's search crawlers keeps you out of their answers.
+- Answer engines quote **passages, not pages**: lead with the answer, use question-shaped headings and name the subject in every section.
+- Sourced facts help. A KDD 2024 research paper found such changes raised a page's visibility in AI answers by up to 40%.
+- Tricks don't. Google's spam policies now name "attempting to manipulate generative AI responses" as spam.
+
+## What is answer engine optimization?
+
+Answer engine optimization is optimizing content for answer engines: search tools that reply with a written answer, often with source links, instead of a page of ten blue links. When someone asks ChatGPT a question like "who repairs boat lifts near Coeur d'Alene?" (a made-up example) or reads an AI Overview at the top of Google, the answer is assembled from web pages. AEO is the work of making your page one of those sources.
+
+You'll also see the same work called generative engine optimization ([GEO](/glossary/#geo)), after the research paper [GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735), which was accepted to KDD 2024. The authors tested ways of rewriting web content and report that it "can boost visibility by up to 40% in generative engine responses." Its best methods were citing sources, adding quotations and adding statistics, while keyword stuffing, the paper found, offered "little to no improvement." Treat that as a direction, not a promised number.
+
+## What is the difference between SEO and AEO?
+
+Search engine optimization (SEO) and AEO share a foundation but aim at different results: SEO earns a position in a list of search results, and AEO earns a quote or citation inside an AI-written answer.
+
+| | SEO | AEO |
+|---|---|---|
+| Where you show up | A ranked list of links | Inside a written answer, as a citation or mention |
+| What the engine uses | The whole page, ranked against others | A passage it can lift out and quote |
+| What wins | Relevance, quality, links, a fast and crawlable site | All of that, plus direct answers, named subjects and sourced facts |
+| Who reads it | Google, Bing and other search engines | ChatGPT search, Perplexity, Google AI Overviews and AI Mode, and others |
+| How you measure it | Rankings, impressions and clicks | Citations, mentions and referral visits from AI tools |
+
+Google, for one, doesn't treat them as separate disciplines. Its guide [Optimizing your website for generative AI features on Google Search](https://developers.google.com/search/docs/appearance/ai-features) says "optimizing for generative AI search is optimizing for the search experience, and thus still SEO." The same guide says a page must be "indexed and eligible to be shown in Google Search with a snippet" to appear as a supporting link in its AI features.
+
+## Which answer engines does AEO cover?
+
+AEO covers any tool that answers questions from the live web and cites its sources. As of December 2026 the main ones are:
+
+- **ChatGPT search** (OpenAI). OpenAI's crawler [OAI-SearchBot](https://developers.openai.com/api/docs/bots) "is used to surface websites in search results in ChatGPT's search features," and OpenAI says "sites that are opted out of OAI-SearchBot will not be shown in ChatGPT search answers." For more on the assistant itself, see [what ChatGPT is and how businesses use it](/blog/what-is-chatgpt/).
+- **Perplexity.** Its crawler, [PerplexityBot](https://docs.perplexity.ai/guides/bots), "is designed to surface and link websites in search results on Perplexity," and Perplexity says it "is not used to crawl content for AI foundation models."
+- **Google AI Overviews and AI Mode.** These draw on Google's normal search index, so ordinary indexing comes first.
+
+Search crawlers and training crawlers are separate. OpenAI's GPTBot crawls content "that may be used in training our generative AI foundation models," and OpenAI notes that "each setting is independent of the others." A business can block training and still allow search, so it can still be cited.
+
+## How does a small business do answer engine optimization?
+
+A small business does answer engine optimization by answering its customers' real questions clearly on its own site and making sure AI crawlers can read it. In order:
+
+1. **Let the search crawlers in.** Check your `robots.txt` and any firewall or bot-blocking setting for OAI-SearchBot, PerplexityBot, Googlebot and Bingbot. OpenAI's [ChatGPT search help page](https://help.openai.com/en/articles/9237897-chatgpt-search) says: "To make a website eligible for inclusion, allow OAI-Searchbot to crawl the site."
+2. **Get indexed.** Submit a sitemap to Google Search Console and Bing Webmaster Tools, and use [IndexNow](https://www.indexnow.org/), a way to tell search engines such as Bing straight away that a page is new or changed, if your platform supports it.
+3. **Write one page per question.** List the questions customers ask before they buy. For a hypothetical septic company, that might be "How much does a septic inspection cost?" or "Do you service Post Falls?". Answer each in its first sentence or two.
+4. **Use question-shaped headings and name the subject.** An AI tool quotes a passage on its own, so for a hypothetical boat-lift company "Our boat-lift service covers Kootenai County" beats "We cover it."
+5. **Add checkable facts.** Prices you actually charge, service areas, hours and sources for any outside claim. Keep your business name, address and phone number the same everywhere.
+6. **Keep the details in visible text.** Answer engines quote what's on the page. Structured data helps search engines read your business details, but Google says "there's no special schema.org markup you need to add" for its AI features.
+
+Some things to skip: Google says "you don't need to create new machine readable files, AI text files, markup, or Markdown" to appear in its search, and that Google Search ignores llms.txt files. [Google's spam policies](https://developers.google.com/search/docs/essentials/spam-policies) also list "attempting to manipulate generative AI responses in Google Search" as spam, along with "using generative AI tools or other similar tools to generate many pages without adding value for users." Hidden instructions to AI tools and hundreds of near-identical city pages count against you.
+
+## How do you know if answer engine optimization is working?
+
+You know answer engine optimization is working when AI tools start citing your pages and sending visits, and you can check both. Ask ChatGPT, Perplexity and Google the questions your customers ask, every month or so, and note whether your site is cited. In your analytics, watch referral visits from the AI tools' domains. In Google Search Console, Google's guide says you can see "how people are finding your content through AI experiences like AI Overviews and AI Mode." OpenAI's caveat for ChatGPT search holds for every engine: "Placement is not guaranteed."
+
+Appropos does [SEO and AEO work for clients](/#ai-marketing-growth): site structure, content and structured data so search engines and AI assistants can find and cite you. The [AI growth marketing topic](/blog/topics/ai-growth/) collects more on getting found in search and AI answers.

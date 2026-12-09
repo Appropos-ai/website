@@ -308,14 +308,16 @@
       "slug": "aeo",
       "category": "marketing",
       "definition": "Answer engine optimization (AEO) is the work of making your content easy for AI assistants and AI search features to quote, cite and recommend in their answers.",
-      "context": "AEO builds on SEO: answer the question in the first sentence, keep facts checkable and make the page easy for crawlers to read."
+      "context": "AEO builds on SEO: answer the question in the first sentence, keep facts checkable and make the page easy for crawlers to read.",
+      "relatedPost": "what-is-answer-engine-optimization"
     },
     {
       "term": "Generative engine optimization (GEO)",
       "slug": "geo",
       "category": "marketing",
       "definition": "Generative engine optimization (GEO) is another name for optimizing content to be cited by generative AI search tools, and overlaps almost entirely with AEO.",
-      "context": "If an agency pitches GEO and AEO as separate services, ask what actually differs. The practical work is the same."
+      "context": "If an agency pitches GEO and AEO as separate services, ask what actually differs. The practical work is the same.",
+      "relatedPost": "what-is-answer-engine-optimization"
     },
     {
       "term": "AI Overviews",
@@ -330,7 +332,8 @@
       "slug": "answer-engine",
       "category": "marketing",
       "definition": "An answer engine is a search tool that replies with a written answer, often with sources, instead of a list of links.",
-      "context": "ChatGPT search, Perplexity and AI features in regular search engines all work this way. Customers increasingly ask them for recommendations, which is why AEO matters."
+      "context": "ChatGPT search, Perplexity and AI features in regular search engines all work this way. Customers increasingly ask them for recommendations, which is why AEO matters.",
+      "relatedPost": "what-is-answer-engine-optimization"
     },
     {
       "term": "Structured data",
