@@ -263,7 +263,7 @@ Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business 
 | How can a golf course use AI? | gap | seed | |
 | How can a ski or bike shop use AI? | gap | seed | |
 | How can a tour operator use AI? | gap | seed | |
-| What AI tools do hair salons and barbers use? | gap | seed | |
+| What AI tools do hair salons and barbers use? | covered | seed | `/blog/ai-tools-for-hair-salons-and-barbers/` |
 | How can a nail salon, spa or esthetician use AI? | gap | seed | |
 | How can a gym or fitness studio use AI? | gap | seed | |
 | How can pet groomers and boarding kennels use AI? | gap | seed | |
@@ -288,10 +288,10 @@ Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
 | How should a small business prepare for AI? | gap | seed | |
-| Is an AI receptionist worth it for a small business? | gap | seed | |
+| Is an AI receptionist worth it for a small business? | phrasing | seed | `/blog/ai-tools-for-hair-salons-and-barbers/` (FAQ, salon angle; a cross-industry post can still take it) |
 | Can AI answer my business phone? | gap | seed | |
-| Should you reply to Google reviews with AI? | gap | seed | |
-| Can AI handle appointment booking and reminders? | gap | seed | |
+| Should you reply to Google reviews with AI? | phrasing | seed | `/blog/ai-tools-for-hair-salons-and-barbers/` (FAQ, salon angle; a cross-industry post can still take it) |
+| Can AI handle appointment booking and reminders? | phrasing | seed | `/blog/ai-tools-for-hair-salons-and-barbers/` (FAQ, salon angle; a cross-industry post can still take it) |
 | How can a small business use AI for social media posts and ads on a small budget? | gap | seed | |
 | Can AI do bookkeeping for a small business? | gap | seed | |
 | How much does AI cost a small business? | gap | seed | |
