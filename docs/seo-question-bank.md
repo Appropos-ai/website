@@ -289,7 +289,7 @@ Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business 
 |---|---|---|---|
 | How should a small business prepare for AI? | gap | seed | |
 | Is an AI receptionist worth it for a small business? | phrasing | seed | `/blog/ai-tools-for-hair-salons-and-barbers/` (FAQ, salon angle; a cross-industry post can still take it) |
-| Can AI answer my business phone? | gap | seed | |
+| Can AI answer my business phone? | phrasing | seed | `/blog/ai-tools-for-hair-salons-and-barbers/` (AI receptionist section, salon angle; a cross-industry post can still take it) |
 | Should you reply to Google reviews with AI? | phrasing | seed | `/blog/ai-tools-for-hair-salons-and-barbers/` (FAQ, salon angle; a cross-industry post can still take it) |
 | Can AI handle appointment booking and reminders? | phrasing | seed | `/blog/ai-tools-for-hair-salons-and-barbers/` (FAQ, salon angle; a cross-industry post can still take it) |
 | How can a small business use AI for social media posts and ads on a small budget? | gap | seed | |
