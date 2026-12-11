@@ -315,3 +315,5 @@ Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business 
 | Is there a tech industry in Coeur d'Alene? | gap | seed | |
 | Where can you learn to code in North Idaho? | covered | seed | `/blog/learn-to-code-north-idaho/` |
 | Is there a coding bootcamp in Coeur d'Alene? | phrasing | seed | `/blog/learn-to-code-north-idaho/` (FAQ) |
+| Can you get a computer science bachelor's degree without leaving Coeur d'Alene? | phrasing | seed | `/blog/learn-to-code-north-idaho/` (FAQ) |
+| How much does an online coding course from NIC's Workforce Training Center cost? | phrasing | seed | `/blog/learn-to-code-north-idaho/` (FAQ) |
