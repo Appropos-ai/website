@@ -313,4 +313,5 @@ Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business 
 | Do you support software after it launches? | covered | seed | `/coeur-dalene/` (FAQ) |
 | Does Appropos have an office I can visit? | covered | seed | `/coeur-dalene/` (FAQ) |
 | Is there a tech industry in Coeur d'Alene? | gap | seed | |
-| Where can you learn to code in North Idaho? | gap | seed | |
+| Where can you learn to code in North Idaho? | covered | seed | `/blog/learn-to-code-north-idaho/` |
+| Is there a coding bootcamp in Coeur d'Alene? | phrasing | seed | `/blog/learn-to-code-north-idaho/` (FAQ) |
