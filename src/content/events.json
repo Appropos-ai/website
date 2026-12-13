@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-06",
+  "checkedOn": "2026-12-13",
   "groups": [
     {
       "name": "Spokane Python User Group",
@@ -9,7 +9,7 @@
       "organizer": "Spokane Python User Group",
       "url": "https://www.meetup.com/python-spokane/",
       "description": "Python, web development and open-source user group with talks, workshops and a monthly coffee-and-code for developers of any language.",
-      "sourceCheckedOn": "2026-12-06"
+      "sourceCheckedOn": "2026-12-13"
     },
     {
       "name": "Spokane .NET Users Group",
@@ -19,7 +19,7 @@
       "organizer": "Spokane .NET Users Group",
       "url": "https://www.meetup.com/spokane-net-user-group/",
       "description": ".NET developer meetup; recent talks covered agentic development and building interfaces for AI agents.",
-      "sourceCheckedOn": "2026-12-06"
+      "sourceCheckedOn": "2026-12-13"
     },
     {
       "name": "CdA Machine Learning (CdA_ML)",
@@ -29,7 +29,7 @@
       "organizer": "CdA Machine Learning",
       "url": "https://luma.com/CdA_ML",
       "description": "Hands-on AI and machine learning builders meetup, with help on attendees' own projects and occasional talks and summits.",
-      "sourceCheckedOn": "2026-12-06"
+      "sourceCheckedOn": "2026-12-13"
     },
     {
       "name": "build_CDA OpenClaw work sessions",
@@ -39,7 +39,7 @@
       "organizer": "build_CDA",
       "url": "https://luma.com/build_CDA",
       "description": "Work sessions for people building with OpenClaw AI agents: news, demos, setup help and work time.",
-      "sourceCheckedOn": "2026-12-06"
+      "sourceCheckedOn": "2026-12-13"
     },
     {
       "name": "Coeur d'Alene & Spokane WordPress Meetup",
@@ -49,7 +49,7 @@
       "organizer": "Coeur d'Alene & Spokane WordPress Meetup",
       "url": "https://www.meetup.com/coeur-dalene-wordpress-meetup/",
       "description": "Online WordPress discussion and help desk for users, developers and designers, run from Coeur d'Alene.",
-      "sourceCheckedOn": "2026-12-06"
+      "sourceCheckedOn": "2026-12-13"
     },
     {
       "name": "Spokane Tech Community",
@@ -59,7 +59,7 @@
       "organizer": "Spokane Tech Community",
       "url": "https://www.meetup.com/meetup-group-sdeepfce/",
       "description": "Group connecting Spokane-area tech workers through hangouts, project showcases and discussions.",
-      "sourceCheckedOn": "2026-12-06"
+      "sourceCheckedOn": "2026-12-13"
     },
     {
       "name": "DC509",
@@ -69,7 +69,7 @@
       "organizer": "DC509",
       "url": "https://www.meetup.com/dc-509/",
       "description": "Spokane DEF CON group for talks on hacking, network security, hardware and secure coding.",
-      "sourceCheckedOn": "2026-12-06"
+      "sourceCheckedOn": "2026-12-13"
     },
     {
       "name": "Spokane Go Users Group (SPOGO)",
@@ -79,7 +79,7 @@
       "organizer": "Spokane Go Users Group (SPOGO)",
       "url": "https://www.meetup.com/spokane-go-users-group/",
       "description": "Go and general software development user group in Spokane.",
-      "sourceCheckedOn": "2026-12-06"
+      "sourceCheckedOn": "2026-12-13"
     }
   ],
   "events": [
@@ -386,11 +386,12 @@
       "url": "https://www.eventbrite.com/e/fireside-chat-networking-with-innovateinw-and-hagadone-technologies-tickets-2005805081995",
       "cost": "free",
       "description": "Fireside chat on innovation in North Idaho, followed by networking for founders, investors and students.",
-      "sourceCheckedOn": "2026-12-06"
+      "sourceCheckedOn": "2026-12-13"
     },
     {
       "title": "AI & ML Builders Meetup",
       "start": "2026-12-16T16:00:00-08:00",
+      "end": "2026-12-16T17:30:00-08:00",
       "venue": "The Lair, Innovation Den",
       "address": "418 E Lakeside Ave",
       "city": "Coeur d'Alene",
@@ -399,7 +400,7 @@
       "url": "https://luma.com/c8rcp6sd",
       "cost": "free",
       "description": "Hands-on AI and machine learning meetup with a discovery topic and help on attendees' own projects.",
-      "sourceCheckedOn": "2026-12-06",
+      "sourceCheckedOn": "2026-12-13",
       "recurring": "CdA Machine Learning (CdA_ML)"
     },
     {
@@ -414,8 +415,23 @@
       "url": "https://luma.com/build-vdqc",
       "cost": "unknown",
       "description": "Hands-on session for people building with OpenClaw AI agents, with news, demos, setup help and work time.",
-      "sourceCheckedOn": "2026-12-06",
+      "sourceCheckedOn": "2026-12-13",
       "recurring": "build_CDA OpenClaw work sessions"
+    },
+    {
+      "title": "Modernizing Legacy .NET with AI",
+      "start": "2027-01-05T17:00:00-08:00",
+      "end": "2027-01-05T18:30:00-08:00",
+      "venue": "IntelliTect",
+      "address": "1720 W 4th Ave Unit B",
+      "city": "Spokane",
+      "online": true,
+      "organizer": "Spokane .NET Users Group",
+      "url": "https://www.meetup.com/spokane-net-user-group/events/317751614/",
+      "cost": "free",
+      "description": "Joint .NET and Python user group session, in person and online, on two Avista case studies of using AI to modernize legacy .NET applications.",
+      "sourceCheckedOn": "2026-12-13",
+      "recurring": "Spokane .NET Users Group"
     },
     {
       "title": "Coffee & Code - Spokane",
@@ -429,8 +445,93 @@
       "url": "https://www.meetup.com/python-spokane/events/317530720/",
       "cost": "free",
       "description": "Casual coffee meetup for developers of any language or level.",
-      "sourceCheckedOn": "2026-12-06",
+      "sourceCheckedOn": "2026-12-13",
       "recurring": "Spokane Python User Group"
+    },
+    {
+      "title": "Whistle While you Workflow with AI",
+      "start": "2027-01-14T16:00:00-08:00",
+      "end": "2027-01-14T18:00:00-08:00",
+      "venue": "Burbity Workspaces, Sullivan Valley Commons",
+      "address": "2818 N Sullivan Rd",
+      "city": "Spokane Valley",
+      "online": false,
+      "organizer": "Burbity Workspaces",
+      "url": "https://www.eventbrite.com/e/whistle-while-you-workflow-with-ai-tickets-2004926176164",
+      "cost": "free",
+      "description": "Hands-on session for business owners and teams, in tracks by experience level, that outlines a real AI workflow together.",
+      "sourceCheckedOn": "2026-12-13"
+    },
+    {
+      "title": "SpoQuality Monthly Meetup — January Lean Coffee",
+      "start": "2027-01-20T17:30:00-08:00",
+      "end": "2027-01-20T19:30:00-08:00",
+      "venue": "ZOLA",
+      "address": "22 W Main Ave",
+      "city": "Spokane",
+      "online": false,
+      "organizer": "SpoQuality User Group",
+      "url": "https://www.eventbrite.com/e/spoquality-monthly-meetup-january-lean-coffee-tickets-2005583318695",
+      "cost": "free",
+      "description": "Lean Coffee discussion, ages 21 and over, for QA engineers, developers and others who build software, with attendees choosing the topics.",
+      "sourceCheckedOn": "2026-12-13"
+    },
+    {
+      "title": "Coffee & Code - Spokane",
+      "start": "2027-02-01T07:00:00-08:00",
+      "end": "2027-02-01T08:00:00-08:00",
+      "venue": "Indaba Coffee",
+      "address": "1425 W Broadway Ave",
+      "city": "Spokane",
+      "online": false,
+      "organizer": "Spokane Python User Group",
+      "url": "https://www.meetup.com/python-spokane/events/frbdcvykcdbcb/",
+      "cost": "free",
+      "description": "Casual coffee meetup for developers of any language or level.",
+      "sourceCheckedOn": "2026-12-13",
+      "recurring": "Spokane Python User Group"
+    },
+    {
+      "title": "SEL NW Cyber Security Town Hall (Spokane)",
+      "start": "2027-02-18T08:00:00-08:00",
+      "end": "2027-02-18T17:00:00-08:00",
+      "venue": "1411 E Mission Ave",
+      "city": "Spokane",
+      "online": false,
+      "organizer": "SEL",
+      "url": "https://www.eventbrite.com/e/sel-nw-cyber-security-town-hall-spokane-tickets-2006077587065",
+      "cost": "free",
+      "description": "One-day seminar on operational technology network design and cybersecurity, with hands-on breakout demonstrations.",
+      "sourceCheckedOn": "2026-12-13"
+    },
+    {
+      "title": "Coffee & Code - Spokane",
+      "start": "2027-03-01T07:00:00-08:00",
+      "end": "2027-03-01T08:00:00-08:00",
+      "venue": "Indaba Coffee",
+      "address": "1425 W Broadway Ave",
+      "city": "Spokane",
+      "online": false,
+      "organizer": "Spokane Python User Group",
+      "url": "https://www.meetup.com/python-spokane/events/frbdcvykcfbcb/",
+      "cost": "free",
+      "description": "Casual coffee meetup for developers of any language or level.",
+      "sourceCheckedOn": "2026-12-13",
+      "recurring": "Spokane Python User Group"
+    },
+    {
+      "title": "NWMET 2027 Conference",
+      "start": "2027-03-08T08:00:00-08:00",
+      "end": "2027-03-12T20:00:00-08:00",
+      "venue": "The Centennial Hotel",
+      "address": "303 W North River Dr",
+      "city": "Spokane",
+      "online": false,
+      "organizer": "NWMET",
+      "url": "https://www.eventbrite.com/e/nwmet-2027-conference-tickets-1998393909980",
+      "cost": "paid",
+      "description": "Annual conference for higher-education IT, audiovisual and distance-learning professionals.",
+      "sourceCheckedOn": "2026-12-13"
     }
   ]
 }
