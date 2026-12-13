@@ -477,21 +477,6 @@
       "sourceCheckedOn": "2026-12-13"
     },
     {
-      "title": "Coffee & Code - Spokane",
-      "start": "2027-02-01T07:00:00-08:00",
-      "end": "2027-02-01T08:00:00-08:00",
-      "venue": "Indaba Coffee",
-      "address": "1425 W Broadway Ave",
-      "city": "Spokane",
-      "online": false,
-      "organizer": "Spokane Python User Group",
-      "url": "https://www.meetup.com/python-spokane/events/frbdcvykcdbcb/",
-      "cost": "free",
-      "description": "Casual coffee meetup for developers of any language or level.",
-      "sourceCheckedOn": "2026-12-13",
-      "recurring": "Spokane Python User Group"
-    },
-    {
       "title": "SEL NW Cyber Security Town Hall (Spokane)",
       "start": "2027-02-18T08:00:00-08:00",
       "end": "2027-02-18T17:00:00-08:00",
@@ -503,21 +488,6 @@
       "cost": "free",
       "description": "One-day seminar on operational technology network design and cybersecurity, with hands-on breakout demonstrations.",
       "sourceCheckedOn": "2026-12-13"
-    },
-    {
-      "title": "Coffee & Code - Spokane",
-      "start": "2027-03-01T07:00:00-08:00",
-      "end": "2027-03-01T08:00:00-08:00",
-      "venue": "Indaba Coffee",
-      "address": "1425 W Broadway Ave",
-      "city": "Spokane",
-      "online": false,
-      "organizer": "Spokane Python User Group",
-      "url": "https://www.meetup.com/python-spokane/events/frbdcvykcfbcb/",
-      "cost": "free",
-      "description": "Casual coffee meetup for developers of any language or level.",
-      "sourceCheckedOn": "2026-12-13",
-      "recurring": "Spokane Python User Group"
     },
     {
       "title": "NWMET 2027 Conference",
