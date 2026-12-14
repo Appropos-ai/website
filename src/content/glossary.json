@@ -370,7 +370,8 @@
       "slug": "workflow",
       "category": "business",
       "definition": "A workflow is a fixed sequence of steps that moves a piece of work from start to finish, such as from a new lead to a booked call.",
-      "context": "An AI workflow runs the same steps every time, possibly with a model doing one of them. That makes it more predictable and cheaper than an agent that chooses its own steps."
+      "context": "An AI workflow runs the same steps every time, possibly with a model doing one of them. That makes it more predictable and cheaper than an agent that chooses its own steps.",
+      "relatedPost": "how-to-automate-a-workflow-with-ai"
     },
     {
       "term": "API",

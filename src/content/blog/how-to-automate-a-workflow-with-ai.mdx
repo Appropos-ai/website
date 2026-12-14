@@ -1,0 +1,80 @@
+---
+title: "How do I automate a workflow with AI?"
+description: "To automate a workflow with AI, map its steps, give a language model only the steps that need judgment, start it with a trigger and have a person approve risky steps."
+publishDate: 2026-12-14
+topics: [ai-automation]
+heroAlt: "Share card reading: How do I automate a workflow with AI?"
+faq:
+  - q: "Which business processes should you automate with AI first?"
+    a: "Automate first a process that happens often, follows the same steps each time, involves reading or writing text, and has an output a person can check in a minute, such as sorting inbound requests or drafting routine replies. Leave rare, high-stakes or judgment-heavy work for later."
+  - q: "How do you make an AI workflow reliable?"
+    a: "You make an AI workflow reliable by keeping the model's job small, asking it for structured output, checking that output with plain rules before the next step, logging every run, and testing on real past cases before it goes live. Anything costly or hard to undo waits for a person's approval."
+  - q: "Do I need to know how to code to automate a workflow with AI?"
+    a: "You don't need to code to automate a simple workflow with AI: no-code tools such as Zapier and Make let you connect apps and add an AI step from a visual editor. Code becomes worth it when the workflow needs custom logic, high volume, systems those tools don't connect to, or tighter control over data."
+  - q: "Is it safe to let an AI workflow email customers?"
+    a: "An AI workflow can email customers safely once a person has approved its drafts for long enough to trust them. Until then, have the workflow draft each message and hold it for approval, and keep refunds, payments and anything legal behind a person permanently."
+---
+
+**In short:** To automate a workflow with AI, pick one repeatable task, write down its steps, and hand a language model only the steps that need judgment over text, such as reading an email or drafting a reply. Plain rules and a connecting tool (Zapier, Make, n8n or custom code) handle the rest, started by a trigger like a new email or form entry. Put a person's approval in front of anything costly or hard to undo, test on real past cases, then measure it.
+
+**Key takeaways**
+
+- An AI workflow runs **fixed steps**; the model does one or two of them, not all of them.
+- Start with **one frequent, checkable task**, not a company-wide AI project.
+- Use plain rules wherever a rule works. A model is for reading, sorting and writing text.
+- A **person approves** payments, refunds and customer messages until the workflow earns trust.
+- Test on real past cases and log every run before you widen what it does.
+
+## What does it mean to automate a workflow with AI?
+
+Automating a workflow with AI means running a business process as a fixed series of software steps in which a large language model handles the steps a person used to do by reading and judging. A [workflow](/glossary/#workflow) is the sequence of steps; [automation](/glossary/#automation) is software carrying them out; the AI part is usually one step inside, such as "read this email and pull out the order number."
+
+Anthropic, the company behind the Claude models, draws the line in its guide [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (December 2024): "Workflows are systems where LLMs and tools are orchestrated through predefined code paths." An agent, by contrast, chooses its own steps. The same guide recommends "finding the simplest solution possible, and only increasing complexity when needed", which for most small businesses means a workflow first.
+
+## How do you automate a workflow with AI, step by step?
+
+You automate a workflow with AI in seven steps, from choosing the task to measuring it:
+
+1. **Pick one task.** Choose something that happens many times a week, follows the same steps, and produces something a person can check quickly: sorting inbound requests, logging invoices, drafting routine replies.
+2. **Write down the steps as they happen today.** For each step, note what comes in, what goes out and which app it lives in (email, a form, a spreadsheet, a CRM). This list becomes the workflow.
+3. **Mark the steps that need judgment over text.** Reading a message, classifying it, extracting details or drafting a reply is the language model's job. Copying a field, checking a date or sending to a fixed address is a plain rule, which is cheaper and never guesses.
+4. **Choose the trigger and the connecting tool.** The trigger starts each run: a new email, a form submission, a row added, a time of day. The connecting tool moves data between your apps through their [APIs](/glossary/#api), and that can be a no-code tool or custom code (see the table below).
+5. **Put a person in the loop before anything irreversible.** A [human-in-the-loop](/glossary/#human-in-the-loop) step holds the work for approval: sending a customer email, issuing a refund, changing a record that matters.
+6. **Test on real past cases.** Run last month's emails or forms through the workflow and compare its output with what your team actually did. Anthropic's guide suggests adding "programmatic checks" on intermediate steps "to ensure that the process is still on track": for example, reject a draft that has no order number and send it to a person instead.
+7. **Run it, log it and measure it.** Record every run's input, the model's output and what the person approved or changed. Track time saved and corrections made, and loosen the approval step only where the corrections have stopped.
+
+## What does an AI-automated workflow look like in practice?
+
+An AI-automated workflow in practice is a short chain of ordinary steps with one or two model steps in the middle. Here is a worked example, not a client story: a small landscaping company gets quote requests through its website form.
+
+| Step | Who does it | What happens |
+|---|---|---|
+| 1. Trigger | Connecting tool | A new form entry starts the run. |
+| 2. Extract | Language model | Reads the free-text message and returns the service, property size, address and urgency as set fields. |
+| 3. Check | Rule | If any field is missing, the request goes to the owner's inbox unchanged. |
+| 4. Route | Rule | Lawn care goes to one crew lead, hardscaping to another. |
+| 5. Draft | Language model | Writes a reply that confirms the details and offers times for a site visit. |
+| 6. Approve | Person | The crew lead edits or approves the draft. |
+| 7. Send and log | Connecting tool | Sends the reply and adds a row to the job tracker. |
+
+Only steps 2 and 5 use the model. Every other step is predictable, which is why the whole thing can be tested and trusted.
+
+## Which tools can you use to automate a workflow with AI?
+
+You can automate a workflow with AI using a no-code automation platform or custom code. These three platforms are common; the facts below come from each vendor's own pages, checked on December 14, 2026.
+
+| Tool | Apps it connects (vendor's figure) | AI and approval features |
+|---|---|---|
+| [Zapier](https://zapier.com/) | 10,000+ apps | "AI by Zapier" steps; a [Human in the Loop](https://zapier.com/apps/human-in-the-loop/integrations) app that can "ask someone to approve or change data before continuing the Zap" |
+| [Make](https://www.make.com/en/integrations) | 3,000+ apps | [AI agents](https://www.make.com/en/ai-agents), which Make says are "available on all plans" |
+| [n8n](https://n8n.io/integrations/) | 2,000+ integrations | Can be [self-hosted](https://docs.n8n.io/hosting/) on your own servers; a [Wait node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.wait/) and [human approval before an AI agent runs a tool](https://docs.n8n.io/advanced-ai/human-in-the-loop-tools/) |
+
+Zapier connects the most apps of the three by its own count; n8n is the one of the three you can run on your own infrastructure, which matters when data can't leave your servers. Custom code makes sense when a workflow outgrows these tools: high volume, unusual systems, or logic too tangled for a visual editor. A head-to-head of the three is a separate question, not covered here.
+
+## When does a workflow need an AI agent instead?
+
+A workflow needs an AI agent instead only when the steps can't be written down in advance because each case takes a different path. Researching a supplier or untangling a messy billing dispute can go many ways; filing a quote request goes one way. [What an AI agent is and when a business needs one](/blog/what-is-an-ai-agent/) covers that line in detail.
+
+The practical test: if you could write the steps on a whiteboard and they'd hold for most cases, build the workflow. Handle the odd cases by sending them to a person, and only add an agent for them if they're frequent enough to matter.
+
+Appropos designs and builds [AI-automated workflows and AI agents](/#ai-agents-automation) for businesses that would rather not wire this up themselves, with a person signing off where it matters.

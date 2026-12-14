@@ -180,11 +180,11 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
-| How do I automate a workflow with AI? | gap | seed | |
+| How do I automate a workflow with AI? | covered | seed | `/blog/how-to-automate-a-workflow-with-ai/` |
 | What is the difference between AI automation and an AI agent? | gap | seed | |
 | What is human-in-the-loop AI? | gap | seed | |
-| Which business processes should you automate with AI first? | gap | seed | |
-| How do you make an AI workflow reliable? | gap | seed | |
+| Which business processes should you automate with AI first? | phrasing | seed | `/blog/how-to-automate-a-workflow-with-ai/` (FAQ); a full post is still a gap |
+| How do you make an AI workflow reliable? | phrasing | seed | `/blog/how-to-automate-a-workflow-with-ai/` (FAQ); a full post is still a gap |
 | How much does it cost to run an AI workflow? | gap | seed | |
 | Zapier vs n8n vs Make for AI automation: which should you use? | gap | seed | |
 
