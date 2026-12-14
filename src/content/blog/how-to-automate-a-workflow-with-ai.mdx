@@ -22,7 +22,7 @@ faq:
 - An AI workflow runs **fixed steps**; the model does one or two of them, not all of them.
 - Start with **one frequent, checkable task**, not a company-wide AI project.
 - Use plain rules wherever a rule works. A model is for reading, sorting and writing text.
-- A **person approves** payments, refunds and customer messages until the workflow earns trust.
+- A **person always approves** payments, refunds and anything legal; customer messages need approval until the workflow earns trust.
 - Test on real past cases and log every run before you widen what it does.
 
 ## What does it mean to automate a workflow with AI?
@@ -41,7 +41,7 @@ You automate a workflow with AI in seven steps, from choosing the task to measur
 4. **Choose the trigger and the connecting tool.** The trigger starts each run: a new email, a form submission, a row added, a time of day. The connecting tool moves data between your apps through their [APIs](/glossary/#api), and that can be a no-code tool or custom code (see the table below).
 5. **Put a person in the loop before anything irreversible.** A [human-in-the-loop](/glossary/#human-in-the-loop) step holds the work for approval: sending a customer email, issuing a refund, changing a record that matters.
 6. **Test on real past cases.** Run last month's emails or forms through the workflow and compare its output with what your team actually did. Anthropic's guide suggests adding "programmatic checks" on intermediate steps "to ensure that the process is still on track": for example, reject a draft that has no order number and send it to a person instead.
-7. **Run it, log it and measure it.** Record every run's input, the model's output and what the person approved or changed. Track time saved and corrections made, and loosen the approval step only where the corrections have stopped.
+7. **Run it, log it and measure it.** Record every run's input, the model's output and what the person approved or changed. Track time saved and corrections made. Loosen the approval step on routine customer messages only once the corrections have stopped; payments, refunds and anything legal keep a person's approval for good.
 
 ## What does an AI-automated workflow look like in practice?
 
