@@ -22,7 +22,9 @@ Collect by hand (scraping Google breaks its terms). Re-collect each head term ab
 
 **Collected so far:** none yet. Every row below is `source: seed`: drafted from the blog's
 topics, the hubs added with "What we cover" (`docs/content-guide.md`) and the AI-tool rows in
-`ai-models`, all on 2026-12-06, and not yet seen in a PAA box. When a seed question turns up in PAA, change its
+`ai-models`, most on 2026-12-06, and not yet seen in a PAA box. Later seed rows were added with
+the post that answers them (git history dates each one; for example "Can someone with no coding
+experience build an app with AI?" and "Does AI make developers faster?" on 2026-12-16). When a seed question turns up in PAA, change its
 source to `PAA <head term> (YYYY-MM-DD)` and adopt Google's exact wording.
 
 **Head terms to collect next:** "AI agent", "AI agent for small business", "custom software
@@ -199,12 +201,14 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | What is an MVP in software development? | gap | seed | |
 | Who owns the code when you hire a developer? | gap | seed | |
 | What does it cost to maintain software after launch? | gap | seed | |
-| Can AI write production-ready code? | gap | seed | |
+| Can AI write production-ready code? | covered | seed | `/blog/can-ai-write-production-ready-code/` |
 | How do you build software with AI coding tools? | gap | seed | |
 | How do you deploy an AI app to the cloud? | gap | seed | |
 | What cloud architecture does an AI-powered app need? | gap | seed | |
-| How do you maintain code written by AI? | gap | seed | |
-| Is AI-generated code secure? | gap | seed | |
+| How do you maintain code written by AI? | phrasing | seed | `/blog/can-ai-write-production-ready-code/` (FAQ); a full post is still a gap |
+| Is AI-generated code secure? | phrasing | seed | `/blog/can-ai-write-production-ready-code/` (FAQ); a full post is still a gap |
+| Can someone with no coding experience build an app with AI? | phrasing | seed | `/blog/can-ai-write-production-ready-code/` (FAQ); a full post is still a gap |
+| Does AI make developers faster? | phrasing | seed | `/blog/can-ai-write-production-ready-code/` (FAQ); a full post is still a gap |
 
 ### Topic: Web & mobile apps (`app-development`)
 

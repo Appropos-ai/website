@@ -1,0 +1,82 @@
+---
+title: "Can AI write production-ready code?"
+description: "AI can write code that ships, but not production-ready code on its own: that takes a person who reviews, tests and secures it, and someone to own it after launch."
+publishDate: 2026-12-16
+topics: [software-development]
+heroAlt: "Share card reading: Can AI write production-ready code?"
+faq:
+  - q: "Is AI-generated code secure?"
+    a: "AI-generated code is not secure by default. In Veracode's 2025 tests of over 100 language models, 45% of AI-generated code samples introduced a known class of security flaw, so AI-written code needs the same security review, dependency checks and scanning as code a person wrote."
+  - q: "How do you maintain code written by AI?"
+    a: "You maintain code written by AI the same way as any code: keep it in version control, cover it with tests, document why it works the way it does, and make sure at least one person understands it well enough to change it. Code nobody on the team understands is the costly kind to maintain, whoever wrote it."
+  - q: "Can someone with no coding experience build an app with AI?"
+    a: "Someone with no coding experience can build a working prototype with AI coding tools, and that is a good way to test an idea. Putting it in front of customers is different: login, payments, personal data and backups need someone who can judge whether the code handles them safely."
+  - q: "Does AI make developers faster?"
+    a: "Whether AI makes developers faster is still unsettled. METR's 2025 trial found experienced open-source developers took 19% longer with AI tools, and METR now says those results are out of date; in Stack Overflow's 2025 survey, 60% of developers viewed AI tools favorably, while 46% distrusted their accuracy."
+---
+
+**In short:** AI can write code that ends up in production, and 90% of technology professionals in Google's 2025 DORA survey use AI at work. But AI does not make code production-ready on its own. Production-ready means the code is reviewed, tested, secure, deployed with care and owned by someone who can fix it later, and today's AI coding tools still leave those jobs to a person.
+
+*Checked on December 16, 2026 against Anthropic's and GitHub's own documentation.*
+
+**Key takeaways**
+
+- AI coding tools write, edit and test code well, and the vendors themselves say a person must **review what they produce**.
+- AI-written code fails in predictable ways: security flaws, code that is "almost right", and code no one on the team understands.
+- In Veracode's 2025 tests, **45% of AI-generated code samples** introduced a known security flaw.
+- Production-ready is a property of the **process**, not the tool: review, tests, security scanning, staged deploys and an owner.
+- A prototype built with AI is a fine way to test an idea. Customer data, payments and logins need someone who can judge the code.
+
+## What does "production-ready code" mean?
+
+Production-ready code is code that real customers can rely on: it does what it should, fails safely when it can't, protects the data it touches and can be changed later without breaking. Whether code runs on a laptop is only the start. Here is how the work splits today between an AI coding tool and the people around it:
+
+| Part of production-ready | What AI coding tools do well | What still needs a person |
+|---|---|---|
+| Writing the feature | Draft code fast from a clear description | Decide what to build and spot a wrong requirement |
+| Tests | Write and run tests on request | Decide what must be tested and whether a passing test proves anything |
+| Security | Fix a flaw once it's pointed out | Review for flaws, check dependencies, own the risk |
+| Deployment | Write deploy scripts and configuration | Approve releases, watch them and roll back |
+| Maintenance | Explain and change existing code | Understand the system well enough to own it for years |
+
+## Can AI coding tools write code on their own?
+
+AI coding tools can now write and change code with little help, but their makers still tell you to review it. Anthropic describes [Claude Code](https://code.claude.com/docs/en/overview) as "an agentic coding tool that reads your codebase, edits files, runs commands, and integrates with your development tools," and says it can create branches and open pull requests. GitHub describes [GitHub Copilot](https://docs.github.com/en/copilot/get-started/what-is-github-copilot) as an assistant that "suggests code as you type, answers questions about a codebase, reviews your changes, and works on tasks you assign it."
+
+Both tools can work as [AI agents](/blog/what-is-an-ai-agent/) aimed at code: they choose their next step, run tools and keep going until a task is done. And both vendors put the final check on you. Anthropic's [Claude Code security page](https://code.claude.com/docs/en/security) says "You're responsible for reviewing proposed code and commands for safety before approval." GitHub's [guidance for the Copilot coding agent](https://docs.github.com/en/copilot/responsible-use/copilot-coding-agent) says "You should review all outputs generated by the agent thoroughly prior to merging."
+
+## What does the research say about AI-written code?
+
+The research says AI-written code often works but is often insecure, and that its effect on speed is still unsettled.
+
+- **Security.** Veracode tested over 100 large language models across Java, Python, C# and JavaScript. Its [2025 GenAI Code Security Report](https://www.veracode.com/blog/genai-code-security-report/) found that "45% of code samples failed security tests," that Java had a 72% failure rate, and that security "remained flat, regardless of model size or training sophistication."
+- **Trust.** In the [Stack Overflow 2025 Developer Survey](https://survey.stackoverflow.co/2025/ai), 84% of respondents use or plan to use AI tools and 60% view them favorably, down from over 70% in 2023 and 2024, yet more distrust the accuracy of AI tools (46%) than trust it (33%). Stack Overflow's [write-up of the results](https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/) says 66% of developers are "spending more time fixing 'almost-right' AI-generated code."
+- **Speed.** In a [2025 randomized trial](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), the research group METR found 16 experienced open-source developers took 19% longer on 246 real issues when they used AI tools, though they believed AI had sped them up by 20%. METR now says those results "no longer reflect the current impact of AI models," and its [February 2026 update](https://metr.org/blog/2026-02-24-uplift-update/) called the data from its newer experiment "an unreliable signal." Treat any single speed figure with care.
+- **Teams.** Google's [2025 DORA report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report), from nearly 5,000 technology professionals, found 90% use AI at work and calls AI "an amplifier, magnifying an organization's existing strengths and weaknesses." It also found AI adoption still has "a negative relationship with software delivery stability."
+
+## Where does AI-written code usually go wrong?
+
+AI-written code usually goes wrong in the parts nobody asked about. A model writes what the prompt describes, so the risks sit in what the prompt left out:
+
+- **Security gaps:** unchecked input, secrets in the code, missing permission checks. Veracode found AI tools failed to defend against cross-site scripting in 86% of relevant samples.
+- **Almost-right logic:** code that passes the obvious case and breaks on the edge case, such as a refund larger than the order or two people booking the same slot.
+- **Made-up details:** a [hallucinated](/glossary/#hallucination) library function or setting that looks plausible and doesn't exist.
+- **Code nobody owns:** a large change that works today but that no one on the team understands well enough to fix at 2 a.m.
+
+## How do you make AI-written code production-ready?
+
+You make AI-written code production-ready by putting it through the same gates as any other code, with a person at each one:
+
+1. **Write the requirement down first,** including the edge cases and what must never happen.
+2. **Keep changes small,** so a reviewer can read every line of each one.
+3. **Review every change before it merges,** with a [person in the loop](/glossary/#human-in-the-loop) who understands the system.
+4. **Require tests,** and check that they test the requirement, not just the code as written.
+5. **Run security checks:** dependency scanning, a secrets scan and a review of anything touching logins, payments or personal data.
+6. **Deploy in stages,** to a preview or test environment first, with a way to roll back.
+7. **Name an owner** who will keep the code updated and fix it after launch.
+
+## When should a small business bring in a developer?
+
+A small business should bring in a developer once AI-built software touches customers, money or personal data. Before that point, an owner building a prototype with an AI coding tool is a cheap way to learn what they actually need.
+
+The jobs in the table above are what [Appropos's software and cloud services](/#software-cloud) cover: software maintenance and support, and cloud architecture and deployment. If you're near Coeur d'Alene, [how a project with Appropos works](/coeur-dalene/) walks through the steps from the intro call to support after launch.
