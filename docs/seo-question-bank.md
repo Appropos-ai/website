@@ -199,12 +199,14 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | What is an MVP in software development? | gap | seed | |
 | Who owns the code when you hire a developer? | gap | seed | |
 | What does it cost to maintain software after launch? | gap | seed | |
-| Can AI write production-ready code? | gap | seed | |
+| Can AI write production-ready code? | covered | seed | `/blog/can-ai-write-production-ready-code/` |
 | How do you build software with AI coding tools? | gap | seed | |
 | How do you deploy an AI app to the cloud? | gap | seed | |
 | What cloud architecture does an AI-powered app need? | gap | seed | |
-| How do you maintain code written by AI? | gap | seed | |
-| Is AI-generated code secure? | gap | seed | |
+| How do you maintain code written by AI? | phrasing | seed | `/blog/can-ai-write-production-ready-code/` (FAQ); a full post is still a gap |
+| Is AI-generated code secure? | phrasing | seed | `/blog/can-ai-write-production-ready-code/` (FAQ); a full post is still a gap |
+| Can someone with no coding experience build an app with AI? | phrasing | seed | `/blog/can-ai-write-production-ready-code/` (FAQ); a full post is still a gap |
+| Does AI make developers faster? | phrasing | seed | `/blog/can-ai-write-production-ready-code/` (FAQ); a full post is still a gap |
 
 ### Topic: Web & mobile apps (`app-development`)
 
