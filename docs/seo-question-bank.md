@@ -200,7 +200,7 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | How long does it take to build custom software? | gap | seed | |
 | What is an MVP in software development? | gap | seed | |
 | Who owns the code when you hire a developer? | gap | seed | |
-| What does it cost to maintain software after launch? | gap | seed | |
+| What does it cost to maintain software after launch? | phrasing | seed | `/blog/how-much-does-it-cost-to-build-an-app/` (FAQ); a full post is still a gap |
 | Can AI write production-ready code? | covered | seed | `/blog/can-ai-write-production-ready-code/` |
 | How do you build software with AI coding tools? | gap | seed | |
 | How do you deploy an AI app to the cloud? | gap | seed | |
@@ -214,12 +214,14 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
-| How much does it cost to build an app? | gap | seed | |
-| Native vs cross-platform apps: which should you build? | gap | seed | |
-| Web app vs mobile app: which does a business need? | gap | seed | |
+| How much does it cost to build an app? | covered | seed | `/blog/how-much-does-it-cost-to-build-an-app/` |
+| Native vs cross-platform apps: which should you build? | phrasing | seed | `/blog/how-much-does-it-cost-to-build-an-app/` (FAQ); a full post is still a gap |
+| Web app vs mobile app: which does a business need? | phrasing | seed | `/blog/how-much-does-it-cost-to-build-an-app/` (FAQ); a full post is still a gap |
 | What is a progressive web app (PWA)? | gap | seed | |
 | How long does it take to get an app into the App Store? | gap | seed | |
 | React Native vs Flutter: what's the difference? | gap | seed | |
+| Can you build an app cheaper with no-code tools? | phrasing | seed | `/blog/how-much-does-it-cost-to-build-an-app/` (FAQ); a full post is still a gap |
+| Do AI coding tools make apps cheaper to build? | phrasing | seed | `/blog/how-much-does-it-cost-to-build-an-app/` (FAQ); a full post is still a gap |
 
 ### Topic: AI content & media (`ai-content`)
 
