@@ -230,7 +230,11 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | Can AI make marketing videos? | gap | seed | |
 | What is the best AI video generator for business? | gap | seed | |
 | How do you edit video with AI? | gap | seed | |
-| Can you use AI-generated images commercially? | gap | seed | |
+| Can you use AI-generated images commercially? | covered | seed | `/blog/can-you-use-ai-generated-images-commercially/` |
+| Can you copyright AI-generated images? | covered | seed | `/blog/can-you-use-ai-generated-images-commercially/` (H2) |
+| Can you use ChatGPT images for your business? | phrasing | seed | `/blog/can-you-use-ai-generated-images-commercially/` (FAQ) |
+| Can you use an AI-generated logo for your business? | phrasing | seed | `/blog/can-you-use-ai-generated-images-commercially/` (FAQ); a full post is still a gap |
+| Do you have to say that an image was made with AI? | phrasing | seed | `/blog/can-you-use-ai-generated-images-commercially/` (FAQ); a full post on disclosure rules is still a gap |
 | How do you keep AI-generated content on-brand? | gap | seed | |
 | Can AI manage your social media posting? | gap | seed | |
 
