@@ -282,7 +282,7 @@ Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business 
 | How can a landscaping or snow removal business use AI? | gap | seed | |
 | How can a cleaning business use AI? | gap | seed | |
 | How can an auto repair shop use AI? | gap | seed | |
-| How can real estate agents use AI? | gap | seed | |
+| How can real estate agents use AI? | covered | seed | `/blog/how-real-estate-agents-can-use-ai/` |
 | How can property managers use AI? | gap | seed | |
 | How can an insurance agency use AI? | gap | seed | |
 | How can accountants and bookkeepers use AI? | gap | seed | |
