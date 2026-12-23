@@ -134,8 +134,10 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | Does Gemini work with Gmail and Google Docs? | gap | seed |  |
 | Can ChatGPT read a PDF or spreadsheet? | gap | seed |  |
 | Can ChatGPT make images? | gap | seed |  |
+| Can Claude make images? | phrasing | seed | `/blog/what-is-claude-ai/` (FAQ) |
 | How do you write a good prompt for ChatGPT or Claude? | gap | seed |  |
 | Why does ChatGPT make things up? | gap | seed |  |
+| Can Claude be wrong? | phrasing | seed | `/blog/what-is-claude-ai/` (FAQ) |
 
 **Open and local models:**
 
