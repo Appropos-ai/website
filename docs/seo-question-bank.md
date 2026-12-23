@@ -79,9 +79,9 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | What is ChatGPT? | covered | seed | `/blog/what-is-chatgpt/` |
 | Is ChatGPT free? | phrasing | seed | `/blog/what-is-chatgpt/` (FAQ); a full post is still a gap |
 | How much does ChatGPT cost? | phrasing | seed | `/blog/what-is-chatgpt/` (FAQ: Free and the Business seat only; Go, Plus and Pro prices are not stated); a full post is still a gap |
-| What is Claude AI? | gap | seed |  |
-| Is Claude free? | gap | seed |  |
-| How much does Claude cost? | gap | seed |  |
+| What is Claude AI? | covered | seed | `/blog/what-is-claude-ai/` |
+| Is Claude free? | phrasing | seed | `/blog/what-is-claude-ai/` (FAQ); a full post is still a gap |
+| How much does Claude cost? | phrasing | seed | `/blog/what-is-claude-ai/` (FAQ: Free and the Team seat only; Pro, Max, Ultra and Enterprise prices are not stated); a full post is still a gap |
 | What is Google Gemini? | gap | seed |  |
 | Is Gemini free? | gap | seed |  |
 | How much does Gemini cost? | gap | seed |  |
@@ -134,8 +134,10 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | Does Gemini work with Gmail and Google Docs? | gap | seed |  |
 | Can ChatGPT read a PDF or spreadsheet? | gap | seed |  |
 | Can ChatGPT make images? | gap | seed |  |
+| Can Claude make images? | phrasing | seed | `/blog/what-is-claude-ai/` (FAQ) |
 | How do you write a good prompt for ChatGPT or Claude? | gap | seed |  |
 | Why does ChatGPT make things up? | gap | seed |  |
+| Can Claude be wrong? | phrasing | seed | `/blog/what-is-claude-ai/` (FAQ) |
 
 **Open and local models:**
 
