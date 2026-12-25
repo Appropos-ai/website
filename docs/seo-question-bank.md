@@ -325,7 +325,12 @@ Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business 
 | Who will I work with? | covered | seed | `/coeur-dalene/` (FAQ) |
 | Do you support software after it launches? | covered | seed | `/coeur-dalene/` (FAQ) |
 | Does Appropos have an office I can visit? | covered | seed | `/coeur-dalene/` (FAQ) |
-| Is there a tech industry in Coeur d'Alene? | gap | seed | |
+| Is there a tech industry in Coeur d'Alene? | covered | seed | `/blog/coeur-dalene-tech-industry/` |
+| How much do tech jobs in Coeur d'Alene pay? | covered | seed | `/blog/coeur-dalene-tech-industry/` (H2) |
+| Which tech companies are based in the Coeur d'Alene area? | covered | seed | `/blog/coeur-dalene-tech-industry/` (H2) |
+| Is Coeur d'Alene's tech sector growing? | phrasing | seed | `/blog/coeur-dalene-tech-industry/` (FAQ) |
+| Is Spokane's tech sector bigger than Coeur d'Alene's? | phrasing | seed | `/blog/coeur-dalene-tech-industry/` (FAQ) |
+| Who are the largest employers in Kootenai County? | phrasing | seed | `/blog/coeur-dalene-tech-industry/` (FAQ) |
 | Where can you learn to code in North Idaho? | covered | seed | `/blog/learn-to-code-north-idaho/` |
 | Is there a coding bootcamp in Coeur d'Alene? | phrasing | seed | `/blog/learn-to-code-north-idaho/` (FAQ) |
 | Can you get a computer science bachelor's degree without leaving Coeur d'Alene? | phrasing | seed | `/blog/learn-to-code-north-idaho/` (FAQ) |
