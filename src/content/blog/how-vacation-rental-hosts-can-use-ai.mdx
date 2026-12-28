@@ -53,14 +53,14 @@ If you have one home on one site, try the built-in features first. Host software
 
 ## How would a host set up AI guest messaging?
 
-A host can set up AI guest messaging by writing down the facts about the home, approving AI drafts for a few weeks, and only then letting routine answers send themselves at night. Here is a worked example, not a client story: take a host with two lake cabins and one cleaner.
+A host can set up AI guest messaging by writing down the facts about the home, approving AI drafts for a few weeks, sending problems to a person, and only then letting routine answers send themselves at night. Here is a worked example, not a client story: take a host with two lake cabins and one cleaner.
 
 1. **Write a fact sheet for each cabin.** Cover parking, beds, pets, Wi-Fi, heating, trash, quiet hours, and check-in and checkout times. Leave out door codes.
 2. **Load it into the tool** as its knowledge base, and add your house rules. Check what else the tool reads: Hospitable and OwnerRez say theirs also use past guest conversations and booking details, so a door code can be in there even if it isn't on your sheet.
 3. **Test it with real questions.** Paste in 20 from past stays, with names, contact details and anything personal taken out, and check how the tool's plan treats your data. Correct the fact sheet wherever the answer is wrong or missing. Then ask for the door code and the Wi-Fi password as someone who hasn't booked, and make sure it refuses.
 4. **Approve every draft at first.** This is a [human-in-the-loop](/glossary/#human-in-the-loop) step: AI writes, you send.
-5. **Allow automatic replies for routine topics after hours**, such as Wi-Fi, parking and checkout time. Early check-in stays with you, because it depends on the cleaner.
-6. **Send problems to a person.** Lockouts, leaks, no heat and complaints should ring your phone, with a backup contact when you're away.
+5. **Send problems to a person.** Lockouts, leaks, no heat and complaints should ring your phone, with a backup contact when you're away. Send a test lockout message and a test leak message after hours, and go on only if your phone rings.
+6. **Then allow automatic replies for routine topics after hours**, such as parking and checkout time, plus Wi-Fi for confirmed guests only. Early check-in stays with you, because it depends on the cleaner.
 7. **Turn requests into turnover tasks**, so "we broke a glass" reaches the cleaner before the next guest does.
 
 This is mostly a fixed workflow with AI writing one step, and the guide to [automating a workflow with AI](/blog/how-to-automate-a-workflow-with-ai/) explains how to build one. A tool that chooses its own steps, such as checking the calendar and then messaging the cleaner, is closer to an [AI agent](/blog/what-is-an-ai-agent/) and needs tighter limits.
@@ -79,7 +79,7 @@ Work out your minimum from your own costs per stay. Don't ask a general chatbot 
 
 Vacation rental hosts should not let AI decide anything that affects a guest's safety, access or money, or the host's legal duties.
 
-- **Emergencies.** Give guests a phone number that a person answers.
+- **Emergencies.** For a fire, a gas smell or a carbon monoxide alarm, guests should get outside first and then call 911, which is also [the federal advice on carbon monoxide](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center). Put that in the tool's emergency message too. For everything else urgent, give guests a phone number that a person answers.
 - **Refunds and off-site payments.** An AI reply that offers a discount to book direct could break [Airbnb's payment rules](https://www.airbnb.com/help/article/2799), which bar discounts for booking off Airbnb. Hospitable says its Inbox AI never negotiates refunds or handles payments; check what your tool does.
 - **Door codes and Wi-Fi.** Never let a tool share a code, the Wi-Fi password or the exact address before a booking is confirmed.
 - **Disability-related requests.** Airbnb's [Reasonable Adjustments Policy](https://www.airbnb.com/help/article/4238) says hosts may not refuse a specific, reasonable and attainable request made with enough notice without proposing an alternative.
