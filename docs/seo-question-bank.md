@@ -268,7 +268,11 @@ Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business 
 | How can a brewery, winery or distillery use AI? | gap | seed | |
 | How can caterers and food trucks use AI? | gap | seed | |
 | How can a hotel, inn or B&B use AI? | gap | seed | |
-| How can vacation rental hosts use AI? | gap | seed | |
+| How can vacation rental hosts use AI? | covered | seed | `/blog/how-vacation-rental-hosts-can-use-ai/` |
+| Does Airbnb have an AI assistant for hosts? | phrasing | seed | `/blog/how-vacation-rental-hosts-can-use-ai/` (FAQ) |
+| Can AI answer Airbnb and Vrbo messages automatically? | phrasing | seed | `/blog/how-vacation-rental-hosts-can-use-ai/` (FAQ) |
+| Can I use ChatGPT to write my Airbnb listing? | phrasing | seed | `/blog/how-vacation-rental-hosts-can-use-ai/` (FAQ) |
+| Can I stop Airbnb from using my data to train its AI? | phrasing | seed | `/blog/how-vacation-rental-hosts-can-use-ai/` (FAQ) |
 | How can an event or wedding venue use AI? | gap | seed | |
 | How can outdoor outfitters and guides use AI? | gap | seed | |
 | How can a boat, marina or watercraft rental business use AI? | gap | seed | |
