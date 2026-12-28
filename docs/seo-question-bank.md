@@ -268,7 +268,7 @@ Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business 
 | How can a brewery, winery or distillery use AI? | gap | seed | |
 | How can caterers and food trucks use AI? | gap | seed | |
 | How can a hotel, inn or B&B use AI? | gap | seed | |
-| How can vacation rental hosts use AI? | gap | seed | |
+| How can vacation rental hosts use AI? | covered | seed | `/blog/how-vacation-rental-hosts-can-use-ai/` |
 | How can an event or wedding venue use AI? | gap | seed | |
 | How can outdoor outfitters and guides use AI? | gap | seed | |
 | How can a boat, marina or watercraft rental business use AI? | gap | seed | |
