@@ -57,10 +57,10 @@ date) · **GSC** (a Search Console query).
 | What is the difference between an AI agent and a chatbot? | covered | seed | `/blog/what-is-an-ai-agent/` (H2) |
 | What is MCP (Model Context Protocol), and why does it matter for business software? | gap | seed | |
 | How much does it cost to build an AI agent? | gap | seed | |
-| What tasks can AI agents automate in a small business? | gap | seed | |
+| What tasks can AI agents automate in a small business? | covered | seed | `/blog/tasks-ai-agents-can-automate-in-a-small-business/` |
 | How do you keep an AI agent from making mistakes? | phrasing | seed | `/blog/what-is-an-ai-agent/` (FAQ); a full post is still a gap |
 | What is multi-agent orchestration? | gap | seed | |
-| Should a business build its own AI agent or buy one? | gap | seed | |
+| Should a business build its own AI agent or buy one? | phrasing | seed | `/blog/tasks-ai-agents-can-automate-in-a-small-business/` (FAQ); a full post is still a gap |
 | How do you orchestrate multiple AI agents? | gap | seed | |
 | What is an AI agent persona, and how do you write one? | gap | seed | |
 | What is an AI harness, and how is Claude Code different from an agent SDK? | gap | seed | |
@@ -185,7 +185,7 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
 | How do I automate a workflow with AI? | covered | seed | `/blog/how-to-automate-a-workflow-with-ai/` |
-| What is the difference between AI automation and an AI agent? | gap | seed | |
+| What is the difference between AI automation and an AI agent? | phrasing | seed | `/blog/tasks-ai-agents-can-automate-in-a-small-business/` (FAQ) |
 | What is human-in-the-loop AI? | gap | seed | |
 | Which business processes should you automate with AI first? | phrasing | seed | `/blog/how-to-automate-a-workflow-with-ai/` (FAQ); a full post is still a gap |
 | How do you make an AI workflow reliable? | phrasing | seed | `/blog/how-to-automate-a-workflow-with-ai/` (FAQ); a full post is still a gap |
@@ -310,7 +310,7 @@ Industry rows follow the guardrails in `docs/content-guide.md` ("Small-business 
 | Can AI handle appointment booking and reminders? | phrasing | seed | `/blog/ai-tools-for-hair-salons-and-barbers/` (FAQ, salon angle; a cross-industry post can still take it) |
 | Can an AI receptionist handle emergency calls? | phrasing | seed | `/blog/how-hvac-plumbing-and-electrical-contractors-can-use-ai/` (FAQ and H2, trades angle; a cross-industry post can still take it) |
 | How can a small business use AI for social media posts and ads on a small budget? | gap | seed | |
-| Can AI do bookkeeping for a small business? | gap | seed | |
+| Can AI do bookkeeping for a small business? | phrasing | seed | `/blog/tasks-ai-agents-can-automate-in-a-small-business/` (FAQ); a full post is still a gap |
 | How much does AI cost a small business? | gap | seed | |
 | Where should a small business start with AI? | gap | seed | |
 

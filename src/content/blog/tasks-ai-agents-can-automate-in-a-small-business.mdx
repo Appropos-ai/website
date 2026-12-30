@@ -1,0 +1,88 @@
+---
+title: "What tasks can AI agents automate in a small business?"
+description: "AI agents can handle small-business tasks whose steps vary: lead research, odd support requests, invoice mismatches and supplier research, with a person approving."
+publishDate: 2027-01-04
+topics: [ai-agents]
+heroAlt: "Share card reading: What tasks can AI agents automate in a small business?"
+faq:
+  - q: "Should a business build its own AI agent or buy one?"
+    a: "A business should buy an AI agent, or switch on one it already pays for, when the task lives inside a single app such as its CRM or accounting software. Building one makes sense when the task crosses several systems, follows rules particular to the business, or needs approval steps the ready-made agent doesn't offer."
+  - q: "What is the difference between AI automation and an AI agent?"
+    a: "AI automation runs steps that someone fixed in advance, sometimes with a language model doing one of them. An AI agent is given a goal and chooses its own steps as it goes, which suits varied tasks but costs more to run and is harder to test."
+  - q: "Can AI do bookkeeping for a small business?"
+    a: "AI can do much of the routine work in small-business bookkeeping, such as categorizing transactions, reading receipts and flagging mismatches. A person should still review the books, approve payments and sign off on payroll and tax filings, because the business is responsible for errors in them."
+---
+
+**In short:** AI agents can automate small-business tasks where the steps change from case to case: researching a lead, investigating an unusual support request, tracing an invoice that doesn't match, or comparing suppliers. Tasks that run the same way every time, such as appointment reminders, invoice reminders and weekly reports, need only a fixed workflow. In both cases, a person should approve anything that spends money, makes a promise to a customer or can't be undone.
+
+**Key takeaways**
+
+- Agents suit **investigating and preparing**: they gather facts from several places and hand a person something to approve.
+- Many everyday tasks need only a **fixed workflow**, which is cheaper to run and easier to test, even when a product calls it an agent.
+- Often the best setup is both: a workflow handles the routine cases and passes the odd ones to an agent.
+- Some business software lets you choose whether its agent asks first, and some doesn't. **Find out what it does without asking before you rely on it.**
+
+*Product facts checked on December 30, 2026.*
+
+## Which small-business tasks can an AI agent automate?
+
+An AI agent can take on parts of customer support, sales, bookkeeping, scheduling and purchasing, but only some of those tasks need one. An [AI agent](/blog/what-is-an-ai-agent/) picks its own steps; a workflow follows steps you set. This table is our judgment of which one fits each task:
+
+| Task | What fits | What a person approves |
+|---|---|---|
+| Sorting the shared inbox | Workflow | Nothing, if messages are only labeled and routed |
+| Answering common customer questions | Workflow | Replies, until the drafts prove reliable |
+| Investigating an unusual complaint or order problem | Agent | The reply, and any refund or credit |
+| Researching a new lead | Agent | The first email |
+| Sending routine follow-ups | Workflow | The templates and who gets them |
+| Matching invoices to purchase orders | Workflow, with an agent for mismatches | Every payment |
+| Reminding customers about overdue invoices | Workflow | Disputes, payment plans and final notices |
+| Booking and confirming appointments | Workflow | Exceptions to your booking rules |
+| Rescheduling a day when several things move | Agent | The new schedule, before customers hear |
+| Comparing suppliers for a purchase | Agent | The choice and the order |
+| Building the weekly sales report | Workflow | A quick read before it's shared |
+| Explaining why a number in the report moved | Agent | The conclusion, before anyone acts on it |
+
+## How can you tell whether a task needs an agent or a workflow?
+
+A task needs an agent when you can't write its steps down in advance, and only a workflow when you can. Overdue-invoice reminders are easy to write down: at 7 days late send one message, at 21 days send another. Working out why a customer was billed twice is not, because each thing you find decides where to look next.
+
+Anthropic, which makes the Claude models, draws the same line in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents): workflows "offer predictability and consistency for well-defined tasks, whereas agents are the better option when flexibility and model-driven decision-making are needed at scale."
+
+The product's name won't settle it, because one product can offer both. Google Workspace Studio is an example. Its [flows](https://support.google.com/workspace-studio/answer/16444479?hl=en) run set steps after a "starter" launches them, such as summarizing yesterday's unread email each morning. That is a workflow, and for a daily summary a workflow is the right choice. If your task looks like that, see [how to automate a workflow with AI](/blog/how-to-automate-a-workflow-with-ai/). Its [agents](https://support.google.com/workspace-studio/answer/18991145?hl=en), which were rolling out in beta to some Business and Enterprise plans when we checked, take on multi-step work and pause for your confirmation before actions such as sending an email.
+
+## What can the AI agents in common business software do?
+
+The AI agents in common business software can handle parts of bookkeeping, sales outreach and routine admin, and they differ in when they ask for approval. Three examples, from each vendor's own pages:
+
+| Product | Tasks the vendor describes | What it says about approval |
+|---|---|---|
+| [Intuit AI in QuickBooks Online](https://quickbooks.intuit.com/learn-support/en-us/help-article/accounting-bookkeeping/overview-agents-quickbooks-online/L9irCAtK4_US_en_US) | Bookkeeping, finding and nurturing leads, drafting payment messages to customers, running payroll, checking a sales tax return for errors | Acts "with your permission", and payroll managers are involved for "confirmations or approvals". When a bank transaction needs more context, though, it asks questions and then "updates transactions automatically". You can't turn off its AI features one at a time |
+| [HubSpot prospecting agent](https://knowledge.hubspot.com/prospecting/configure-prospecting-agent) | Writing personalized sales emails to contacts and companies | You choose: "Review emails" or "Send without review" |
+| [ChatGPT workspace agents](https://help.openai.com/en/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business) | Meeting follow-ups, routing vendor and purchasing requests, qualifying leads | Actions that change data in a connected app are set to "Always ask" by default; the builder can change that |
+
+Access depends on your plan. HubSpot's agent is [available with the Starter, Professional and Enterprise editions of Sales Hub](https://knowledge.hubspot.com/prospecting/configure-prospecting-agent), and it uses HubSpot Credits for each lead it writes to. OpenAI lists workspace agents as [generally available in ChatGPT Business, Enterprise and Edu](https://openai.com/index/introducing-workspace-agents-in-chatgpt/), with credit-based pricing since May 6, 2026, so agent use can cost more than the seat price. The QuickBooks page doesn't say which plan includes which feature, so ask before you upgrade for one. To compare what general AI plans cost for your team, use the [AI cost estimator](/tools/ai-cost-estimator/). It covers plan prices only, not credits or other charges for agent use.
+
+## What does an AI agent's work look like in a small business?
+
+An AI agent's work in a small business looks like an assistant's legwork: it chases down the facts and leaves a decision on someone's desk. Here is a worked example, not a client story. Take a small print shop that buys paper and ink from several suppliers.
+
+1. **A workflow handles the routine invoices.** It reads each supplier invoice and compares it with the purchase order. If they match, the invoice joins the list waiting for the owner's approval.
+2. **An invoice doesn't match.** The paper bill is higher than the order, so the workflow passes it to an agent.
+3. **The agent investigates.** It checks the delivery note and finds the quantity is right. It then searches the supplier's emails and finds a notice of a price increase, dated after the order was placed. With a different invoice it might have found a short delivery or a duplicate bill, and gone another way.
+4. **The agent prepares the decision.** It writes a short summary with links to the order, delivery note and email, and drafts a message asking the supplier to honor the original price.
+5. **The owner decides.** They can send the message, edit it or accept the increase. The agent can read the records but can't pay a bill or send an email.
+
+Only steps 3 and 4 need an agent. The owner can check its work by opening three documents.
+
+## Which tasks should a person keep?
+
+A person should keep the tasks where a mistake is expensive, hard to reverse or personal, even if an agent does the preparation:
+
+- **Moving money:** payments, refunds, payroll and changes to a supplier's bank details. Confirm bank changes by calling a number you already have, since a fake request can fool software as well as people.
+- **Making commitments:** quotes, contracts, discounts and delivery promises.
+- **Decisions about people:** hiring, discipline, pay and firing.
+- **Filings and advice:** tax returns, legal replies, and anything about health or safety.
+- **Upset customers:** an agent can collect the history, but a person should make the call.
+
+An agent also reads text written by strangers, and an email or web page can contain instructions meant to trick it, known as [prompt injection](/glossary/#prompt-injection). That is a good reason to enforce approval in the software's settings and permissions, not just ask for it in the agent's instructions.
