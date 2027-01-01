@@ -1,13 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { Send, Mail, CheckCircle, AlertCircle, Calendar } from 'lucide-react';
 import Link from 'next/link';
 import Script from 'next/script';
 import { Section, Button } from '@/components/ui';
-import { TURNSTILE_SCRIPT, TurnstileUnavailableError, useTurnstile } from '@/lib/useTurnstile';
+import {
+  TURNSTILE_SCRIPT,
+  TurnstileTimeoutError,
+  TurnstileUnavailableError,
+  useTurnstile,
+} from '@/lib/useTurnstile';
 
 interface FormData {
   name: string;
@@ -51,12 +56,41 @@ const VERIFICATION_UNAVAILABLE_ERROR =
 /** An error whose message is safe to show the visitor as-is. */
 class VisibleError extends Error {}
 
+/**
+ * Why a submit failed, sent with the failed `contact-submit` event. Fixed codes only:
+ * never add visitor data or raw error text.
+ */
+type FailureReason =
+  | 'turnstile-unavailable' // its script didn't load
+  | 'turnstile-timeout'
+  | 'turnstile-error'
+  | 'network' // the request got no response
+  | 'verification' // the Function rejected the token
+  | 'validation' // any other 400
+  | 'server'; // any other non-OK response
+
+// False in the static HTML and while hydrating, true once React handles the form.
+const subscribeNever = () => () => {};
+const useHydrated = () =>
+  useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  );
+
+// Cloudflare rewrites email addresses in served HTML into links that need JavaScript to
+// decode; the email_off comments stop that. JSX can't emit comments, hence the raw HTML.
+const NOSCRIPT_EMAIL_HTML =
+  '<!--email_off--><a href="mailto:contact@appropos.ai" class="text-primary underline">' +
+  'contact@appropos.ai</a><!--/email_off-->';
+
 // Public Turnstile site key (widget "appropos contact form", invisible mode).
 // NEXT_PUBLIC_TURNSTILE_SITE_KEY exists only so local runs can use Cloudflare's test key.
 const TURNSTILE_SITE_KEY =
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGjRPLIzGepT11ZD';
 
 export default function Contact() {
+  const hydrated = useHydrated();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -78,9 +112,11 @@ export default function Contact() {
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     setSubmitError(null);
+    let failureReason: FailureReason = 'turnstile-error';
     
     try {
       const turnstileToken = await getTurnstileToken();
+      failureReason = 'network';
       const response = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
         headers: {
@@ -95,10 +131,12 @@ export default function Contact() {
       });
       
       if (!response.ok) {
+        failureReason = 'server';
         // A 400 carries a specific validation message; show it, since retrying won't help.
         if (response.status === 400) {
           const body = (await response.json().catch(() => null)) as { error?: unknown } | null;
-          if (typeof body?.error === 'string' && body.error !== 'Verification failed') {
+          failureReason = body?.error === 'Verification failed' ? 'verification' : 'validation';
+          if (typeof body?.error === 'string' && failureReason === 'validation') {
             throw new VisibleError(`${body.error}.`);
           }
         }
@@ -116,8 +154,11 @@ export default function Contact() {
     } catch (error) {
       console.error('Form submission error:', error);
       
+      if (error instanceof TurnstileUnavailableError) failureReason = 'turnstile-unavailable';
+      if (error instanceof TurnstileTimeoutError) failureReason = 'turnstile-timeout';
+      
       // Track failed form submission
-      window.umami?.track('contact-submit', { success: false });
+      window.umami?.track('contact-submit', { success: false, reason: failureReason });
       
       setSubmitError(
         error instanceof VisibleError
@@ -134,6 +175,14 @@ export default function Contact() {
 
   return (
     <Section id="contact">
+      {/* The section starts at opacity 0 and only JavaScript fades it in, so show it here. */}
+      <noscript>
+        <style>{'#contact{opacity:1!important}'}</style>
+        <p className="text-lg">
+          The contact form needs JavaScript. You can email us instead at{' '}
+          <span dangerouslySetInnerHTML={{ __html: NOSCRIPT_EMAIL_HTML }} />.
+        </p>
+      </noscript>
       <Script
         src={TURNSTILE_SCRIPT}
         strategy="afterInteractive"
@@ -240,7 +289,8 @@ export default function Contact() {
               </p>
             </motion.div>
           ) : (
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            // method="post": a submit React doesn't handle must never put the fields in the URL.
+            <form method="post" onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               {/* Error Message */}
               {submitError && (
                 <motion.div
@@ -336,7 +386,7 @@ export default function Contact() {
                 variant="primary"
                 size="lg"
                 className="w-full"
-                disabled={isSubmitting}
+                disabled={!hydrated || isSubmitting}
               >
                 {isSubmitting ? (
                   <>
