@@ -331,9 +331,9 @@
       "job": "automation",
       "tool": "chatgpt",
       "rank": 1,
-      "reason": "The Business plan includes workspace agents for customized workflows and apps that connect to internal tools.",
-      "sourceUrl": "https://openai.com/business/chatgpt-pricing/",
-      "checkedOn": "2026-12-06",
+      "reason": "On the Business plan you can build workspace agents for repeatable tasks and connect them to apps such as Google Drive, Slack and SharePoint.",
+      "sourceUrl": "https://help.openai.com/en/articles/20001143",
+      "checkedOn": "2027-01-01",
       "glossary": "workflow"
     },
     {

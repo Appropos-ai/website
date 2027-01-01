@@ -175,12 +175,12 @@ For every video:
 | 2 | What is the difference between an AI agent and a chatbot? | `/blog/what-is-an-ai-agent/` | todo |
 | 3 | Where can Coeur d'Alene businesses get help with AI? | `/blog/coeur-dalene-business-ai-help/` | todo |
 | 4 | Where should a small business start with AI? | gap | todo |
-| 5 | ChatGPT vs Claude: which is better? | gap | todo |
+| 5 | ChatGPT vs Claude: which is better? | `/blog/chatgpt-vs-claude/` | todo |
 | 6 | Is it safe to put company data into ChatGPT or Claude? | gap | todo |
 | 7 | Can AI answer my business phone? | gap | todo |
 | 8 | Should you reply to Google reviews with AI? | gap | todo |
-| 9 | How do I automate a workflow with AI? | gap | todo |
-| 10 | What is answer engine optimization? | gap | todo |
+| 9 | How do I automate a workflow with AI? | `/blog/how-to-automate-a-workflow-with-ai/` | todo |
+| 10 | What is answer engine optimization? | `/blog/what-is-answer-engine-optimization/` | todo |
 
 A meetup talk (section 3) recorded with the venue's permission can become a video too.
 

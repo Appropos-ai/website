@@ -108,11 +108,12 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 
 | Question | Status | Source | Answered by / item |
 |---|---|---|---|
-| ChatGPT vs Claude: which is better? | gap | seed | The existing coding-only row is narrower; this is the general head term |
+| ChatGPT vs Claude: which is better? | covered | seed | `/blog/chatgpt-vs-claude/` |
 | ChatGPT vs Gemini: which is better? | gap | seed |  |
 | Claude vs Gemini: which is better? | gap | seed |  |
 | Copilot vs ChatGPT: what's the difference? | gap | seed |  |
 | ChatGPT Plus vs Claude Pro: which subscription is worth it? | gap | seed |  |
+| Can you use both ChatGPT and Claude? | phrasing | seed | `/blog/chatgpt-vs-claude/` (FAQ) |
 | Is ChatGPT Plus worth it? | gap | seed |  |
 | Is Claude Pro worth it? | gap | seed |  |
 | Perplexity vs Google: is Perplexity better for search? | gap | seed |  |
@@ -133,7 +134,7 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | Can Claude write my emails? | gap | seed |  |
 | Does Gemini work with Gmail and Google Docs? | gap | seed |  |
 | Can ChatGPT read a PDF or spreadsheet? | gap | seed |  |
-| Can ChatGPT make images? | gap | seed |  |
+| Can ChatGPT make images? | phrasing | seed | `/blog/chatgpt-vs-claude/` (FAQ); a full post is still a gap |
 | Can Claude make images? | phrasing | seed | `/blog/what-is-claude-ai/` (FAQ) |
 | How do you write a good prompt for ChatGPT or Claude? | gap | seed |  |
 | Why does ChatGPT make things up? | gap | seed |  |
@@ -159,7 +160,7 @@ Tool facts in these posts follow `docs/content-guide.md` ("Tool and model facts"
 | What are Claude Projects? | gap | seed |  |
 | What are Gemini Gems? | gap | seed |  |
 | How do you connect an MCP server to Claude? | gap | seed | What MCP is lives in `ai-agents` ("What is MCP…") |
-| Can ChatGPT connect to my other apps? | gap | seed |  |
+| Can ChatGPT connect to my other apps? | phrasing | seed | `/blog/chatgpt-vs-claude/` (FAQ); a full post is still a gap |
 
 **Models, choosing and the future:**
 
