@@ -12,7 +12,7 @@
       "maxSeats": 200,
       "note": "A Premium seat with higher limits is $100 billed annually or $125 billed monthly.",
       "sourceUrl": "https://openai.com/business/chatgpt-pricing/",
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2027-01-01"
     },
     {
       "id": "claude-team",
@@ -26,7 +26,7 @@
       "maxSeats": 150,
       "note": "A Premium seat with higher limits is $100 billed annually or $125 billed monthly.",
       "sourceUrl": "https://claude.com/pricing",
-      "checkedOn": "2026-12-06"
+      "checkedOn": "2027-01-01"
     },
     {
       "id": "microsoft-365-copilot-business",
