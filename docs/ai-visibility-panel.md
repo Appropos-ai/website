@@ -69,8 +69,9 @@ doesn't have is written down as "not run" with the reason. Never guess a number.
    `publishDate` in `src/content/blog/<slug>.mdx` is 21 or more days before the run.
    This is the number the cadence rule uses. A post younger than that hasn't had a fair
    chance to be indexed yet.
-5. Optionally, record AI Overview / AI Mode impressions from Search Console's generative AI
-   performance report, if the script or the dashboard shows them.
+5. Record clicks and impressions from Google's AI features (AI Overviews and AI Mode):
+   `python3 ~/aws-jeffshouse/scripts/search-console.py perf appropos.ai --ai --days 30`.
+6. List the URLs that aren't indexed, with their `coverageState`, in the month's notes.
 
 ### 2. Bing
 
@@ -79,7 +80,11 @@ which is read-only for these subcommands:
 
 - `traffic appropos.ai --days 30`: clicks and impressions.
 - `crawl-issues appropos.ai`: URLs Bing can't crawl.
-- `url-info appropos.ai <url>`: Bing's index status for each post older than 3 weeks.
+- `url-info appropos.ai <url>`: the dates Bing discovered and last crawled a URL. Run it on
+  every sitemap URL, pausing about 5 seconds between calls and retrying any that answer
+  `ThrottleHost`. A date of `-62135596800000` means Bing has no record of the URL: list those in
+  the month's notes. A crawl date doesn't prove the page is in Bing's index, so write "crawled",
+  never "indexed".
 
 Also check that the last IndexNow job on GitHub (Actions → IndexNow) answered 200 or 202.
 Bing's AI Performance report (Copilot citations) is only in the dashboard: Jeff checks it by
@@ -90,6 +95,12 @@ hand and adds it to the manual checklist below.
 - **Run by the scheduled job:** each prompt, about 5 times, with the run's own web search
   (Claude with web search). For each run, record whether Appropos or appropos.ai was
   **mentioned**, whether it was **cited** (linked), and which businesses were named instead.
+  - Give every name its count of runs, and use one name per business across prompts.
+  - Count the directories and listings the answers linked too (Clutch, DesignRush and so on).
+    `docs/marketing/outreach.md` uses them to see which placements reach AI answers.
+  - Put the exact model in the Engine column. Use the same model as last month where possible.
+    A different model starts a new series: say so in the month's notes, and don't read the
+    change in rate as a trend.
 - **Manual checklist for Jeff.** The scheduled run never logs into anyone's accounts, so these
   are Jeff's to run. Put this list in the run's summary with the month filled in:
   - [ ] ChatGPT (with search): prompts 1–25, about 5 runs each where time allows, or at least
@@ -103,8 +114,8 @@ hand and adds it to the manual checklist below.
 ### 4. AI referrals (Umami)
 
 Run `umami stats appropos.ai 30` and record the visits from these referrers: `chatgpt.com`,
-`perplexity.ai`, `claude.ai`, `gemini.google.com`, `copilot.microsoft.com` and
-`edgeservices.bing.com`. Also record landings with `utm_source=chatgpt.com`, using
+`perplexity.ai`, `claude.ai`, `gemini.google.com`, `copilot.microsoft.com`,
+`edgeservices.bing.com`, `meta.ai` and `l.meta.ai`. Also record landings with `utm_source=chatgpt.com`, using
 `umami api` if `stats` doesn't show query parameters. Some AI clicks arrive with no referrer
 and look like direct traffic, so this count is a **lower bound**.
 
@@ -125,7 +136,8 @@ his call.
 ### 6. Log and commit
 
 Add one row per engine to **Monthly summary** and one row per prompt × engine to **Prompt
-log**, both newest first. Commit on a branch as `Log the <YYYY-MM> AI-visibility panel` and
+log**, both newest first. Under the summary table, add the month's notes: URLs Google hasn't
+indexed, URLs Bing hasn't crawled, Google AI-feature figures, and engines not run. Commit on a branch as `Log the <YYYY-MM> AI-visibility panel` and
 open it for review like any other change.
 
 ## Scheduled-run prompt
