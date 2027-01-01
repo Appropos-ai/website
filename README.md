@@ -172,6 +172,10 @@ Umami (self-hosted at `https://s.wefav.com`). The tracking snippet and website i
 `turnstile-timeout`, `turnstile-error`, `network`, `verification`, `validation` or `server`) and
 never any visitor data.
 
+The snippet's `data-before-send` hook (`umamiBeforeSend`, inline in the layout) removes `name`,
+`email` and `message` from the page address and referrer before anything is sent, so reopening an
+old address that holds contact-form details doesn't report them. Other parameters are kept.
+
 Once a month, Google index coverage, Bing and a fixed panel of buyer prompts to AI assistants
 are checked and logged in `docs/ai-visibility-panel.md`, which holds the procedure.
 

@@ -56,6 +56,25 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 };
 
+// Umami's data-before-send hook: drops the contact-form fields from reported addresses, in case
+// an old /?name=...&email=...&message=... address is reopened. Other parameters (utm_source) stay.
+// Inline, so it exists before the tracker loads. An address it can't parse loses its whole query.
+const UMAMI_BEFORE_SEND = `window.umamiBeforeSend = function (type, payload) {
+  function clean(value) {
+    if (!value || value.indexOf('?') < 0) return value;
+    try {
+      var url = new URL(value, location.origin);
+      var fields = ['name', 'email', 'message'].filter(function (f) { return url.searchParams.has(f); });
+      if (!fields.length) return value;
+      fields.forEach(function (f) { url.searchParams.delete(f); });
+      return value.charAt(0) === '/' ? url.pathname + url.search + url.hash : url.href;
+    } catch (e) {
+      return value.split('?')[0];
+    }
+  }
+  return Object.assign({}, payload, { url: clean(payload.url), referrer: clean(payload.referrer) });
+};`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -66,10 +85,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >
+        <script dangerouslySetInnerHTML={{ __html: UMAMI_BEFORE_SEND }} />
         <Script
           src="https://s.wefav.com/js/site.js"
           data-website-id="14e56690-b708-4e28-8eb6-80e6d5aef7c4"
           data-domains="appropos.ai,www.appropos.ai"
+          data-before-send="umamiBeforeSend"
           strategy="afterInteractive"
         />
         <script
