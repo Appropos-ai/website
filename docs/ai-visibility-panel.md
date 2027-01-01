@@ -148,11 +148,37 @@ rate is the same for runs that linked appropos.ai.
 
 | Month | Engine | Prompts × runs | Mention rate | Citation rate | Google indexed (all / posts > 3 wk) | Bing notes | AI referrals (Umami, 30 d) | Cadence recommendation |
 |---|---|---|---|---|---|---|---|---|
+| 2027-01 | Claude (Sonnet 5.6, web search) | 25 × 5 | 0% (0/125) | 0% (0/125) | 85% (29/34) / 100% (7/7) | 0 clicks, 2 impressions; no crawl issues; all 7 older posts crawled; IndexNow 200 | 0 from the listed referrers; 2 landings with utm_source=chatgpt.com (both /events/) | Coverage supports 5/wk; schedule is at 3/wk (Tue/Thu paused) |
 
 ## Prompt log
 
 | Date | # | Engine | Runs | Mentioned (n/runs) | Cited (n/runs) | Named instead |
 |---|---|---|---|---|---|---|
+| 2027-01-01 | 1 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | Paul Takisaki 5, North Idaho AI 5, 7Lift.ai 5, Adapt AI Systems 4, CDA Partner 4 |
+| 2027-01-01 | 2 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | NFY Interactive 5, Northline Systems 5, Pathmaker Systems 5, Adapt AI Systems 4, Actrix 4 |
+| 2027-01-01 | 3 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | SpokaneAI (spokaneai.pro) 5, Ponderosa AI 5, spokaneai.io 3 |
+| 2027-01-01 | 4 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | none consistently; mostly job boards (Indeed, LinkedIn, Glassdoor) |
+| 2027-01-01 | 5 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | CDA Partner 5, North Idaho AI 3, Pathmaker Systems 3, AutomateNexus 3, 7Lift.ai 3 |
+| 2027-01-01 | 6 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | Customized Web Development 2, CDA Digital 1, Five Solas Engineering 1; directories Clutch 5, The Manifest 5 |
+| 2027-01-01 | 7 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | Dboa Technologies 5, Hagadone Technologies 4, Paul Takisaki 4, Netfinity (NFY Interactive) 3, DGTL SUNRISE 3 |
+| 2027-01-01 | 8 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | Local Love SEO 5, Adapt Digital Solutions 4, Galli Local 3, Kihan Marketing 3, Night Fox 3 |
+| 2027-01-01 | 9 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | Disruptors Media 5, SCORE Spokane 5, FireStack Solutions 5, Monolith Design 3, Washington SBDC 3 |
+| 2027-01-01 | 10 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | no local firm; how-to sources (Owner.com 2, smbai.guide 2) |
+| 2027-01-01 | 11 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | no local firm; Jobber 5, Idaho DOPL 5, SCORE 3, Idaho SBDC 2 |
+| 2027-01-01 | 12 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | no local firm; CDA Press 3, Sofabrain 2, Idaho REALTORS 2 |
+| 2027-01-01 | 13 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | TechFort 5, Idaho SBDC 4, North Idaho College 3, SCORE 3, North Idaho AI 3 |
+| 2027-01-01 | 14 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | cost guides: Kumo 4, Inteliard 4, Dynamo Directive 4, Hyparz 3 |
+| 2027-01-01 | 15 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | ScienceSoft 3, Master of Code 2, Azumo 2, LITSLINK 2, Contra 2 |
+| 2027-01-01 | 16 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | no consistent firm; cost guides (layer3labs 2, ryandoser.com 2) |
+| 2027-01-01 | 17 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | Upwork 5, Twine 2, n8n experts 2, Zapier partner directory 2, Toptal 2 |
+| 2027-01-01 | 18 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | Claude partner directory 4, CloudSail 3, Tribe HQ 3, KIBO Studios 2, HTMLGuy 2 |
+| 2027-01-01 | 19 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | Fiverr 3, Upwork 2, Fillout 2, WeWeb 2, Zite 2 |
+| 2027-01-01 | 20 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | PK Mobile Apps 4, Alex Ressa 3, Creative Greenlight 2; directories DesignRush 5, Clutch 4 |
+| 2027-01-01 | 21 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | no firm; Google Cloud docs 5, AWS docs |
+| 2027-01-01 | 22 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | no consistent firm; OpenAI docs 4, nathanojaokomo.com 2 |
+| 2027-01-01 | 23 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | BOISE AI 4, Octopi Digital 4, The AD Leaf 3, FishDawg Productions 2 |
+| 2027-01-01 | 24 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | Local Social Pro 3, MarketWiz 3, Scalio 3, Reelistic 2 |
+| 2027-01-01 | 25 | Claude (Sonnet 5.6, web search) | 5 | 0/5 | 0/5 | BabyLoveGrowth 3, theStacc 3, Verblio 2 |
 
 ## Prompt list changes
 
