@@ -162,6 +162,32 @@ rate is the same for runs that linked appropos.ai.
 |---|---|---|---|---|---|---|---|---|
 | 2027-01 | Claude (Sonnet 5.6, web search) | 25 × 5 | 0% (0/125) | 0% (0/125) | 85% (29/34) / 100% (7/7) | 0 clicks, 2 impressions; no crawl issues; all 7 older posts crawled; IndexNow 200 | 0 from the listed referrers; 2 landings with utm_source=chatgpt.com (both /events/) | Coverage supports 5/wk; schedule is at 3/wk (Tue/Thu paused) |
 
+### Notes for 2027-01
+
+Added in review from the run's raw output and a re-check the same day. The table rows are as the
+run logged them.
+
+- **Not run:** ChatGPT, Perplexity, Google AI Mode and Bing AI Performance need Jeff's accounts.
+  The 0% is for Claude only.
+- **Google AI features** (1–30 December): 2 clicks, 126 impressions. Both clicks went to
+  `/coeur-dalene/`; 81 of the impressions were for the AI-generated images post.
+- **Not indexed by Google (5):** the topic hubs `ai-automation`, `software-development`,
+  `app-development`, `ai-content` and `ai-growth`, all "Excluded by 'noindex' tag". Google last
+  crawled them 8–13 December, while they had no posts. They now serve `index, follow` and need a
+  recrawl (#46).
+- **No Bing discovery or crawl date (13 of 34):** `/about/jeff-pelton/`, `/coeur-dalene/`,
+  `/events/`, `/tools/`, `/tools/ai-tool-picker/`; the hubs `ai-agents`, `ai-automation`,
+  `ai-content`, `ai-growth`, `ai-small-business` and `coeur-dalene-tech`; and the posts
+  `how-real-estate-agents-can-use-ai` and `can-you-use-ai-generated-images-commercially` (#46).
+- **AI referrals:** there was also 1 visit from `l.meta.ai`, which wasn't on the list yet.
+- **Cadence:** the cadence cell is not a go-ahead to publish more. The schedule stays at 3 a week
+  (`docs/content-guide.md`, "Cadence"; cowboy's Tuesday and Thursday post schedules are paused),
+  and 7 posts is a small sample. Raising it is Jeff's call (#47).
+- **Counts missing from the prompt log:** prompt 4, Indeed 4, LinkedIn 4, Glassdoor 4; prompt 21,
+  AWS 4. Clutch was also linked in all 5 runs of prompt 3.
+- **Same firm:** "Netfinity (NFY Interactive)" in prompt 7 is "NFY Interactive" in prompt 2
+  (both `netfinity.net`).
+
 ## Prompt log
 
 | Date | # | Engine | Runs | Mentioned (n/runs) | Cited (n/runs) | Named instead |
