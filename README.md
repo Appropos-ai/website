@@ -80,6 +80,11 @@ the message to `CONTACT_TO` through `mail.wefav.com:587` (STARTTLS). The email c
 `Appropos website <forms@wefav.com>`, with Reply-To set to the visitor. If sending fails, the
 visitor sees an error that points them to contact@appropos.ai.
 
+The form works only with JavaScript. The submit button is disabled in the static HTML until the
+page has hydrated, and the form has `method="post"`, so a submit that React doesn't handle can't
+put the visitor's details in the URL (Pages answers it with a 405 and nothing is sent). Without
+JavaScript, a `<noscript>` message shows the email address instead.
+
 The Function's configuration comes from two places, both applying to Production and Preview:
 
 | Name | Kind | Where | Value |
@@ -163,7 +168,9 @@ renders the page's server-side "best tool by job" table.
 
 Umami (self-hosted at `https://s.wefav.com`). The tracking snippet and website id are in
 `src/app/layout.tsx`. The contact form (`src/components/sections/Contact.tsx`) sends
-`contact-submit` events.
+`contact-submit` events. A failed one carries a fixed `reason` code (`turnstile-unavailable`,
+`turnstile-timeout`, `turnstile-error`, `network`, `verification`, `validation` or `server`) and
+never any visitor data.
 
 Once a month, Google index coverage, Bing and a fixed panel of buyer prompts to AI assistants
 are checked and logged in `docs/ai-visibility-panel.md`, which holds the procedure.

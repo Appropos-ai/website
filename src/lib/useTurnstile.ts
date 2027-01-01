@@ -24,6 +24,14 @@ export class TurnstileUnavailableError extends Error {
   }
 }
 
+/** The check started but gave no token in time. */
+export class TurnstileTimeoutError extends Error {
+  constructor() {
+    super('Turnstile timed out');
+    this.name = 'TurnstileTimeoutError';
+  }
+}
+
 interface PendingToken {
   resolve: (token: string) => void;
   reject: (error: Error) => void;
@@ -39,7 +47,8 @@ interface PendingToken {
  * `onScriptError` to the Script's `onReady` / `onError`, call `getToken()` on submit and
  * `reset()` after every attempt. If the script is still loading, `getToken()` waits for it
  * (up to SCRIPT_WAIT_MS); it rejects with `TurnstileUnavailableError` when the script
- * failed to load or never finished, so the caller can say so.
+ * failed to load or never finished, so the caller can say so, and with
+ * `TurnstileTimeoutError` when the check ran out of time.
  */
 export function useTurnstile(siteKey: string) {
   const [loaded, setLoaded] = useState(() => typeof window !== 'undefined' && !!window.turnstile);
@@ -67,7 +76,7 @@ export function useTurnstile(siteKey: string) {
         return true; // handled; don't let Turnstile throw to the console
       },
       'expired-callback': () => settle((p) => p.reject(new Error('Turnstile token expired'))),
-      'timeout-callback': () => settle((p) => p.reject(new Error('Turnstile timed out'))),
+      'timeout-callback': () => settle((p) => p.reject(new TurnstileTimeoutError())),
       'before-interactive-callback': () => pending.current?.extendTimeout(),
     });
     widgetId.current = id;
@@ -101,7 +110,7 @@ export function useTurnstile(siteKey: string) {
     return new Promise<string>((resolve, reject) => {
       const expire = () => {
         pending.current = null;
-        reject(new Error('Turnstile timed out'));
+        reject(new TurnstileTimeoutError());
       };
       let timer = setTimeout(expire, TOKEN_TIMEOUT_MS);
       pending.current = {
